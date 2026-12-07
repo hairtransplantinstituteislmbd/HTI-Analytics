@@ -2,38 +2,70 @@
 
 .about-institute-section {
   background-color: #f4f4f4;
-  padding: 76px 5%;
+  padding: 64px 0 0;
   color: #333;
+  overflow: hidden;
 }
 
-.ai-container {
-  max-width: 1200px;
+.ai-containers {
+  width: min(92%, 1240px);
   margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.2fr);
+  align-items: stretch;
+  gap: clamp(24px, 4vw, 56px);
+  background: transparent;
+}
+
+/* Completely transparent inner containers */
+.ai-container-card,
+.ai-photo-container,
+.ai-writing-container {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  min-width: 0;
+}
+
+/* --- CONTAINER 1: PHOTO --- */
+.ai-photo-container {
   display: flex;
-  gap: 56px;
-  align-items: center;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+  pointer-events: none;
 }
 
 .ai-image-col {
-  flex: 0 0 380px;
+  width: 100%;
+  height: 100%;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: center;
 }
 
 .ai-image-col img {
-  width: 100%;
-  height: 440px;
-  object-fit: cover;
-  object-position: top center;
-  border-radius: 14px;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+  height: clamp(410px, 36vw, 490px);
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: bottom center;
   display: block;
+  transform: scale(1.26);
+  transform-origin: bottom center;
+  filter: drop-shadow(0 12px 26px rgba(15, 23, 42, 0.16));
+}
+
+/* --- CONTAINER 2: WRITING --- */
+.ai-writing-container {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 8px 0 64px;
 }
 
 .ai-text-col {
-  flex: 1;
-  min-width: 0;
+  width: 100%;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -104,37 +136,44 @@
 }
 
 /* =========================================
-   RESPONSIVE TABLET
+   RESPONSIVE TABLET PORTRAIT (<= 960px)
 ========================================= */
 
 @media screen and (max-width: 960px) {
   .about-institute-section {
-    padding: 56px 20px;
+    padding: 40px 0 0;
   }
 
-  .ai-container {
-    flex-direction: column;
-    gap: 32px;
-    align-items: center;
-    text-align: center;
+  .ai-containers {
+    grid-template-columns: 1fr;
+    width: 92%;
+    gap: 20px;
   }
 
-  .ai-image-col {
-    flex: none;
-    width: 100%;
-    max-width: 400px;
+  .ai-photo-container {
+    height: 350px;
+    align-items: flex-end;
+    justify-content: center;
   }
 
   .ai-image-col img {
-    height: auto;
-    aspect-ratio: 4 / 4.4;
-    max-height: 400px;
+    height: 100%;
+    max-height: 350px;
+    width: auto;
+    max-width: 100%;
+    transform: scale(1.26);
+    transform-origin: bottom center;
+  }
+
+  .ai-writing-container {
+    padding: 4px 0 48px;
+    justify-content: center;
   }
 
   .ai-text-col {
-    width: 100%;
     max-width: 760px;
     align-items: center;
+    text-align: center;
   }
 
   .ai-desc {
@@ -148,12 +187,32 @@
 }
 
 /* =========================================
-   MOBILE PORTRAIT
+   MOBILE PORTRAIT (<= 600px)
 ========================================= */
 
-@media screen and (max-width: 480px) {
+@media screen and (max-width: 600px) and (min-height: 501px) {
   .about-institute-section {
-    padding: 44px 16px;
+    padding: 28px 0 0;
+  }
+
+  .ai-containers {
+    width: 92%;
+    gap: 16px;
+  }
+
+  .ai-photo-container {
+    height: 300px;
+  }
+
+  .ai-image-col img {
+    height: 100%;
+    max-height: 300px;
+    transform: scale(1.27);
+    transform-origin: bottom center;
+  }
+
+  .ai-writing-container {
+    padding: 0 0 40px;
   }
 
   .ai-desc,
@@ -164,30 +223,44 @@
 }
 
 /* =========================================
-   MOBILE LANDSCAPE
+   MOBILE LANDSCAPE (Short Height <= 500px)
 ========================================= */
 
 @media screen and (max-width: 1000px) and (max-height: 500px) {
   .about-institute-section {
-    padding: 32px 20px;
+    padding: 24px 0 0;
   }
 
-  .ai-container {
-    flex-direction: row;
-    text-align: left;
-    gap: 24px;
+  .ai-containers {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.3fr);
+    width: 94%;
+    gap: 20px;
+    align-items: stretch;
   }
 
-  .ai-image-col {
-    flex: 0 0 220px;
+  .ai-photo-container {
+    height: 260px;
+    align-self: flex-end;
+    justify-content: center;
   }
 
   .ai-image-col img {
-    height: 240px;
+    height: 100%;
+    max-height: 260px;
+    width: auto;
+    max-width: 100%;
+    transform: scale(1.26);
+    transform-origin: bottom center;
+  }
+
+  .ai-writing-container {
+    padding: 0 0 28px;
+    justify-content: flex-start;
   }
 
   .ai-text-col {
     align-items: flex-start;
+    text-align: left;
   }
 
   .ai-desc {

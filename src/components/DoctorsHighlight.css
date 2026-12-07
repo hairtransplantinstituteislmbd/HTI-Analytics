@@ -1,10 +1,10 @@
 /* =========================================================
-   PREMIUM DOCTORS SECTION
+   PREMIUM DOCTORS SECTION (Two Transparent Containers)
 ========================================================= */
 
 .doctors-wrapper {
   width: 100%;
-  padding: 56px 0 20px;
+  padding: 56px 0 24px;
   position: relative;
   overflow: hidden;
   background:
@@ -40,17 +40,16 @@
 }
 
 /* =========================================================
-   DOCTOR CARD
+   DOCTOR CARD SHELL
 ========================================================= */
 
 .dr-section {
   position: relative;
   z-index: 2;
-  width: 88%;
-  max-width: 1100px;
-  margin: 0 auto 28px;
-  padding: 28px 32px 0;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.65));
+  width: min(90%, 1180px);
+  margin: 0 auto 30px;
+  padding: clamp(28px, 3.6vw, 44px) clamp(24px, 4vw, 48px) 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.7));
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border: 1px solid rgba(12, 78, 162, 0.08);
@@ -71,32 +70,49 @@
     0 10px 25px rgba(0, 0, 0, 0.04);
 }
 
-.dr-container {
+.dr-containers {
   position: relative;
   z-index: 5;
   width: 100%;
-  max-width: 1050px;
-  margin: 0 auto;
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.85fr);
   align-items: stretch;
-  gap: 24px;
+  gap: clamp(20px, 3vw, 40px);
+  background: transparent;
+}
+
+/* Completely transparent inner containers */
+.dr-container-card,
+.dr-writing-container,
+.dr-photo-container {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  min-width: 0;
+}
+
+/* --- CONTAINER 1: WRITING --- */
+.dr-writing-container {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 4px 0 clamp(32px, 4vw, 48px);
 }
 
 .dr-text-col {
-  flex: 1.2;
-  min-width: 0;
+  width: 100%;
   position: relative;
   z-index: 10;
-  padding: 12px 0 32px;
   display: flex;
   flex-direction: column;
   justify-content: center;
+  align-items: flex-start;
 }
 
 .dr-name {
   font-family: "Playfair Display", serif;
-  font-size: clamp(28px, 4.2vw, 48px);
-  line-height: 1.1;
+  font-size: clamp(28px, 3.8vw, 46px);
+  line-height: 1.12;
   margin: 0 0 10px;
   color: #19302e;
   letter-spacing: -0.5px;
@@ -123,10 +139,10 @@
 }
 
 .dr-desc {
-  max-width: 540px;
-  margin: 0 0 22px;
+  max-width: 580px;
+  margin: 0 0 24px;
   color: #475569;
-  font-size: 15px;
+  font-size: clamp(14.5px, 1.05vw, 15.5px);
   line-height: 1.75;
   text-align: left;
 }
@@ -138,13 +154,13 @@
   gap: 8px;
   width: fit-content;
   min-height: 44px;
-  padding: 10px 22px;
+  padding: 10px 24px;
   margin: 0;
   color: #ffffff;
   background: #0C4EA2;
   text-decoration: none;
   font-family: "Lato", sans-serif;
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 700;
   letter-spacing: 0.7px;
   border: none;
@@ -160,9 +176,18 @@
   box-shadow: 0 12px 25px rgba(215, 25, 32, 0.25);
 }
 
+/* --- CONTAINER 2: PHOTO --- */
+.dr-photo-container {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+  pointer-events: none;
+}
+
 .dr-img-col {
-  flex: 0.85;
-  min-width: 0;
+  width: 100%;
+  height: 100%;
   display: flex;
   justify-content: center;
   align-items: flex-end;
@@ -172,19 +197,42 @@
 }
 
 .dr-img {
-  width: 100%;
-  max-width: 440px;
-  height: auto;
+  height: clamp(380px, 34vw, 460px);
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: bottom center;
   display: block;
   margin: 0;
-  transform: scale(1.01);
-  transform-origin: center bottom;
+  filter: drop-shadow(0 10px 24px rgba(15, 23, 42, 0.14));
+  transform: scale(1.22);
+  transform-origin: bottom center;
+}
+
+/* =========================================================
+   TABLET LANDSCAPE (901px - 1150px)
+========================================================= */
+@media screen and (min-width: 901px) and (max-width: 1150px) {
+  .dr-section {
+    width: 92%;
+    padding: 30px 30px 0;
+  }
+
+  .dr-containers {
+    grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.85fr);
+    gap: 22px;
+  }
+
+  .dr-img {
+    height: 370px;
+    transform: scale(1.22);
+    transform-origin: bottom center;
+  }
 }
 
 /* =========================================================
    TABLET PORTRAIT (<= 900px)
 ========================================================= */
-
 @media screen and (max-width: 900px) {
   .doctors-wrapper {
     padding: 40px 0 12px;
@@ -192,20 +240,22 @@
 
   .dr-section {
     width: 92%;
-    padding: 28px 22px 0;
+    padding: 28px 24px 0;
     margin-bottom: 24px;
     border-radius: 22px;
   }
 
-  .dr-container {
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
+  .dr-containers {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .dr-writing-container {
+    justify-content: center;
+    padding: 0 0 8px;
   }
 
   .dr-text-col {
-    width: 100%;
-    padding: 4px 0 18px;
     align-items: center;
     text-align: center;
   }
@@ -220,17 +270,26 @@
     text-align: center;
   }
 
+  .dr-photo-container {
+    height: 360px;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
   .dr-img {
-    max-width: 360px;
-    transform: none;
+    height: 100%;
+    max-height: 360px;
+    width: auto;
+    max-width: 100%;
+    transform: scale(1.24);
+    transform-origin: bottom center;
   }
 }
 
 /* =========================================================
    MOBILE PORTRAIT (<= 600px)
 ========================================================= */
-
-@media screen and (max-width: 600px) {
+@media screen and (max-width: 600px) and (min-height: 501px) {
   .doctors-wrapper {
     padding: 32px 0 8px;
   }
@@ -239,6 +298,10 @@
     width: 92%;
     padding: 24px 18px 0;
     border-radius: 20px;
+  }
+
+  .dr-containers {
+    gap: 10px;
   }
 
   .dr-name {
@@ -253,33 +316,44 @@
   .dr-desc {
     font-size: 14.5px;
     line-height: 1.68;
+    margin-bottom: 20px;
+  }
+
+  .dr-photo-container {
+    height: 300px;
   }
 
   .dr-img {
-    max-width: 290px;
+    height: 100%;
+    max-height: 300px;
+    transform: scale(1.25);
+    transform-origin: bottom center;
   }
 }
 
 /* =========================================================
    MOBILE LANDSCAPE (Short Height <= 500px)
 ========================================================= */
-
 @media screen and (max-width: 1000px) and (max-height: 500px) {
   .dr-section {
     width: 94%;
     padding: 20px 24px 0;
   }
 
-  .dr-container {
-    flex-direction: row;
+  .dr-containers {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.82fr);
     align-items: stretch;
     gap: 18px;
+  }
+
+  .dr-writing-container {
+    justify-content: flex-start;
+    padding: 4px 0 22px;
   }
 
   .dr-text-col {
     text-align: left;
     align-items: flex-start;
-    padding: 4px 0 20px;
   }
 
   .dr-name {
@@ -297,12 +371,18 @@
     margin-bottom: 14px;
   }
 
-  .dr-img-col {
-    flex: 0.7;
+  .dr-photo-container {
+    height: 260px;
+    align-self: flex-end;
+    justify-content: center;
   }
 
   .dr-img {
-    max-height: 240px;
+    height: 100%;
+    max-height: 260px;
     width: auto;
+    max-width: 100%;
+    transform: scale(1.24);
+    transform-origin: bottom center;
   }
 }
