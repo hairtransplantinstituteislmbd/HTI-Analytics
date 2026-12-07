@@ -303,21 +303,39 @@ body,
 }
 
 [data-theme="dark"] .dr-section {
-  background: linear-gradient(135deg, rgba(19, 27, 46, 0.96), rgba(15, 23, 42, 0.88));
-  border-color: rgba(148, 163, 184, 0.16);
+  --dr-card-surface: #111827;
+  background: #111827;
+  border-color: rgba(96, 165, 250, 0.22);
   color: #e2e8f0;
+}
+
+[data-theme="dark"] .dr-studio-glow {
+  background:
+    radial-gradient(circle at 82% 42%, rgba(37, 99, 235, 0.35) 0%, rgba(30, 58, 138, 0.18) 38%, transparent 66%),
+    radial-gradient(circle at 49% 25%, rgba(56, 189, 248, 0.12) 0%, transparent 32%);
+}
+
+[data-theme="dark"] .dr-eyebrow {
+  color: #60a5fa;
 }
 
 [data-theme="dark"] .dr-name {
   color: #f8fafc;
 }
 
-[data-theme="dark"] .dr-title {
-  color: #60a5fa;
+[data-theme="dark"] .dr-title-rect {
+  background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+  border-color: rgba(96, 165, 250, 0.35);
 }
 
 [data-theme="dark"] .dr-desc {
   color: #cbd5e1;
+}
+
+@media screen and (max-width: 900px) {
+  [data-theme="dark"] .dr-photo-container {
+    background: radial-gradient(circle at 50% 40%, #1e3a8a 0%, #131b2e 65%, #111827 100%);
+  }
 }
 
 /* ExpertCare & Results & Procedures & AboutInstitute */
@@ -699,7 +717,12 @@ body,
     #f6f1e7;
 }
 
-[data-theme="champagne"] .dr-section,
+[data-theme="champagne"] .dr-section {
+  --dr-card-surface: #fffdf8;
+  background: #fffdf8;
+  border-color: rgba(154, 99, 36, 0.22);
+}
+
 [data-theme="champagne"] .dark-card,
 [data-theme="champagne"] .result-card,
 [data-theme="champagne"] .contact-container,
@@ -717,9 +740,12 @@ body,
   border-color: rgba(154, 99, 36, 0.18);
 }
 
+[data-theme="champagne"] .dr-name {
+  color: #0F294D;
+}
+
 [data-theme="champagne"] .serif-heading,
 [data-theme="champagne"] .centered-heading,
-[data-theme="champagne"] .dr-name,
 [data-theme="champagne"] .expert-heading,
 [data-theme="champagne"] .main-heading,
 [data-theme="champagne"] .ai-heading,
@@ -728,7 +754,6 @@ body,
   color: #1f1a17;
 }
 
-[data-theme="champagne"] .dr-title,
 [data-theme="champagne"] .loc-city,
 [data-theme="champagne"] .about-container h2,
 [data-theme="champagne"] .policy-section h2,
@@ -737,7 +762,6 @@ body,
   color: #8a5315;
 }
 
-[data-theme="champagne"] .dr-name::after,
 [data-theme="champagne"] .gold-divider.center {
   background: linear-gradient(90deg, #9a6324, #0C4EA2);
 }
