@@ -1,0 +1,748 @@
+/* ==========================================================================
+   HTI GLOBAL 3-THEME SYSTEM:
+   1. light     (Default Crisp Clinical Light)
+   2. dark      (Aesthetic Obsidian Dark Mode)
+   3. champagne (Warm Editorial Ivory & Royal Gold)
+   ========================================================================== */
+
+body,
+.navbar,
+.mobile-app-bar,
+.menu-overlay,
+.awards-section,
+.info-section-wrapper,
+.left-half,
+.right-half,
+.testimonial-section,
+.why-choose-section,
+.doctors-wrapper,
+.expert-section,
+.results-section,
+.procedures-section,
+.about-institute-section,
+.location-section,
+.loc-info-col,
+.contact-body,
+.contact-container,
+.contact-form-wrapper,
+.footer-top,
+.footer-bottom,
+.gallery-section,
+.patient-details-page,
+.service-detail-page,
+.fellowship-page,
+.fellowship-section,
+.video-page,
+.main-video-section,
+.about-container,
+.privacy-page,
+.detail-page,
+.htc {
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+/* ==========================================================================
+   THEME 2: AESTHETIC OBSIDIAN DARK MODE
+   ========================================================================== */
+
+[data-theme="dark"] body {
+  background-color: #090d16;
+  color: #e2e8f0;
+}
+
+/* Navbar & Header */
+[data-theme="dark"] .navbar {
+  background: rgba(11, 16, 28, 0.9);
+  border-bottom-color: rgba(148, 163, 184, 0.14);
+}
+
+[data-theme="dark"] .navbar.scrolled {
+  background: rgba(9, 13, 22, 0.96);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+}
+
+[data-theme="dark"] .logo-container {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 3px 9px;
+  border-radius: 10px;
+}
+
+[data-theme="dark"] .nav-pill-tray {
+  background: #131b2e;
+  border-color: rgba(148, 163, 184, 0.16);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+}
+
+[data-theme="dark"] .nav-pill-link {
+  color: #cbd5e1;
+}
+
+[data-theme="dark"] .nav-pill-link:hover {
+  color: #60a5fa;
+  background: rgba(56, 189, 248, 0.08);
+}
+
+[data-theme="dark"] .nav-pill-link.active {
+  background: rgba(37, 99, 235, 0.22);
+  color: #f8fafc;
+  box-shadow: inset 0 0 0 1px rgba(96, 165, 250, 0.35);
+}
+
+[data-theme="dark"] .nav-pill-link.active::after {
+  background: #38bdf8;
+}
+
+[data-theme="dark"] .header-theme-switcher,
+[data-theme="dark"] .nav-right-actions .header-theme-switcher {
+  background: rgba(15, 23, 42, 0.85);
+  border-color: rgba(148, 163, 184, 0.2);
+}
+
+[data-theme="dark"] .theme-chip-btn {
+  color: #94a3b8;
+}
+
+[data-theme="dark"] .theme-chip-btn:hover {
+  color: #f8fafc;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+[data-theme="dark"] .theme-chip-btn.theme-dark.active {
+  background: rgba(56, 189, 248, 0.2);
+  color: #38bdf8;
+  box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.35);
+}
+
+[data-theme="dark"] .lets-talk-btn,
+[data-theme="dark"] .menu-btn {
+  background: #131b2e;
+  color: #f1f5f9;
+  border-color: rgba(148, 163, 184, 0.2);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+}
+
+[data-theme="dark"] .lets-talk-btn:hover,
+[data-theme="dark"] .menu-btn:hover,
+[data-theme="dark"] .menu-btn.active {
+  background: #1d4ed8;
+  color: #ffffff;
+  border-color: #3b82f6;
+}
+
+[data-theme="dark"] .mobile-nav-actions {
+  background: #131b2e;
+  border-color: rgba(148, 163, 184, 0.18);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+}
+
+[data-theme="dark"] .mobile-menu-btn {
+  background: rgba(37, 99, 235, 0.22);
+  color: #93c5fd;
+  border-color: rgba(96, 165, 250, 0.3);
+}
+
+[data-theme="dark"] .mobile-menu-btn.active {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+/* Mobile App Bar */
+[data-theme="dark"] .mobile-app-bar {
+  background: rgba(11, 16, 28, 0.96);
+  border-top-color: rgba(148, 163, 184, 0.16);
+  box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.45);
+}
+
+[data-theme="dark"] .mobile-app-tab {
+  color: #94a3b8;
+}
+
+[data-theme="dark"] .mobile-app-tab.active,
+[data-theme="dark"] .mobile-app-tab.ishrs-center-tab {
+  color: #60a5fa;
+}
+
+[data-theme="dark"] .mobile-app-tab.active::before {
+  background: #38bdf8;
+}
+
+/* Floating WhatsApp Widget (Desktop/Tablet Pill) */
+[data-theme="dark"] .whatsapp-floating-btn {
+  background: rgba(15, 23, 42, 0.94);
+  color: #4ade80;
+  border-color: rgba(74, 222, 128, 0.45);
+}
+
+[data-theme="dark"] .whatsapp-floating-btn:hover {
+  background: #111827;
+  color: #86efac;
+}
+
+@media screen and (max-width: 600px) and (min-height: 501px),
+       screen and (max-width: 1000px) and (max-height: 500px) {
+  [data-theme="dark"] .whatsapp-floating-btn,
+  [data-theme="dark"] .whatsapp-floating-btn:hover {
+    background: transparent;
+    border-color: transparent;
+  }
+}
+
+/* Menu Overlay */
+[data-theme="dark"] .menu-overlay {
+  background: #0b101b;
+}
+
+[data-theme="dark"] .menu-header {
+  color: #f1f5f9;
+}
+
+[data-theme="dark"] .menu-header svg,
+[data-theme="dark"] .menu-list a {
+  color: #60a5fa;
+}
+
+[data-theme="dark"] .menu-list li,
+[data-theme="dark"] .menu-list li:first-child {
+  border-color: rgba(148, 163, 184, 0.14);
+}
+
+[data-theme="dark"] .menu-list a:hover {
+  background: rgba(56, 189, 248, 0.09);
+  color: #f8fafc;
+}
+
+[data-theme="dark"] .menu-column {
+  background: #111827;
+  border-color: rgba(148, 163, 184, 0.14);
+}
+
+[data-theme="dark"] .quick-action-tile {
+  background: #162032;
+  color: #93c5fd;
+}
+
+[data-theme="dark"] .menu-bottom-fade {
+  background: linear-gradient(to top, #0b101b, rgba(11, 16, 27, 0));
+}
+
+/* Awards Bar */
+[data-theme="dark"] .awards-section {
+  background-color: #0e1424;
+  border-bottom-color: rgba(148, 163, 184, 0.12);
+}
+
+[data-theme="dark"] .award-logo {
+  background: rgba(255, 255, 255, 0.92);
+  padding: 6px 18px;
+  margin: 0 12px;
+  border-radius: 10px;
+}
+
+/* InfoSection */
+[data-theme="dark"] .info-section-wrapper {
+  color: #e2e8f0;
+}
+
+[data-theme="dark"] .left-half {
+  background-color: #090d16;
+}
+
+[data-theme="dark"] .right-half {
+  background-color: #0e1424;
+}
+
+[data-theme="dark"] .testimonial-section {
+  background-color: #0b101b;
+}
+
+[data-theme="dark"] .why-choose-section {
+  background-color: #090d16;
+}
+
+[data-theme="dark"] .serif-heading,
+[data-theme="dark"] .centered-heading {
+  color: #f8fafc;
+}
+
+[data-theme="dark"] .info-text,
+[data-theme="dark"] .quote-text,
+[data-theme="dark"] .author-text {
+  color: #cbd5e1;
+}
+
+[data-theme="dark"] .dark-card {
+  background: rgba(19, 27, 46, 0.92);
+  border-color: rgba(148, 163, 184, 0.16);
+  color: #93c5fd;
+}
+
+[data-theme="dark"] .card-icon-badge {
+  background: rgba(56, 189, 248, 0.14);
+  color: #38bdf8;
+}
+
+[data-theme="dark"] .dark-card h3 {
+  color: #f8fafc;
+}
+
+[data-theme="dark"] .dark-card p {
+  color: #cbd5e1;
+}
+
+[data-theme="dark"] .dark-card a {
+  color: #60a5fa;
+  border-bottom-color: #60a5fa;
+}
+
+/* DoctorsHighlight */
+[data-theme="dark"] .doctors-wrapper {
+  background:
+    radial-gradient(circle at 8% 15%, rgba(56, 189, 248, 0.08), transparent 28%),
+    radial-gradient(circle at 92% 85%, rgba(37, 99, 235, 0.08), transparent 30%),
+    #090d16;
+}
+
+[data-theme="dark"] .dr-section {
+  background: linear-gradient(135deg, rgba(19, 27, 46, 0.96), rgba(15, 23, 42, 0.88));
+  border-color: rgba(148, 163, 184, 0.16);
+  color: #e2e8f0;
+}
+
+[data-theme="dark"] .dr-name {
+  color: #f8fafc;
+}
+
+[data-theme="dark"] .dr-title {
+  color: #60a5fa;
+}
+
+[data-theme="dark"] .dr-desc {
+  color: #cbd5e1;
+}
+
+/* ExpertCare & Results & Procedures & AboutInstitute */
+[data-theme="dark"] .expert-section,
+[data-theme="dark"] .about-institute-section {
+  background-color: #0e1424;
+  color: #e2e8f0;
+}
+
+[data-theme="dark"] .results-section {
+  background-color: #090d16;
+}
+
+[data-theme="dark"] .procedures-section {
+  background-color: #070a12;
+}
+
+[data-theme="dark"] .expert-heading,
+[data-theme="dark"] .main-heading,
+[data-theme="dark"] .ai-heading,
+[data-theme="dark"] .res-title {
+  color: #f8fafc;
+}
+
+[data-theme="dark"] .expert-desc,
+[data-theme="dark"] .expert-section .quote-text,
+[data-theme="dark"] .ba-caption,
+[data-theme="dark"] .res-desc,
+[data-theme="dark"] .ai-desc,
+[data-theme="dark"] .ai-contact-text {
+  color: #cbd5e1;
+}
+
+[data-theme="dark"] .ai-list li {
+  color: #f1f5f9;
+}
+
+[data-theme="dark"] .ai-check-icon,
+[data-theme="dark"] .ai-link {
+  color: #60a5fa;
+  border-bottom-color: #60a5fa;
+}
+
+[data-theme="dark"] .result-card {
+  background: #131b2e;
+  border-color: rgba(148, 163, 184, 0.16);
+}
+
+/* Location & ContactForm */
+[data-theme="dark"] .location-section,
+[data-theme="dark"] .loc-info-col {
+  background-color: #0b101b;
+}
+
+[data-theme="dark"] .loc-city,
+[data-theme="dark"] .loc-address svg,
+[data-theme="dark"] .loc-hours svg {
+  color: #60a5fa;
+}
+
+[data-theme="dark"] .loc-address p,
+[data-theme="dark"] .loc-hours {
+  color: #cbd5e1;
+}
+
+[data-theme="dark"] .contact-body {
+  background-color: #090d16;
+}
+
+[data-theme="dark"] .contact-container,
+[data-theme="dark"] .contact-form-wrapper {
+  background-color: #131b2e;
+  border: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+[data-theme="dark"] .form-header h3 {
+  color: #f8fafc;
+}
+
+[data-theme="dark"] .form-header p,
+[data-theme="dark"] .form-group label,
+[data-theme="dark"] .consent-box label {
+  color: #cbd5e1;
+}
+
+[data-theme="dark"] .form-input {
+  background: #0b101b;
+  color: #f8fafc;
+  border-color: rgba(148, 163, 184, 0.25);
+}
+
+/* Footer */
+[data-theme="dark"] .footer-top {
+  background-color: #0b101b;
+  border-top: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+[data-theme="dark"] .footer-heading {
+  color: #f8fafc;
+}
+
+[data-theme="dark"] .icon-circle {
+  border-color: #60a5fa;
+  color: #60a5fa;
+}
+
+[data-theme="dark"] .icon-circle:hover {
+  background-color: #2563eb;
+  color: #ffffff;
+}
+
+[data-theme="dark"] .footer-bottom {
+  background-color: #070a12;
+  color: #94a3b8;
+  border-top-color: rgba(148, 163, 184, 0.12);
+}
+
+[data-theme="dark"] .disclaimer {
+  color: #94a3b8;
+}
+
+[data-theme="dark"] .footer-link {
+  color: #60a5fa;
+}
+
+/* Subpages in Dark Mode */
+[data-theme="dark"] .gallery-section,
+[data-theme="dark"] .patient-details-page,
+[data-theme="dark"] .service-detail-page,
+[data-theme="dark"] .video-page,
+[data-theme="dark"] .about-container,
+[data-theme="dark"] .privacy-page,
+[data-theme="dark"] .fellowship-page,
+[data-theme="dark"] .fellowship-section,
+[data-theme="dark"] .detail-page {
+  background-color: #090d16;
+  color: #e2e8f0;
+}
+
+[data-theme="dark"] .light-section,
+[data-theme="dark"] .main-video-section,
+[data-theme="dark"] .fellowship-cta {
+  background-color: #0e1424;
+  border-color: rgba(148, 163, 184, 0.12);
+}
+
+[data-theme="dark"] .gallery-intro h1,
+[data-theme="dark"] .pd-main-heading,
+[data-theme="dark"] .service-title,
+[data-theme="dark"] .page-title,
+[data-theme="dark"] .desc-title,
+[data-theme="dark"] .category-title,
+[data-theme="dark"] .fellowship-section h2,
+[data-theme="dark"] .fellowship-cta h2,
+[data-theme="dark"] .about-container h2 {
+  color: #f8fafc;
+}
+
+[data-theme="dark"] .pd-sub-heading,
+[data-theme="dark"] .service-desc,
+[data-theme="dark"] .desc-text,
+[data-theme="dark"] .fellowship-section p,
+[data-theme="dark"] .fellowship-cta p,
+[data-theme="dark"] .policy-section p {
+  color: #cbd5e1;
+}
+
+[data-theme="dark"] .gallery-section .gallery-card,
+[data-theme="dark"] .gallery-section .card-meta,
+[data-theme="dark"] .pd-gallery-grid .gallery-card,
+[data-theme="dark"] .video-card,
+[data-theme="dark"] .fellowship-card,
+[data-theme="dark"] .program-highlight,
+[data-theme="dark"] .structure-item,
+[data-theme="dark"] .about-card,
+[data-theme="dark"] .surgeon-section,
+[data-theme="dark"] .policy-container,
+[data-theme="dark"] .case-study-section {
+  background: #131b2e;
+  border-color: rgba(148, 163, 184, 0.16);
+}
+
+[data-theme="dark"] .gallery-section .card-meta h4,
+[data-theme="dark"] .fellowship-card h3,
+[data-theme="dark"] .program-highlight h3 {
+  color: #f1f5f9;
+}
+
+[data-theme="dark"] .gallery-section .see-more-link,
+[data-theme="dark"] .back-link {
+  background: rgba(37, 99, 235, 0.18);
+  color: #93c5fd;
+  border-color: rgba(96, 165, 250, 0.35);
+}
+
+[data-theme="dark"] .video-title,
+[data-theme="dark"] .policy-section h2,
+[data-theme="dark"] .section-label {
+  color: #60a5fa;
+}
+
+[data-theme="dark"] .fellowship-hero-actions {
+  background: #111827;
+  border-color: rgba(148, 163, 184, 0.14);
+}
+
+[data-theme="dark"] .guarantee-box {
+  background: #131b2e;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+[data-theme="dark"] .guarantee-box h3 {
+  color: #60a5fa;
+}
+
+[data-theme="dark"] .highlight-teal {
+  background: #17233b;
+}
+
+[data-theme="dark"] .htc {
+  background: #090d16;
+  color: #e2e8f0;
+}
+
+[data-theme="dark"] .htc-section.alt {
+  background: #0e1424;
+}
+
+[data-theme="dark"] .htc h2,
+[data-theme="dark"] .htc h3,
+[data-theme="dark"] .htc dt,
+[data-theme="dark"] .htc summary,
+[data-theme="dark"] .htc td strong {
+  color: #f8fafc;
+}
+
+[data-theme="dark"] .htc-lead,
+[data-theme="dark"] .htc dd,
+[data-theme="dark"] .htc details p {
+  color: #cbd5e1;
+}
+
+[data-theme="dark"] .htc-table-scroll {
+  background: #131b2e;
+  border-color: rgba(148, 163, 184, 0.18);
+}
+
+/* ==========================================================================
+   THEME 3: WARM CHAMPAGNE SILK & ROYAL GOLD
+   ========================================================================== */
+
+[data-theme="champagne"] body {
+  background-color: #f6f1e7;
+  color: #241e1a;
+}
+
+[data-theme="champagne"] .navbar {
+  background: rgba(250, 246, 238, 0.92);
+  border-bottom-color: rgba(154, 99, 36, 0.16);
+}
+
+[data-theme="champagne"] .navbar.scrolled {
+  background: rgba(250, 246, 238, 0.97);
+  box-shadow: 0 6px 24px rgba(87, 63, 35, 0.08);
+}
+
+[data-theme="champagne"] .nav-pill-tray,
+[data-theme="champagne"] .nav-right-actions .header-theme-switcher,
+[data-theme="champagne"] .lets-talk-btn,
+[data-theme="champagne"] .menu-btn,
+[data-theme="champagne"] .mobile-nav-actions {
+  background: #fffdf8;
+  border-color: rgba(154, 99, 36, 0.22);
+}
+
+[data-theme="champagne"] .header-theme-switcher {
+  background: rgba(154, 99, 36, 0.08);
+  border-color: rgba(154, 99, 36, 0.16);
+}
+
+[data-theme="champagne"] .nav-pill-link {
+  color: #463c34;
+}
+
+[data-theme="champagne"] .nav-pill-link.active,
+[data-theme="champagne"] .mobile-menu-btn {
+  background: #f5ead8;
+  color: #7c4a12;
+  box-shadow: inset 0 0 0 1px rgba(154, 99, 36, 0.28);
+  border-color: rgba(154, 99, 36, 0.28);
+}
+
+[data-theme="champagne"] .mobile-menu-btn.active,
+[data-theme="champagne"] .menu-btn:hover,
+[data-theme="champagne"] .menu-btn.active {
+  background: #9a6324;
+  color: #ffffff;
+  border-color: #9a6324;
+}
+
+[data-theme="champagne"] .nav-pill-link.active::after {
+  background: #9a6324;
+}
+
+[data-theme="champagne"] .mobile-app-bar {
+  background: rgba(252, 248, 240, 0.96);
+  border-top-color: rgba(154, 99, 36, 0.2);
+}
+
+[data-theme="champagne"] .mobile-app-tab {
+  color: #5c5046;
+}
+
+[data-theme="champagne"] .mobile-app-tab.active,
+[data-theme="champagne"] .mobile-app-tab.ishrs-center-tab {
+  color: #8a5315;
+}
+
+[data-theme="champagne"] .mobile-app-tab.active::before {
+  background: #9a6324;
+}
+
+[data-theme="champagne"] .whatsapp-floating-btn {
+  background: rgba(255, 253, 248, 0.96);
+  border-color: rgba(154, 99, 36, 0.35);
+}
+
+@media screen and (max-width: 600px) and (min-height: 501px),
+       screen and (max-width: 1000px) and (max-height: 500px) {
+  [data-theme="champagne"] .whatsapp-floating-btn {
+    background: transparent;
+    border-color: transparent;
+  }
+}
+
+/* Champagne Sections */
+[data-theme="champagne"] .left-half,
+[data-theme="champagne"] .why-choose-section,
+[data-theme="champagne"] .results-section,
+[data-theme="champagne"] .contact-body,
+[data-theme="champagne"] .gallery-section,
+[data-theme="champagne"] .patient-details-page,
+[data-theme="champagne"] .service-detail-page,
+[data-theme="champagne"] .video-page,
+[data-theme="champagne"] .about-container,
+[data-theme="champagne"] .privacy-page,
+[data-theme="champagne"] .fellowship-page {
+  background-color: #f6f1e7;
+}
+
+[data-theme="champagne"] .right-half,
+[data-theme="champagne"] .expert-section,
+[data-theme="champagne"] .about-institute-section,
+[data-theme="champagne"] .light-section,
+[data-theme="champagne"] .fellowship-cta,
+[data-theme="champagne"] .footer-bottom,
+[data-theme="champagne"] .htc-section.alt {
+  background-color: #efe7d8;
+}
+
+[data-theme="champagne"] .awards-section,
+[data-theme="champagne"] .testimonial-section,
+[data-theme="champagne"] .location-section,
+[data-theme="champagne"] .loc-info-col,
+[data-theme="champagne"] .footer-top,
+[data-theme="champagne"] .main-video-section,
+[data-theme="champagne"] .menu-overlay {
+  background-color: #fbf8f1;
+}
+
+[data-theme="champagne"] .menu-bottom-fade {
+  background: linear-gradient(to top, #fbf8f1, rgba(251, 248, 241, 0));
+}
+
+[data-theme="champagne"] .doctors-wrapper {
+  background:
+    radial-gradient(circle at 8% 15%, rgba(154, 99, 36, 0.08), transparent 30%),
+    radial-gradient(circle at 92% 85%, rgba(12, 78, 162, 0.06), transparent 30%),
+    #f6f1e7;
+}
+
+[data-theme="champagne"] .dr-section,
+[data-theme="champagne"] .dark-card,
+[data-theme="champagne"] .result-card,
+[data-theme="champagne"] .contact-container,
+[data-theme="champagne"] .contact-form-wrapper,
+[data-theme="champagne"] .gallery-section .gallery-card,
+[data-theme="champagne"] .gallery-section .card-meta,
+[data-theme="champagne"] .pd-gallery-grid .gallery-card,
+[data-theme="champagne"] .video-card,
+[data-theme="champagne"] .fellowship-card,
+[data-theme="champagne"] .structure-item,
+[data-theme="champagne"] .about-card,
+[data-theme="champagne"] .surgeon-section,
+[data-theme="champagne"] .policy-container {
+  background: #fffdf8;
+  border-color: rgba(154, 99, 36, 0.18);
+}
+
+[data-theme="champagne"] .serif-heading,
+[data-theme="champagne"] .centered-heading,
+[data-theme="champagne"] .dr-name,
+[data-theme="champagne"] .expert-heading,
+[data-theme="champagne"] .main-heading,
+[data-theme="champagne"] .ai-heading,
+[data-theme="champagne"] .footer-heading,
+[data-theme="champagne"] .menu-header {
+  color: #1f1a17;
+}
+
+[data-theme="champagne"] .dr-title,
+[data-theme="champagne"] .loc-city,
+[data-theme="champagne"] .about-container h2,
+[data-theme="champagne"] .policy-section h2,
+[data-theme="champagne"] .section-label,
+[data-theme="champagne"] .gallery-intro h1 {
+  color: #8a5315;
+}
+
+[data-theme="champagne"] .dr-name::after,
+[data-theme="champagne"] .gold-divider.center {
+  background: linear-gradient(90deg, #9a6324, #0C4EA2);
+}
+
+[data-theme="champagne"] .card-icon-badge {
+  background: rgba(154, 99, 36, 0.12);
+  color: #8a5315;
+}

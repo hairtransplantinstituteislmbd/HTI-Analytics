@@ -1,0 +1,79 @@
+// scripts/prerender.mjs
+// Runs after the two Vite builds. For every page it writes a real HTML file into dist/
+// (so Google and social apps see the full content and the correct title/description),
+// then writes sitemap.xml and 404.html.
+import fs from 'node:fs';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+const root = process.cwd();
+const dist = path.join(root, 'dist');
+const serverDir = path.join(root, 'dist-server');
+const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
+
+const { render, getSeo, listRoutes, NOT_FOUND_SEO, SITE_URL } = await import(
+  pathToFileURL(path.join(serverDir, 'entry-server.js')).href
+);
+
+const esc = (s) =>
+  String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+function swap(html, regex, replacement, label) {
+  if (!regex.test(html)) throw new Error(`prerender: could not find ${label} in dist/index.html`);
+  return html.replace(regex, () => replacement);
+}
+
+function buildPage(url, seo) {
+  let html = template;
+  let app = render(url);
+  // React 19 puts image preload hints at the very start of its output. They belong in <head>
+  // (it is faster there, and leaving them in the body breaks hydration).
+  const hints = (app.match(/^(?:<link[^>]*>)+/) || [''])[0];
+  app = app.slice(hints.length);
+  html = swap(html, /<div id="root"><\/div>/, `<div id="root">${app}</div>`, '#root');
+  if (hints) html = html.replace('</head>', () => `${hints}\n  </head>`);
+  html = swap(html, /<title>[\s\S]*?<\/title>/, `<title>${esc(seo.title)}</title>`, '<title>');
+  html = swap(html, /<meta name="description"[^>]*>/, `<meta name="description" content="${esc(seo.description)}" />`, 'description');
+  html = swap(html, /<link rel="canonical"[^>]*>/, `<link rel="canonical" href="${esc(seo.canonical)}" />`, 'canonical');
+  html = swap(html, /<meta name="robots"[^>]*>/, `<meta name="robots" content="${esc(seo.robots)}" />`, 'robots');
+  html = swap(html, /<meta property="og:title"[^>]*>/, `<meta property="og:title" content="${esc(seo.title)}" />`, 'og:title');
+  html = swap(html, /<meta property="og:description"[^>]*>/, `<meta property="og:description" content="${esc(seo.description)}" />`, 'og:description');
+  html = swap(html, /<meta property="og:url"[^>]*>/, `<meta property="og:url" content="${esc(seo.canonical)}" />`, 'og:url');
+  html = swap(html, /<meta name="twitter:title"[^>]*>/, `<meta name="twitter:title" content="${esc(seo.title)}" />`, 'twitter:title');
+  html = swap(html, /<meta name="twitter:description"[^>]*>/, `<meta name="twitter:description" content="${esc(seo.description)}" />`, 'twitter:description');
+  return html;
+}
+
+function write(file, content) {
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, content);
+}
+
+const routes = listRoutes();
+for (const r of routes) {
+  const html = buildPage(r.path, getSeo(r.path));
+  const file = r.path === '/' ? path.join(dist, 'index.html') : path.join(dist, r.path, 'index.html');
+  write(file, html);
+  console.log('prerendered', r.path);
+}
+
+// 404 page (served by the host for unknown addresses, and told not to be indexed)
+write(path.join(dist, '404.html'), buildPage('/__not-found__', NOT_FOUND_SEO));
+console.log('wrote 404.html');
+
+// sitemap.xml built from the same route list
+const today = new Date().toISOString().slice(0, 10);
+const urls = routes
+  .filter((r) => r.inSitemap)
+  .map(
+    (r) =>
+      `  <url>\n    <loc>${SITE_URL}${r.path === '/' ? '/' : r.path}</loc>\n    <lastmod>${today}</lastmod>\n    <priority>${r.priority}</priority>\n  </url>`
+  )
+  .join('\n');
+write(
+  path.join(dist, 'sitemap.xml'),
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`
+);
+console.log('wrote sitemap.xml with', routes.filter((r) => r.inSitemap).length, 'urls');
+
+fs.rmSync(serverDir, { recursive: true, force: true });

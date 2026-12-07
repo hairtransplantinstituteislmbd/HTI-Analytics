@@ -1,0 +1,259 @@
+/* =========================================
+   1. PAGE LAYOUT & MAIN PLAYER SECTION
+========================================= */
+
+.video-page {
+  background-color: #fcfcfc;
+  padding-bottom: 64px;
+}
+
+.main-video-section {
+  background-color: #ffffff;
+  padding: 44px 5%;
+  text-align: center;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.page-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.75rem, 4vw, 2.6rem);
+  margin: 0 0 28px;
+  color: #1e293b;
+  font-weight: 600;
+}
+
+.video-container {
+  position: relative;
+  max-width: 900px;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin: 0 auto 32px;
+  background: #000000;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+  overflow: hidden;
+}
+
+.iframe-player {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+.video-description {
+  max-width: 820px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.desc-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.4rem, 3vw, 1.9rem);
+  margin: 0 0 10px;
+  color: #1e293b;
+}
+
+.desc-text {
+  font-family: 'Lato', sans-serif;
+  font-size: 16px;
+  line-height: 1.75;
+  color: #4b5563;
+  margin: 0;
+}
+
+
+/* =========================================
+   2. GALLERY SECTION
+========================================= */
+
+.video-gallery-section {
+  padding: 48px 5% 16px;
+  text-align: center;
+  max-width: 1260px;
+  margin: 0 auto;
+}
+
+.gallery-category {
+  margin-bottom: 48px;
+}
+
+.category-title {
+  font-family: 'Lato', sans-serif;
+  font-size: clamp(1.25rem, 2.5vw, 1.5rem);
+  font-weight: 700;
+  margin: 0 0 24px;
+  color: #1e293b;
+}
+
+
+/* =========================================
+   3. VIDEO GRID & CARDS
+========================================= */
+
+.video-grid {
+  display: flex;
+  justify-content: center;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+
+.video-card {
+  width: clamp(240px, 29%, 290px);
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  background-color: #ffffff;
+  padding: 10px 10px 14px;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+  border: 1px solid #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  font-family: inherit;
+}
+
+.video-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(12, 78, 162, 0.12);
+}
+
+.video-card:active {
+  transform: scale(0.985);
+}
+
+.thumbnail-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin-bottom: 12px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.black-placeholder {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.play-circle {
+  width: 48px;
+  height: 48px;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  color: #ffffff;
+  background: rgba(12, 78, 162, 0.65);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-left: 3px;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.video-card:hover .play-circle {
+  transform: scale(1.08);
+  background-color: #D71920;
+  border-color: #D71920;
+}
+
+.duration {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  background: rgba(0, 0, 0, 0.82);
+  color: #ffffff;
+  padding: 2px 7px;
+  font-size: 11px;
+  border-radius: 4px;
+  font-weight: 700;
+}
+
+.video-title {
+  font-family: 'Lato', sans-serif;
+  font-size: 15px;
+  color: #0C4EA2;
+  font-weight: 700;
+  text-align: center;
+  margin: 0;
+  line-height: 1.35;
+}
+
+.video-card:hover .video-title {
+  color: #D71920;
+}
+
+
+/* =========================================
+   4. RESPONSIVE (TABLET, PORTRAIT & LANDSCAPE)
+========================================= */
+
+@media screen and (max-width: 900px) {
+  .video-card {
+    width: calc(50% - 12px);
+    max-width: 340px;
+  }
+
+  .video-grid.single-item .video-card {
+    width: 100%;
+    max-width: 340px;
+  }
+}
+
+/* Mobile Portrait (<= 600px) */
+@media screen and (max-width: 600px) and (min-height: 501px) {
+  .main-video-section {
+    padding: 28px 4%;
+  }
+
+  .video-gallery-section {
+    padding: 32px 4% 8px;
+  }
+
+  .gallery-category {
+    margin-bottom: 36px;
+  }
+
+  .video-grid {
+    gap: 16px;
+  }
+
+  .video-card {
+    width: 100%;
+    max-width: 380px;
+  }
+}
+
+/* Mobile Landscape (<= 1000px width, <= 500px height) */
+@media screen and (max-width: 1000px) and (max-height: 500px) {
+  .main-video-section {
+    padding: 20px 4%;
+  }
+
+  .page-title {
+    margin-bottom: 16px;
+  }
+
+  .video-container {
+    max-width: 540px;
+    margin-bottom: 20px;
+  }
+
+  .video-gallery-section {
+    padding: 28px 4% 8px;
+  }
+
+  .gallery-category {
+    margin-bottom: 30px;
+  }
+
+  .video-card {
+    width: calc(50% - 10px);
+    max-width: 320px;
+  }
+}

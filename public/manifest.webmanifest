@@ -1,0 +1,17 @@
+{
+  "name": "Hair Transplant Institute (HTI) Islamabad",
+  "short_name": "HTI Islamabad",
+  "description": "Surgeon-led hair transplant clinic in Islamabad offering FUE, DHI and FUT by Dr. Humayun Mohmand and Dr. Shahrukh Mohmand.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0C4EA2",
+  "icons": [
+    {
+      "src": "/hti-preview.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}

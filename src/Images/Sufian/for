@@ -1,0 +1,1 @@
+import Sufian_Before_5 from '../Images/Sufian/D:\hti\Htiwebinterface-main\src\Images\Zain Sufian_Before_5.webp in (*.jpg *.jpeg *.png *.webp *.svg) do @echo import Sufian_Before_5 from '../Images/Zain/Sufian_Before_5.webp';

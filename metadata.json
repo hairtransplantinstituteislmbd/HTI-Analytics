@@ -1,0 +1,6 @@
+{
+  "name": "Hair Transplant Institute (HTI)",
+  "description": "Hair Transplant Institute Islamabad – FUE, DHI and FUT hair transplants by Dr. Humayun. Natural results, ISHRS fellowship.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,490 @@
+/* =========================================
+   NAVBAR (3-Zone Floating Pill Tray Design)
+========================================= */
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 92px;
+  padding: 0 4%;
+  box-sizing: border-box;
+  background: rgba(250, 252, 255, 0.9);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+  z-index: 2000;
+  transition: height 0.28s ease, box-shadow 0.28s ease, background-color 0.28s ease;
+}
+
+.navbar.scrolled {
+  height: 76px;
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 6px 24px rgba(15, 23, 42, 0.07);
+}
+
+/* =========================================
+   LEFT: LOGO
+========================================= */
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  text-decoration: none;
+  transition: background-color 0.25s ease, padding 0.25s ease;
+}
+
+.nav-logo-img {
+  width: auto;
+  height: 62px;
+  display: block;
+  object-fit: contain;
+  transition: height 0.28s ease;
+}
+
+.navbar.scrolled .nav-logo-img {
+  height: 50px;
+}
+
+/* =========================================
+   CENTER: FLOATING WHITE PILL TRAY
+========================================= */
+
+.nav-pill-tray {
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 16px;
+  padding: 5px 6px;
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links li {
+  margin: 0;
+  padding: 0;
+}
+
+.nav-pill-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 15px;
+  border-radius: 11px;
+  color: #334155;
+  font-family: 'Lato', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.1px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.nav-pill-link:hover {
+  color: #0C4EA2;
+  background: rgba(12, 78, 162, 0.05);
+}
+
+.nav-pill-link.active {
+  background: #eaf1fd;
+  color: #0f172a;
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px rgba(12, 78, 162, 0.25);
+}
+
+.nav-pill-link.active::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 22px;
+  height: 3px;
+  background: #0C4EA2;
+  border-radius: 999px;
+}
+
+/* =========================================
+   COMPACT 3-THEME SEGMENTED SWITCHER
+========================================= */
+
+.header-theme-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.05);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  flex-shrink: 0;
+}
+
+.theme-chip-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: #64748b;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease, transform 0.12s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.theme-chip-btn:hover {
+  color: #0f172a;
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.theme-chip-btn:active {
+  transform: scale(0.92);
+}
+
+.theme-chip-btn.theme-light.active {
+  background: #ffffff;
+  color: #0C4EA2;
+  box-shadow: 0 1px 4px rgba(12, 78, 162, 0.18);
+}
+
+.theme-chip-btn.theme-dark.active {
+  background: #0f172a;
+  color: #38bdf8;
+  box-shadow: 0 1px 5px rgba(2, 6, 23, 0.4);
+}
+
+.theme-chip-btn.theme-champagne.active {
+  background: #f5ead8;
+  color: #9a6324;
+  box-shadow: 0 1px 4px rgba(154, 99, 36, 0.22);
+}
+
+/* =========================================
+   RIGHT: THEME + LET'S TALK + MENU CARDS
+========================================= */
+
+.nav-right-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-shrink: 0;
+}
+
+.nav-right-actions .header-theme-switcher {
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  border-radius: 13px;
+  padding: 4px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+}
+
+.nav-right-actions .theme-chip-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+}
+
+.lets-talk-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 16px;
+  min-height: 42px;
+  background: #ffffff;
+  color: #0f172a;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  border-radius: 14px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+  font-family: 'Lato', sans-serif;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.lets-talk-btn:hover {
+  color: #0C4EA2;
+  border-color: rgba(12, 78, 162, 0.35);
+  box-shadow: 0 6px 18px rgba(12, 78, 162, 0.12);
+  transform: translateY(-1px);
+}
+
+.menu-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 14px;
+  min-height: 42px;
+  background: #ffffff;
+  color: #0C4EA2;
+  border: 1px solid rgba(12, 78, 162, 0.2);
+  border-radius: 14px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+  font-family: 'Lato', sans-serif;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.menu-btn:hover,
+.menu-btn.active {
+  color: #ffffff;
+  background: #0C4EA2;
+  border-color: #0C4EA2;
+}
+
+/* =========================================
+   MOBILE ACTIONS CLUSTER
+========================================= */
+
+.mobile-nav-actions {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 13px;
+  padding: 4px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+}
+
+.mobile-menu-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 34px;
+  padding: 6px 11px;
+  border: 1px solid rgba(12, 78, 162, 0.22);
+  border-radius: 9px;
+  background: #eaf1fd;
+  color: #0C4EA2;
+  font-family: 'Lato', sans-serif;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.mobile-menu-btn.active {
+  background: #0C4EA2;
+  color: #ffffff;
+  border-color: #0C4EA2;
+}
+
+.mobile-menu-btn:active {
+  transform: scale(0.95);
+}
+
+/* =========================================
+   TABLET LANDSCAPE (1001px - 1260px)
+========================================= */
+
+@media screen and (min-width: 1001px) and (max-width: 1260px) {
+  .navbar {
+    height: 84px;
+    padding: 0 2.5%;
+    gap: 8px;
+  }
+
+  .navbar.scrolled {
+    height: 70px;
+  }
+
+  .nav-logo-img {
+    height: 50px;
+  }
+
+  .navbar.scrolled .nav-logo-img {
+    height: 42px;
+  }
+
+  .nav-pill-tray {
+    padding: 4px;
+    border-radius: 14px;
+  }
+
+  .nav-pill-link {
+    padding: 7px 10px;
+    font-size: 13px;
+  }
+
+  .nav-right-actions .theme-chip-btn {
+    width: 28px;
+    height: 28px;
+  }
+
+  .lets-talk-btn,
+  .menu-btn {
+    padding: 8px 11px;
+    font-size: 12px;
+    min-height: 38px;
+  }
+}
+
+/* =========================================
+   TABLET PORTRAIT (<= 1000px)
+========================================= */
+
+@media screen and (max-width: 1000px) {
+  .navbar {
+    height: 72px;
+    padding: 0 18px;
+  }
+
+  .navbar.scrolled {
+    height: 66px;
+  }
+
+  .nav-pill-tray,
+  .nav-right-actions {
+    display: none;
+  }
+
+  .mobile-nav-actions {
+    display: flex;
+  }
+
+  .nav-logo-img {
+    height: 48px;
+  }
+
+  .navbar.scrolled .nav-logo-img {
+    height: 42px;
+  }
+}
+
+/* =========================================
+   MOBILE PORTRAIT (<= 600px)
+========================================= */
+
+@media screen and (max-width: 600px) {
+  .navbar {
+    height: 64px;
+    padding: 0 12px;
+  }
+
+  .navbar.scrolled {
+    height: 58px;
+  }
+
+  .nav-logo-img {
+    height: 42px;
+  }
+
+  .navbar.scrolled .nav-logo-img {
+    height: 36px;
+  }
+
+  .mobile-nav-actions {
+    padding: 3px;
+    gap: 5px;
+    border-radius: 12px;
+  }
+
+  .header-theme-switcher {
+    padding: 2px;
+    gap: 1px;
+    border-radius: 9px;
+  }
+
+  .theme-chip-btn {
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+  }
+
+  .mobile-menu-btn {
+    min-height: 30px;
+    padding: 5px 9px;
+    font-size: 11px;
+    border-radius: 8px;
+  }
+}
+
+/* =========================================
+   MOBILE LANDSCAPE (Short Height <= 500px)
+========================================= */
+
+@media screen and (max-width: 1000px) and (max-height: 500px) {
+  .navbar,
+  .navbar.scrolled {
+    height: 52px;
+    padding: 0 14px;
+  }
+
+  .nav-logo-img,
+  .navbar.scrolled .nav-logo-img {
+    height: 34px;
+  }
+
+  .mobile-nav-actions {
+    padding: 3px;
+    gap: 4px;
+  }
+
+  .theme-chip-btn {
+    width: 25px;
+    height: 25px;
+  }
+
+  .mobile-menu-btn {
+    min-height: 29px;
+    padding: 4px 9px;
+    font-size: 10.5px;
+  }
+}
+
+/* =========================================
+   VERY SMALL MOBILE (<= 360px)
+========================================= */
+
+@media screen and (max-width: 360px) {
+  .navbar {
+    padding: 0 9px;
+    gap: 6px;
+  }
+
+  .nav-logo-img {
+    height: 36px;
+  }
+
+  .theme-chip-btn {
+    width: 24px;
+    height: 24px;
+  }
+
+  .mobile-menu-btn {
+    padding: 4px 7px;
+    font-size: 10px;
+  }
+}
