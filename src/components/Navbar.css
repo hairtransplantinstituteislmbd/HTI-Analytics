@@ -217,9 +217,9 @@
   border-radius: 14px;
   box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
   font-family: 'Lato', sans-serif;
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 700;
-  letter-spacing: 0.7px;
+  letter-spacing: 0.25px;
   text-decoration: none;
   white-space: nowrap;
   transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
@@ -309,10 +309,10 @@
    TABLET LANDSCAPE (1001px - 1260px)
 ========================================= */
 
-@media screen and (min-width: 1001px) and (max-width: 1260px) {
+@media screen and (min-width: 1001px) and (max-width: 1280px) {
   .navbar {
     height: 84px;
-    padding: 0 2.5%;
+    padding: 0 2%;
     gap: 8px;
   }
 
@@ -321,11 +321,11 @@
   }
 
   .nav-logo-img {
-    height: 50px;
+    height: 48px;
   }
 
   .navbar.scrolled .nav-logo-img {
-    height: 42px;
+    height: 40px;
   }
 
   .nav-pill-tray {
@@ -334,20 +334,24 @@
   }
 
   .nav-pill-link {
-    padding: 7px 10px;
-    font-size: 13px;
+    padding: 7px 9px;
+    font-size: 12.5px;
+  }
+
+  .nav-right-actions {
+    gap: 6px;
   }
 
   .nav-right-actions .theme-chip-btn {
-    width: 28px;
-    height: 28px;
+    width: 26px;
+    height: 26px;
   }
 
   .lets-talk-btn,
   .menu-btn {
     padding: 8px 11px;
     font-size: 12px;
-    min-height: 38px;
+    min-height: 36px;
   }
 }
 

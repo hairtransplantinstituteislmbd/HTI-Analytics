@@ -339,10 +339,37 @@ body,
 }
 
 /* ExpertCare & Results & Procedures & AboutInstitute */
-[data-theme="dark"] .expert-section,
-[data-theme="dark"] .about-institute-section {
+[data-theme="dark"] .expert-section {
   background-color: #0e1424;
   color: #e2e8f0;
+}
+
+[data-theme="dark"] .about-institute-section {
+  --ai-section-bg: #0b1120;
+  background: radial-gradient(circle at 65% 32%, #131c33 0%, #0b1120 62%, #080d18 100%);
+  color: #e2e8f0;
+}
+
+[data-theme="dark"] .ai-eyebrow {
+  color: #93c5fd;
+}
+
+[data-theme="dark"] .ai-eyebrow-line {
+  background: linear-gradient(90deg, rgba(96, 165, 250, 0.12), rgba(96, 165, 250, 0.55));
+}
+
+[data-theme="dark"] .ai-cred-pill {
+  background: linear-gradient(90deg, rgba(30, 58, 138, 0.36), rgba(15, 23, 42, 0.82));
+  border-color: rgba(96, 165, 250, 0.28);
+}
+
+[data-theme="dark"] .ai-cred-label {
+  color: #e2e8f0;
+}
+
+[data-theme="dark"] .ai-cta-banner {
+  background: linear-gradient(135deg, #1d4ed8 0%, #0f2c6b 100%);
+  border: 1px solid rgba(96, 165, 250, 0.3);
 }
 
 [data-theme="dark"] .results-section {
@@ -369,11 +396,6 @@ body,
   color: #cbd5e1;
 }
 
-[data-theme="dark"] .ai-list li {
-  color: #f1f5f9;
-}
-
-[data-theme="dark"] .ai-check-icon,
 [data-theme="dark"] .ai-link {
   color: #60a5fa;
   border-bottom-color: #60a5fa;
@@ -744,11 +766,24 @@ body,
   color: #0F294D;
 }
 
+[data-theme="champagne"] .about-institute-section {
+  --ai-section-bg: #f4ece0;
+  background: radial-gradient(circle at 65% 32%, #fdfaf3 0%, #f4ece0 60%, #eadec9 100%);
+}
+
+[data-theme="champagne"] .ai-cred-pill {
+  background: linear-gradient(90deg, rgba(255, 253, 248, 0.94), rgba(245, 234, 216, 0.72));
+  border-color: rgba(154, 99, 36, 0.28);
+}
+
+[data-theme="champagne"] .ai-heading {
+  color: #0b2d5c;
+}
+
 [data-theme="champagne"] .serif-heading,
 [data-theme="champagne"] .centered-heading,
 [data-theme="champagne"] .expert-heading,
 [data-theme="champagne"] .main-heading,
-[data-theme="champagne"] .ai-heading,
 [data-theme="champagne"] .footer-heading,
 [data-theme="champagne"] .menu-header {
   color: #1f1a17;

@@ -1,23 +1,63 @@
 /* src/components/AboutInstitute.css */
 
 .about-institute-section {
-  background-color: #f4f4f4;
-  padding: 64px 0 0;
-  color: #333;
+  --ai-section-bg: #edf4fc;
+  position: relative;
+  background: radial-gradient(circle at 65% 32%, #f8fbff 0%, #eaf2fc 58%, #dce9fa 100%);
+  padding: 56px 0 0;
+  color: #162c46;
   overflow: hidden;
 }
 
+/* =========================================
+   DECORATIVE CLINICAL BACKDROP
+========================================= */
+
+.ai-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.ai-desktop-wave-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.ai-follicle-watermark {
+  position: absolute;
+  top: 24px;
+  right: 12px;
+  width: 240px;
+  height: 300px;
+  opacity: 0.75;
+}
+
+.ai-mobile-wave-bg {
+  display: none;
+}
+
+/* =========================================
+   TWO TRANSPARENT CONTAINERS
+========================================= */
+
 .ai-containers {
-  width: min(92%, 1240px);
+  position: relative;
+  z-index: 3;
+  width: min(92%, 1280px);
   margin: 0 auto;
   display: grid;
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.2fr);
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.24fr);
   align-items: stretch;
-  gap: clamp(24px, 4vw, 56px);
+  gap: clamp(24px, 3.8vw, 54px);
   background: transparent;
 }
 
-/* Completely transparent inner containers */
 .ai-container-card,
 .ai-photo-container,
 .ai-writing-container {
@@ -29,6 +69,8 @@
 
 /* --- CONTAINER 1: PHOTO --- */
 .ai-photo-container {
+  position: relative;
+  min-height: 510px;
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -37,6 +79,9 @@
 }
 
 .ai-image-col {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
   width: 100%;
   height: 100%;
   display: flex;
@@ -45,15 +90,14 @@
 }
 
 .ai-image-col img {
-  height: clamp(410px, 36vw, 490px);
+  height: 150%;
   width: auto;
-  max-width: 100%;
+  max-width: none;
   object-fit: contain;
   object-position: bottom center;
   display: block;
-  transform: scale(1.26);
-  transform-origin: bottom center;
-  filter: drop-shadow(0 12px 26px rgba(15, 23, 42, 0.16));
+  transform: translateY(15%);
+  filter: drop-shadow(0 12px 26px rgba(4, 24, 58, 0.32));
 }
 
 /* --- CONTAINER 2: WRITING --- */
@@ -61,7 +105,7 @@
   display: flex;
   align-items: center;
   justify-content: flex-start;
-  padding: 8px 0 64px;
+  padding: 6px 0 64px;
 }
 
 .ai-text-col {
@@ -71,118 +115,259 @@
   justify-content: center;
 }
 
+.ai-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 10px;
+  font-family: 'Lato', sans-serif;
+  font-size: clamp(11px, 1vw, 13px);
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #334155;
+}
+
+.ai-eyebrow-line {
+  flex: 1;
+  max-width: 110px;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(12, 78, 162, 0.12), rgba(12, 78, 162, 0.45));
+}
+
+.ai-eyebrow-line:last-child {
+  background: linear-gradient(90deg, rgba(12, 78, 162, 0.45), rgba(12, 78, 162, 0.12));
+}
+
 .ai-heading {
   font-family: 'Playfair Display', serif;
-  font-size: clamp(28px, 3.8vw, 46px);
-  font-weight: 400;
-  margin: 0 0 20px;
-  color: #222;
-  line-height: 1.15;
+  font-size: clamp(32px, 4.3vw, 56px);
+  font-weight: 700;
+  margin: 0 0 18px;
+  color: #0b2d5c;
+  line-height: 1.04;
+  letter-spacing: -0.5px;
 }
 
 .ai-desc {
   font-family: 'Lato', sans-serif;
-  font-size: 16.5px;
-  line-height: 1.75;
-  color: #444;
-  margin: 0 0 22px;
+  font-size: clamp(14.5px, 1.05vw, 15.8px);
+  line-height: 1.65;
+  color: #1e293b;
+  margin: 0 0 20px;
   text-align: left;
 }
 
+.ai-link {
+  color: #093d86;
+  text-decoration: none;
+  border-bottom: 1.5px solid #093d86;
+  font-weight: 700;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.ai-link:hover {
+  color: #D71920;
+  border-bottom-color: #D71920;
+}
+
+/* --- 3 CREDENTIAL PILLS --- */
 .ai-list {
   list-style: none;
   padding: 0;
-  margin: 0 0 24px;
-}
-
-.ai-list li {
+  margin: 0 0 22px;
   display: flex;
-  align-items: flex-start;
+  flex-direction: column;
   gap: 10px;
-  font-family: 'Lato', sans-serif;
-  font-size: 16px;
-  font-weight: 700;
-  color: #222;
-  margin-bottom: 12px;
-  line-height: 1.5;
 }
 
-.ai-check-icon {
-  color: #0C4EA2;
+.ai-cred-pill {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: fit-content;
+  max-width: 100%;
+  padding: 6px 20px 6px 6px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(219, 234, 254, 0.92), rgba(239, 246, 255, 0.72));
+  border: 1px solid rgba(147, 197, 253, 0.65);
+  box-shadow: 0 3px 10px rgba(12, 78, 162, 0.06);
+}
+
+.ai-cred-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0b3c7d 0%, #072856 100%);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   flex-shrink: 0;
-  margin-top: 3px;
+  box-shadow: 0 3px 8px rgba(7, 40, 86, 0.25);
+}
+
+.ai-cred-label {
+  font-family: 'Lato', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: #0f294d;
+  line-height: 1.35;
+}
+
+/* --- BOTTOM APPOINTMENT BANNER CAPSULE --- */
+.ai-cta-banner {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: fit-content;
+  max-width: 100%;
+  padding: 12px 22px 12px 14px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #0b356e 0%, #072652 100%);
+  color: #f8fafc;
+  box-shadow: 0 10px 24px rgba(7, 38, 82, 0.22);
+}
+
+.ai-cta-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
 
 .ai-contact-text {
   font-family: 'Lato', sans-serif;
-  font-size: 16px;
-  line-height: 1.7;
-  color: #444;
+  font-size: 13.8px;
+  line-height: 1.45;
+  color: #e2e8f0;
   margin: 0;
 }
 
-.ai-link {
-  color: #0C4EA2;
-  text-decoration: none;
-  border-bottom: 1px solid #0C4EA2;
+.ai-banner-link {
+  color: #ffffff;
   font-weight: 700;
-  transition: all 0.25s ease;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.2s ease;
 }
 
-.ai-link:hover {
-  background-color: #D71920;
-  color: white;
-  border-bottom-color: #D71920;
+.ai-banner-link:hover {
+  color: #fcd34d;
 }
 
 /* =========================================
-   RESPONSIVE TABLET PORTRAIT (<= 960px)
+   TABLET & MOBILE PORTRAIT (<= 960px)
+   Exact order:
+   1. Transparent Photo Container FIRST
+   2. Eyebrow + Heading + Bio + Pills + Navy CTA Banner
 ========================================= */
 
 @media screen and (max-width: 960px) {
   .about-institute-section {
-    padding: 40px 0 0;
+    padding: 0;
+  }
+
+  .ai-backdrop {
+    display: none;
   }
 
   .ai-containers {
     grid-template-columns: 1fr;
-    width: 92%;
-    gap: 20px;
+    width: 100%;
+    gap: 0;
   }
 
+  /* 1. PHOTO CONTAINER ON TOP WITH CURVED NAVY & GOLD WAVE */
   .ai-photo-container {
-    height: 350px;
+    min-height: 0;
+    height: 340px;
+    background: radial-gradient(circle at 50% 45%, #dbeafe 0%, #083b82 95%);
     align-items: flex-end;
     justify-content: center;
   }
 
+  .ai-mobile-wave-bg {
+    display: block;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 100px;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .ai-mobile-wave-bg svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .ai-image-col {
+    position: relative;
+    inset: auto;
+  }
+
   .ai-image-col img {
     height: 100%;
-    max-height: 350px;
+    max-height: 340px;
     width: auto;
     max-width: 100%;
-    transform: scale(1.26);
+    transform: scale(1.25);
     transform-origin: bottom center;
   }
 
+  /* 2. WRITING CONTAINER BELOW PHOTO */
   .ai-writing-container {
-    padding: 4px 0 48px;
+    width: 92%;
+    margin: 0 auto;
+    padding: 18px 0 44px;
     justify-content: center;
   }
 
   .ai-text-col {
-    max-width: 760px;
+    max-width: 720px;
     align-items: center;
     text-align: center;
   }
 
+  .ai-eyebrow {
+    justify-content: center;
+    width: 100%;
+    gap: 10px;
+  }
+
+  .ai-eyebrow-line {
+    max-width: 48px;
+  }
+
   .ai-desc {
-    text-align: center;
+    text-align: left;
   }
 
   .ai-list {
+    width: 100%;
+    align-items: stretch;
+  }
+
+  .ai-cred-pill {
+    width: 100%;
     text-align: left;
-    display: inline-block;
+    border-radius: 16px;
+  }
+
+  .ai-cta-banner {
+    width: 100%;
+    border-radius: 18px;
+    text-align: left;
+    padding: 14px 16px;
   }
 }
 
@@ -191,34 +376,52 @@
 ========================================= */
 
 @media screen and (max-width: 600px) and (min-height: 501px) {
-  .about-institute-section {
-    padding: 28px 0 0;
-  }
-
-  .ai-containers {
-    width: 92%;
-    gap: 16px;
-  }
-
   .ai-photo-container {
-    height: 300px;
+    height: 295px;
   }
 
   .ai-image-col img {
     height: 100%;
-    max-height: 300px;
-    transform: scale(1.27);
+    max-height: 295px;
+    transform: scale(1.26);
     transform-origin: bottom center;
   }
 
   .ai-writing-container {
-    padding: 0 0 40px;
+    width: 92%;
+    padding: 14px 0 38px;
   }
 
-  .ai-desc,
-  .ai-list li,
+  .ai-eyebrow {
+    font-size: 10.5px;
+    letter-spacing: 2px;
+  }
+
+  .ai-heading {
+    font-size: clamp(30px, 8.2vw, 38px);
+    margin-bottom: 14px;
+  }
+
+  .ai-desc {
+    font-size: 14.5px;
+    line-height: 1.65;
+  }
+
+  .ai-cred-pill {
+    padding: 6px 14px 6px 6px;
+  }
+
+  .ai-cred-icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .ai-cred-label {
+    font-size: 13px;
+  }
+
   .ai-contact-text {
-    font-size: 15px;
+    font-size: 13.5px;
   }
 }
 
@@ -228,7 +431,19 @@
 
 @media screen and (max-width: 1000px) and (max-height: 500px) {
   .about-institute-section {
-    padding: 24px 0 0;
+    padding: 20px 0 0;
+  }
+
+  .ai-backdrop {
+    display: block;
+  }
+
+  .ai-mobile-wave-bg {
+    display: none;
+  }
+
+  .ai-follicle-watermark {
+    display: none;
   }
 
   .ai-containers {
@@ -239,22 +454,29 @@
   }
 
   .ai-photo-container {
-    height: 260px;
+    height: 270px;
+    background: transparent;
     align-self: flex-end;
     justify-content: center;
   }
 
+  .ai-image-col {
+    position: relative;
+    inset: auto;
+  }
+
   .ai-image-col img {
     height: 100%;
-    max-height: 260px;
+    max-height: 270px;
     width: auto;
     max-width: 100%;
-    transform: scale(1.26);
+    transform: scale(1.25);
     transform-origin: bottom center;
   }
 
   .ai-writing-container {
-    padding: 0 0 28px;
+    width: 100%;
+    padding: 0 0 24px;
     justify-content: flex-start;
   }
 
@@ -263,12 +485,45 @@
     text-align: left;
   }
 
-  .ai-desc {
-    text-align: left;
-    font-size: 14px;
+  .ai-eyebrow {
+    justify-content: flex-start;
+    font-size: 10px;
   }
 
-  .ai-list li {
-    font-size: 14px;
+  .ai-heading {
+    font-size: 28px;
+    margin-bottom: 10px;
+  }
+
+  .ai-desc {
+    font-size: 13.5px;
+    margin-bottom: 12px;
+  }
+
+  .ai-list {
+    gap: 7px;
+    margin-bottom: 14px;
+  }
+
+  .ai-cred-pill {
+    padding: 4px 12px 4px 4px;
+  }
+
+  .ai-cred-icon {
+    width: 26px;
+    height: 26px;
+  }
+
+  .ai-cred-label {
+    font-size: 12px;
+  }
+
+  .ai-cta-banner {
+    padding: 8px 14px;
+    border-radius: 14px;
+  }
+
+  .ai-contact-text {
+    font-size: 12.5px;
   }
 }

@@ -130,10 +130,10 @@ const Navbar = () => {
             target="_blank"
             rel="noopener noreferrer"
             className="lets-talk-btn"
-            aria-label="Let's talk on WhatsApp +92 321 5000242"
+            aria-label="Get consultation on WhatsApp +92 321 5000242"
             title="+92(321)5000242"
           >
-            <span>LET&apos;S TALK</span>
+            <span>Get Consultation</span>
             <ArrowUpRight size={15} strokeWidth={2.2} aria-hidden="true" />
           </a>
 
