@@ -21,7 +21,7 @@ const img1 = Menutop1;
 const img2 = Menutop2;
 const img3 = Menutop3;
 
-const MenuOverlay = ({ isOpen, onClose }) => {
+const MenuOverlay = ({ isOpen, onClose, onServiceJump }) => {
   const [showServicesOnly, setShowServicesOnly] = useState(false);
   const [prevIsOpen, setPrevIsOpen] = useState(isOpen);
 
@@ -80,6 +80,12 @@ const MenuOverlay = ({ isOpen, onClose }) => {
                 <li>
                   <Link to="/" onClick={onClose}>
                     <span>Home</span>
+                    <ChevronRight size={16} className="menu-chevron" aria-hidden="true" />
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/services" onClick={onClose}>
+                    <span>Services (FUT &amp; FUE)</span>
                     <ChevronRight size={16} className="menu-chevron" aria-hidden="true" />
                   </Link>
                 </li>
@@ -185,9 +191,18 @@ const MenuOverlay = ({ isOpen, onClose }) => {
             </h2>
 
             <ul className="menu-list">
+              <li>
+                <Link to="/services" onClick={onClose}>
+                  <span>All Services (FUT &amp; FUE Hub)</span>
+                  <ChevronRight size={16} className="menu-chevron" aria-hidden="true" />
+                </Link>
+              </li>
               {servicesData.map((service) => (
                 <li key={service.id}>
-                  <Link to={`/service/${service.id}`} onClick={onClose}>
+                  <Link
+                    to={`/services#${service.id}`}
+                    onClick={onServiceJump || onClose}
+                  >
                     <span>{service.title}</span>
                     <ChevronRight size={16} className="menu-chevron" aria-hidden="true" />
                   </Link>

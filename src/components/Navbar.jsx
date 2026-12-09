@@ -1,13 +1,24 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import './Navbar.css';
 import MenuOverlay from './MenuOverlay';
 import logo from '../Images/newnavbarlogo.webp';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, ArrowUpRight, Sun, Moon, Sparkles } from 'lucide-react';
+import {
+  Menu,
+  X,
+  ArrowUpRight,
+  Sun,
+  Moon,
+  Sparkles,
+  ChevronDown,
+  ChevronRight,
+} from 'lucide-react';
 import { useTheme } from './ThemeContext';
+import { servicesData } from '../servicesData';
 
 const NAV_ITEMS = [
   { to: '/', label: 'Home' },
+  { to: '/services', label: 'Services', hasDropdown: true },
   { to: '/fellowship', label: 'Fellowship' },
   { to: '/gallery', label: 'Gallery' },
   { to: '/videos', label: 'Video' },
@@ -24,16 +35,20 @@ const THEME_OPTIONS = [
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [servicesDropdownOpen, setServicesDropdownOpen] = useState(false);
+  const dropdownRef = useRef(null);
   const { pathname } = useLocation();
   const { theme, setTheme } = useTheme();
   const normalizedPath = pathname.replace(/\/$/, '') || '/';
 
   const toggleMenu = () => {
+    setServicesDropdownOpen(false);
     setIsMenuOpen((prev) => !prev);
   };
 
   const handleLinkClick = () => {
     setIsMenuOpen(false);
+    setServicesDropdownOpen(false);
 
     setTimeout(() => {
       window.scrollTo({
@@ -43,20 +58,36 @@ const Navbar = () => {
     }, 0);
   };
 
+  const handleServiceDropClick = () => {
+    setIsMenuOpen(false);
+    setServicesDropdownOpen(false);
+  };
+
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 40);
     };
 
+    const handleOutsideClick = (e) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
+        setServicesDropdownOpen(false);
+      }
+    };
+
     window.addEventListener('scroll', handleScroll, { passive: true });
+    document.addEventListener('mousedown', handleOutsideClick);
 
     return () => {
       window.removeEventListener('scroll', handleScroll);
+      document.removeEventListener('mousedown', handleOutsideClick);
     };
   }, []);
 
   const isNavActive = (itemTo) => {
     if (itemTo === '/') return normalizedPath === '/';
+    if (itemTo === '/services') {
+      return normalizedPath === '/services' || normalizedPath.startsWith('/service/');
+    }
     if (itemTo === '/gallery') {
       return normalizedPath === '/gallery' || normalizedPath.startsWith('/patient-details');
     }
@@ -84,6 +115,9 @@ const Navbar = () => {
     </div>
   );
 
+  const coreSurgicalServices = servicesData.slice(0, 3);
+  const additionalServices = servicesData.slice(3);
+
   return (
     <>
       <header className={`navbar ${scrolled ? 'scrolled' : ''}`}>
@@ -105,6 +139,88 @@ const Navbar = () => {
           <ul className="nav-links">
             {NAV_ITEMS.map((item) => {
               const active = isNavActive(item.to);
+
+              if (item.hasDropdown) {
+                return (
+                  <li
+                    key={item.to}
+                    ref={dropdownRef}
+                    className={`nav-services-dropdown-wrap ${servicesDropdownOpen ? 'open' : ''}`}
+                    onMouseEnter={() => setServicesDropdownOpen(true)}
+                    onMouseLeave={() => setServicesDropdownOpen(false)}
+                  >
+                    <div className={`nav-services-trigger-group ${active ? 'active' : ''}`}>
+                      <Link
+                        to="/services"
+                        onClick={handleLinkClick}
+                        className={`nav-pill-link ${active ? 'active' : ''}`}
+                        aria-current={active ? 'page' : undefined}
+                      >
+                        {item.label}
+                      </Link>
+                      <button
+                        type="button"
+                        className="nav-dropdown-caret-btn"
+                        aria-expanded={servicesDropdownOpen}
+                        aria-label="Select FUT, FUE, or hair restoration service"
+                        onClick={() => setServicesDropdownOpen((prev) => !prev)}
+                      >
+                        <ChevronDown size={14} strokeWidth={2.2} aria-hidden="true" />
+                      </button>
+                    </div>
+
+                    {servicesDropdownOpen && (
+                      <div className="nav-services-dropdown" role="menu" aria-label="Hair restoration services">
+                        <div className="nav-dropdown-header-row">
+                          <Link
+                            to="/services"
+                            onClick={handleLinkClick}
+                            className="nav-dropdown-hub-link"
+                            role="menuitem"
+                          >
+                            <span>All FUT / FUE Services &amp; Search</span>
+                            <ChevronRight size={15} aria-hidden="true" />
+                          </Link>
+                        </div>
+
+                        <div className="nav-dropdown-section-label">FUT &amp; FUE Core</div>
+                        <ul className="nav-dropdown-list primary">
+                          {coreSurgicalServices.map((s) => (
+                            <li key={s.id}>
+                              <Link
+                                to={`/services#${s.id}`}
+                                onClick={handleServiceDropClick}
+                                className="nav-dropdown-item"
+                                role="menuitem"
+                              >
+                                <span className="nav-drop-code">{s.shortLabel}</span>
+                                <span className="nav-drop-title">{s.title}</span>
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+
+                        <div className="nav-dropdown-section-label">Specialized &amp; Regenerative</div>
+                        <ul className="nav-dropdown-list secondary">
+                          {additionalServices.map((s) => (
+                            <li key={s.id}>
+                              <Link
+                                to={`/services#${s.id}`}
+                                onClick={handleServiceDropClick}
+                                className="nav-dropdown-item compact"
+                                role="menuitem"
+                              >
+                                <span>{s.title}</span>
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+                  </li>
+                );
+              }
+
               return (
                 <li key={item.to}>
                   <Link
@@ -177,6 +293,7 @@ const Navbar = () => {
       <MenuOverlay
         isOpen={isMenuOpen}
         onClose={handleLinkClick}
+        onServiceJump={handleServiceDropClick}
       />
     </>
   );

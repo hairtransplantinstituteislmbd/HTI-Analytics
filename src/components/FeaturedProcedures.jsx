@@ -52,6 +52,9 @@ const FeaturedProcedures = () => {
             </p>
 
             <div className="testi-buttons-row">
+              <Link to="/services" className="btn-proc-hub">
+                <span>Compare FUT vs FUE &amp; All Services</span>
+              </Link>
               <Link to="/contact" className="btn-teal btn-call" onClick={() => window.scrollTo(0, 0)}>
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -74,12 +77,18 @@ const FeaturedProcedures = () => {
 
         {/* --- RIGHT: Image --- */}
         <div className="proc-img-col">
-          <img
-            loading="lazy"
-            decoding="async"
-            src={RanaNaveedBefore}
-            alt="Rana Naveed hair restoration case"
-          />
+          <figure className="proc-photo-frame">
+            <img
+              loading="lazy"
+              decoding="async"
+              src={RanaNaveedBefore}
+              alt="Ex Cricketer Rana Naveed hair restoration case"
+            />
+            <figcaption className="proc-photo-caption">
+              <span className="proc-caption-role">Ex Cricketer</span>
+              <span className="proc-caption-name">Rana Naveed</span>
+            </figcaption>
+          </figure>
         </div>
       </div>
     </div>

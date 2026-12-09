@@ -35,6 +35,12 @@ const DOCTOR_SEO = {
 
 const STATIC_PAGES = {
   '/': HOME,
+  '/services': {
+    title: 'FUT, FUE & Hair Transplant Services in Islamabad | HTI',
+    description:
+      'Explore FUT (Linear Strip), FUE (Follicular Unit Extraction), Hybrid FUT + FUE, PRP, and regenerative hair treatments with real patient results at HTI Islamabad.',
+    crumb: 'Services (FUT & FUE)',
+  },
   '/fellowship': {
     title: 'ISHRS Hair Restoration Fellowship Training | HTI Islamabad',
     description:

@@ -37,7 +37,10 @@ body,
 .about-container,
 .privacy-page,
 .detail-page,
-.htc {
+.htc,
+.services-hub-page,
+.services-hero-band,
+.service-showcase-card {
   transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
 }
 
@@ -605,6 +608,147 @@ body,
   border-color: rgba(148, 163, 184, 0.18);
 }
 
+/* Header Services Dropdown + Services Hub + Gallery Filter in Dark Mode */
+[data-theme="dark"] .nav-dropdown-caret-btn {
+  color: #cbd5e1;
+}
+
+[data-theme="dark"] .nav-dropdown-caret-btn:hover {
+  color: #60a5fa;
+  background: rgba(56, 189, 248, 0.12);
+}
+
+[data-theme="dark"] .nav-services-dropdown {
+  background: #131b2e;
+  border-color: rgba(148, 163, 184, 0.22);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.55);
+}
+
+[data-theme="dark"] .nav-dropdown-section-label {
+  color: #94a3b8;
+}
+
+[data-theme="dark"] .nav-dropdown-item,
+[data-theme="dark"] .nav-dropdown-item.compact {
+  color: #e2e8f0;
+}
+
+[data-theme="dark"] .nav-drop-code {
+  color: #60a5fa;
+}
+
+[data-theme="dark"] .nav-dropdown-item:hover {
+  background: rgba(56, 189, 248, 0.12);
+  color: #ffffff;
+}
+
+[data-theme="dark"] .services-hub-page {
+  background: #090d16;
+  color: #e2e8f0;
+}
+
+[data-theme="dark"] .services-hero-band {
+  background: radial-gradient(circle at 82% 18%, #15223d 0%, #0b1120 55%, #090d16 100%);
+  border-bottom-color: rgba(148, 163, 184, 0.14);
+}
+
+[data-theme="dark"] .services-eyebrow,
+[data-theme="dark"] .technique-code,
+[data-theme="dark"] .service-index-num,
+[data-theme="dark"] .linked-results-kicker,
+[data-theme="dark"] .linked-case-meta,
+[data-theme="dark"] .service-detail-kicker,
+[data-theme="dark"] .service-result-meta,
+[data-theme="dark"] .service-result-cta,
+[data-theme="dark"] .service-gallery-jump,
+[data-theme="dark"] .case-lightbox-meta {
+  color: #60a5fa;
+}
+
+[data-theme="dark"] .services-main-title,
+[data-theme="dark"] .technique-card-title,
+[data-theme="dark"] .service-card-title,
+[data-theme="dark"] .service-spec-item dd,
+[data-theme="dark"] .linked-results-heading,
+[data-theme="dark"] .linked-case-title,
+[data-theme="dark"] .service-detail-results-header h2,
+[data-theme="dark"] .service-detail-spec dd,
+[data-theme="dark"] .service-result-copy h3,
+[data-theme="dark"] .case-lightbox-header h3 {
+  color: #f8fafc;
+}
+
+[data-theme="dark"] .services-main-subtitle,
+[data-theme="dark"] .technique-card-sub,
+[data-theme="dark"] .service-card-lead,
+[data-theme="dark"] .service-card-body,
+[data-theme="dark"] .linked-case-summary,
+[data-theme="dark"] .case-lightbox-footer p {
+  color: #cbd5e1;
+}
+
+[data-theme="dark"] .technique-select-card,
+[data-theme="dark"] .services-search-form,
+[data-theme="dark"] .search-suggestions-panel,
+[data-theme="dark"] .quick-index-btn,
+[data-theme="dark"] .service-showcase-card,
+[data-theme="dark"] .services-empty-state,
+[data-theme="dark"] .service-result-tile,
+[data-theme="dark"] .case-lightbox-dialog {
+  background: #131b2e;
+  border-color: rgba(148, 163, 184, 0.18);
+  color: #e2e8f0;
+}
+
+[data-theme="dark"] .technique-select-card.active {
+  background: #1d4ed8;
+  border-color: #60a5fa;
+}
+
+[data-theme="dark"] .services-search-input,
+[data-theme="dark"] .search-suggestion-row {
+  color: #f8fafc;
+}
+
+[data-theme="dark"] .search-suggestion-row:hover {
+  background: rgba(56, 189, 248, 0.12);
+}
+
+[data-theme="dark"] .services-category-tabs,
+[data-theme="dark"] .gallery-filter-bar {
+  background: #0f172a;
+}
+
+[data-theme="dark"] .category-tab-btn,
+[data-theme="dark"] .gallery-filter-btn {
+  color: #cbd5e1;
+}
+
+[data-theme="dark"] .category-tab-btn.active {
+  background: #1e293b;
+  color: #f8fafc;
+}
+
+[data-theme="dark"] .gallery-filter-btn.active {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+[data-theme="dark"] .linked-case-card,
+[data-theme="dark"] .service-secondary-link,
+[data-theme="dark"] .case-preview-btn,
+[data-theme="dark"] .case-lightbox-close {
+  background: #0e1424;
+  border-color: rgba(148, 163, 184, 0.22);
+  color: #e2e8f0;
+}
+
+[data-theme="dark"] .case-detail-link,
+[data-theme="dark"] .linked-gallery-btn {
+  color: #60a5fa;
+  border-color: rgba(96, 165, 250, 0.35);
+}
+
 /* ==========================================================================
    THEME 3: WARM CHAMPAGNE SILK & ROYAL GOLD
    ========================================================================== */
@@ -804,4 +948,45 @@ body,
 [data-theme="champagne"] .card-icon-badge {
   background: rgba(154, 99, 36, 0.12);
   color: #8a5315;
+}
+
+/* Header Services Dropdown & Services Hub in Champagne Theme */
+[data-theme="champagne"] .nav-services-dropdown,
+[data-theme="champagne"] .technique-select-card,
+[data-theme="champagne"] .services-search-form,
+[data-theme="champagne"] .search-suggestions-panel,
+[data-theme="champagne"] .quick-index-btn,
+[data-theme="champagne"] .service-showcase-card,
+[data-theme="champagne"] .service-result-tile,
+[data-theme="champagne"] .case-lightbox-dialog {
+  background: #fffdf8;
+  border-color: rgba(154, 99, 36, 0.2);
+}
+
+[data-theme="champagne"] .services-hub-page {
+  background: #f6f1e7;
+}
+
+[data-theme="champagne"] .services-hero-band {
+  background: radial-gradient(circle at 82% 18%, #efe4d2 0%, #f6f1e7 58%, #fbf8f1 100%);
+  border-bottom-color: rgba(154, 99, 36, 0.18);
+}
+
+[data-theme="champagne"] .services-category-tabs,
+[data-theme="champagne"] .gallery-filter-bar {
+  background: rgba(154, 99, 36, 0.1);
+}
+
+[data-theme="champagne"] .gallery-filter-btn {
+  color: #463c34;
+}
+
+[data-theme="champagne"] .gallery-filter-btn.active {
+  background: #9a6324;
+  color: #ffffff;
+}
+
+[data-theme="champagne"] .linked-case-card {
+  background: #fbf8f1;
+  border-color: rgba(154, 99, 36, 0.16);
 }

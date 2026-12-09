@@ -6,6 +6,7 @@ import DoctorDetail from './components/DoctorDetail';
 import Gallery from './components/Gallery';
 import Fellowship from './components/Fellowship';
 import ServiceDetail from './components/ServiceDetail';
+import ServicesPage from './components/ServicesPage';
 import Footer from './components/Footer';
 import ContactForm from './components/ContactForm';
 import VideoPage from './components/VideoPage';
@@ -33,6 +34,7 @@ function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/doctor/:id" element={<DoctorDetail />} />
+        <Route path="/services" element={<ServicesPage />} />
         <Route path="/service/:id" element={<ServiceDetail />} />
         <Route path="/fellowship" element={<Fellowship />} />
         <Route path="/videos" element={<VideoPage />} />

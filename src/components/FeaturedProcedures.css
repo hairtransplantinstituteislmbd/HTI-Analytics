@@ -110,8 +110,32 @@
 
 .testi-buttons-row {
   display: flex;
-  gap: 16px;
+  gap: 14px;
   flex-wrap: wrap;
+  align-items: center;
+}
+
+.btn-proc-hub {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 12px 22px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(96, 165, 250, 0.55);
+  background: rgba(12, 78, 162, 0.25);
+  color: #ffffff;
+  font-family: 'Lato', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-proc-hub:hover {
+  background: #0C4EA2;
+  border-color: #60a5fa;
 }
 
 /* --- RIGHT SIDE IMAGE --- */
@@ -125,14 +149,59 @@
   justify-content: center;
 }
 
-.proc-img-col img {
+.proc-photo-frame {
+  position: relative;
   width: 100%;
   max-width: 520px;
-  height: auto;
-  object-fit: contain;
-  display: block;
-  filter: brightness(0.88);
+  margin: 0;
   border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+}
+
+.proc-photo-frame img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  display: block;
+}
+
+.proc-photo-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 52px 24px 18px;
+  background: linear-gradient(
+    180deg,
+    rgba(9, 13, 22, 0) 0%,
+    rgba(9, 13, 22, 0.58) 48%,
+    rgba(9, 13, 22, 0.92) 100%
+  );
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  pointer-events: none;
+}
+
+.proc-caption-role {
+  font-family: 'Lato', sans-serif;
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: #f5c451;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
+}
+
+.proc-caption-name {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(22px, 2.5vw, 31px);
+  font-weight: 600;
+  line-height: 1.15;
+  color: #ffffff;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
 }
 
 /* --- TABLET & MOBILE --- */
@@ -163,9 +232,14 @@
     padding: 0 20px;
   }
 
-  .proc-img-col img {
-    max-height: 360px;
+  .proc-photo-frame img {
+    max-height: 390px;
     object-fit: cover;
+    object-position: center 20%;
+  }
+
+  .proc-photo-caption {
+    padding: 42px 18px 14px;
   }
 }
 
@@ -181,7 +255,7 @@
     gap: 20px;
   }
 
-  .proc-img-col img {
-    max-height: 260px;
+  .proc-photo-frame img {
+    max-height: 280px;
   }
 }

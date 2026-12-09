@@ -122,6 +122,151 @@
 }
 
 /* =========================================
+   SERVICES HEADER DROPDOWN (FUT / FUE)
+   ========================================================= */
+
+.nav-services-dropdown-wrap {
+  position: relative;
+}
+
+.nav-services-trigger-group {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 11px;
+}
+
+.nav-dropdown-caret-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 32px;
+  margin-left: -6px;
+  margin-right: 4px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: #475569;
+  cursor: pointer;
+  transition: color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
+}
+
+.nav-dropdown-caret-btn:hover {
+  color: #0C4EA2;
+  background: rgba(12, 78, 162, 0.08);
+}
+
+.nav-services-dropdown-wrap.open .nav-dropdown-caret-btn svg {
+  transform: rotate(180deg);
+}
+
+.nav-services-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  width: 340px;
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  border-radius: 16px;
+  padding: 12px;
+  box-shadow: 0 20px 44px rgba(15, 23, 42, 0.14);
+  z-index: 2200;
+}
+
+.nav-services-dropdown::before {
+  content: '';
+  position: absolute;
+  top: -12px;
+  left: 0;
+  right: 0;
+  height: 12px;
+}
+
+.nav-dropdown-header-row {
+  margin-bottom: 10px;
+}
+
+.nav-dropdown-hub-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #0C4EA2;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.18s ease;
+}
+
+.nav-dropdown-hub-link:hover {
+  background: #093b7a;
+}
+
+.nav-dropdown-section-label {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: #64748b;
+  padding: 6px 8px 4px;
+}
+
+.nav-dropdown-list {
+  list-style: none;
+  margin: 0 0 6px;
+  padding: 0;
+}
+
+.nav-dropdown-list.secondary {
+  display: grid;
+  grid-template-columns: 1fr;
+  max-height: 220px;
+  overflow-y: auto;
+  margin-bottom: 0;
+}
+
+.nav-dropdown-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  text-decoration: none;
+  color: #0f172a;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.nav-dropdown-item:hover {
+  background: #eff6ff;
+  color: #0C4EA2;
+}
+
+.nav-drop-code {
+  font-size: 11px;
+  font-weight: 800;
+  color: #0C4EA2;
+  letter-spacing: 0.4px;
+}
+
+.nav-drop-title {
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.nav-dropdown-item.compact {
+  padding: 6px 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.nav-dropdown-item.compact:hover {
+  color: #0C4EA2;
+}
+
+/* =========================================
    COMPACT 3-THEME SEGMENTED SWITCHER
 ========================================= */
 
@@ -334,24 +479,31 @@
   }
 
   .nav-pill-link {
-    padding: 7px 9px;
-    font-size: 12.5px;
+    padding: 7px 7px;
+    font-size: 12px;
+  }
+
+  .nav-dropdown-caret-btn {
+    width: 20px;
+    height: 28px;
+    margin-left: -4px;
+    margin-right: 2px;
   }
 
   .nav-right-actions {
-    gap: 6px;
+    gap: 5px;
   }
 
   .nav-right-actions .theme-chip-btn {
-    width: 26px;
-    height: 26px;
+    width: 25px;
+    height: 25px;
   }
 
   .lets-talk-btn,
   .menu-btn {
-    padding: 8px 11px;
-    font-size: 12px;
-    min-height: 36px;
+    padding: 7px 10px;
+    font-size: 11.5px;
+    min-height: 35px;
   }
 }
 

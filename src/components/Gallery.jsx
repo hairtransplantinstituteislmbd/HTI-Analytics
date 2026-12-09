@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { galleryData } from '../galleryData';
 import './Gallery.css';
@@ -158,12 +158,29 @@ const ComparisonSlider = ({ item, detailLink }) => {
   );
 };
 
+const GALLERY_FILTERS = [
+  { id: 'all', label: 'All Results' },
+  { id: 'fue', label: 'FUE' },
+  { id: 'fut', label: 'FUT' },
+  { id: 'combo', label: 'Combo (FUE + FUT)' },
+];
 
 const Gallery = () => {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const rawProc = (searchParams.get('procedure') || 'all').toLowerCase();
+  const activeFilter = ['all', 'fue', 'fut', 'combo'].includes(rawProc) ? rawProc : 'all';
 
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
+
+  const handleFilterChange = (filterId) => {
+    if (filterId === 'all') {
+      setSearchParams({});
+    } else {
+      setSearchParams({ procedure: filterId });
+    }
+  };
 
   const firstSixPatients = [
 
@@ -277,6 +294,15 @@ const Gallery = () => {
     ...remainingGalleryImages
   ];
 
+  const filteredGalleryImages = allGalleryImages.filter((item) => {
+    if (activeFilter === 'all') return true;
+    const typeLower = (item.type || '').toLowerCase();
+    if (activeFilter === 'combo') return typeLower.includes('combo');
+    if (activeFilter === 'fut') return typeLower === 'fut' || typeLower.includes('combo');
+    if (activeFilter === 'fue') return typeLower === 'fue' || typeLower.includes('combo');
+    return true;
+  });
+
 
   return (
     <section className="gallery-section">
@@ -286,11 +312,26 @@ const Gallery = () => {
         <header className="gallery-intro">
           <h1>Transformation Gallery</h1>
           <div className="gold-divider center"></div>
+
+          <div className="gallery-filter-bar" role="tablist" aria-label="Filter results by procedure">
+            {GALLERY_FILTERS.map((f) => (
+              <button
+                key={f.id}
+                type="button"
+                role="tab"
+                aria-selected={activeFilter === f.id}
+                className={`gallery-filter-btn ${activeFilter === f.id ? 'active' : ''}`}
+                onClick={() => handleFilterChange(f.id)}
+              >
+                {f.label}
+              </button>
+            ))}
+          </div>
         </header>
 
         <div className="gallery-grid">
 
-          {allGalleryImages.map((item, index) => (
+          {filteredGalleryImages.map((item, index) => (
 
             <ComparisonSlider
               key={item.id || `gallery-${index}`}
