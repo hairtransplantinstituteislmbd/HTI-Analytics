@@ -7,6 +7,10 @@ import './ContactForm.css';
 const DEFAULT_GOOGLE_SCRIPT_URL =
   'https://script.google.com/macros/s/AKfycbzvmR0kGHaBcdV9FnXu_SMn0WT9OY3RGPIGd4va4zJE6J2tdQ6rCh8dzYlluPWvA6GN/exec';
 
+function formatSheetDate(date = new Date()) {
+  return `${date.getMonth() + 1}/${date.getDate()}/${date.getFullYear()}`;
+}
+
 const ContactForm = () => {
   const [status, setStatus] = useState({ type: '', text: '' });
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -25,6 +29,9 @@ const ContactForm = () => {
   const buildPayload = (formEl) => {
     const raw = new FormData(formEl);
     const params = new URLSearchParams();
+    const today = formatSheetDate(new Date());
+    params.append('Date', today);
+    params.append('Timestamp', today);
     params.append('first_name', String(raw.get('first_name') || '').trim());
     params.append('last_name', String(raw.get('last_name') || '').trim());
     params.append('user_email', String(raw.get('user_email') || '').trim());
@@ -63,7 +70,7 @@ const ContactForm = () => {
       if (parsed?.result === 'success' || response.ok) {
         setStatus({
           type: 'success',
-          text: 'Success! Your consultation request has been saved.',
+          text: 'Success! Your consultation request has been sent.',
         });
         formEl.reset();
         return;
@@ -74,9 +81,6 @@ const ContactForm = () => {
         text: 'Could not confirm submission. Please try again or message us on WhatsApp.',
       });
     } catch {
-      // Google Apps Script 302 redirects to script.googleusercontent.com can trigger CORS
-      // read blocks in strict privacy browsers or iframes; retry as a simple no-cors POST
-      // so the sheet entry is reliably recorded.
       try {
         await fetch(GOOGLE_SCRIPT_URL, {
           method: 'POST',
