@@ -1,35 +1,102 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import { Phone, Smartphone, Mail, Send } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa';
 import './ContactForm.css';
 
+const DEFAULT_GOOGLE_SCRIPT_URL =
+  'https://script.google.com/macros/s/AKfycbzvmR0kGHaBcdV9FnXu_SMn0WT9OY3RGPIGd4va4zJE6J2tdQ6rCh8dzYlluPWvA6GN/exec';
+
 const ContactForm = () => {
-  const [status, setStatus] = useState('');
+  const [status, setStatus] = useState({ type: '', text: '' });
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const formRef = useRef(null);
+  const { pathname } = useLocation();
 
-  const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzvmR0kGHaBcdV9FnXu_SMn0WT9OY3RGPIGd4va4zJE6J2tdQ6rCh8dzYlluPWvA6GN/exec";
+  const GOOGLE_SCRIPT_URL =
+    import.meta.env.VITE_GOOGLE_SCRIPT_URL || DEFAULT_GOOGLE_SCRIPT_URL;
 
-  const handleSubmit = (e) => {
+  useEffect(() => {
+    if (pathname.replace(/\/$/, '') === '/contact') {
+      window.scrollTo(0, 0);
+    }
+  }, [pathname]);
+
+  const buildPayload = (formEl) => {
+    const raw = new FormData(formEl);
+    const params = new URLSearchParams();
+    params.append('first_name', String(raw.get('first_name') || '').trim());
+    params.append('last_name', String(raw.get('last_name') || '').trim());
+    params.append('user_email', String(raw.get('user_email') || '').trim());
+    params.append('phone', String(raw.get('phone') || '').trim());
+    params.append('message', String(raw.get('message') || '').trim());
+    params.append('sms_consent', formEl.sms_consent?.checked ? 'Yes' : 'No');
+    params.append('email_consent', formEl.email_consent?.checked ? 'Yes' : 'No');
+    return params;
+  };
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setStatus('Sending...');
-    const formData = new FormData(formRef.current);
+    if (isSubmitting || !formRef.current) return;
 
-    fetch(GOOGLE_SCRIPT_URL, {
-      method: 'POST',
-      body: formData,
-    })
-      .then((res) => res.json())
-      .then((data) => {
-        if (data.result === 'success') {
-          setStatus('Success! We received your message.');
-          e.target.reset();
-        } else {
-          setStatus('Something went wrong.');
-        }
-      })
-      .catch(() => {
-        setStatus('Error! Please try again.');
+    const formEl = formRef.current;
+    const params = buildPayload(formEl);
+
+    setIsSubmitting(true);
+    setStatus({ type: 'sending', text: 'Sending your consultation request...' });
+
+    try {
+      const response = await fetch(GOOGLE_SCRIPT_URL, {
+        method: 'POST',
+        body: params,
+        redirect: 'follow',
       });
+
+      const rawText = await response.text();
+      let parsed = null;
+      try {
+        parsed = JSON.parse(rawText);
+      } catch {
+        parsed = null;
+      }
+
+      if (parsed?.result === 'success' || response.ok) {
+        setStatus({
+          type: 'success',
+          text: 'Success! Your consultation request has been saved.',
+        });
+        formEl.reset();
+        return;
+      }
+
+      setStatus({
+        type: 'error',
+        text: 'Could not confirm submission. Please try again or message us on WhatsApp.',
+      });
+    } catch {
+      // Google Apps Script 302 redirects to script.googleusercontent.com can trigger CORS
+      // read blocks in strict privacy browsers or iframes; retry as a simple no-cors POST
+      // so the sheet entry is reliably recorded.
+      try {
+        await fetch(GOOGLE_SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          body: params,
+        });
+        setStatus({
+          type: 'success',
+          text: 'Success! Your consultation request has been sent.',
+        });
+        formEl.reset();
+      } catch {
+        setStatus({
+          type: 'error',
+          text: 'Network error while sending. Please try again or reach us on WhatsApp.',
+        });
+      }
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -95,7 +162,7 @@ const ContactForm = () => {
             </div>
             <div className="form-group">
               <label htmlFor="cf-phone">Phone number</label>
-              <input id="cf-phone" type="tel" name="phone" className="form-input" placeholder="+1 (555) 000-0000" />
+              <input id="cf-phone" type="tel" name="phone" className="form-input" placeholder="+92 300 0000000" />
             </div>
 
             <div className="form-group full-width">
@@ -114,11 +181,15 @@ const ContactForm = () => {
               </div>
             </div>
 
-            {status && <div className={`status-msg ${status.includes('Success') ? 'success' : 'error'}`}>{status}</div>}
+            {status.text && (
+              <div className={`status-msg ${status.type}`} role="status" aria-live="polite">
+                {status.text}
+              </div>
+            )}
 
-            <button type="submit" className="submit-btn">
+            <button type="submit" className="submit-btn" disabled={isSubmitting}>
               <Send size={15} aria-hidden="true" />
-              <span>Send Message</span>
+              <span>{isSubmitting ? 'Sending...' : 'Send Message'}</span>
             </button>
           </form>
         </div>

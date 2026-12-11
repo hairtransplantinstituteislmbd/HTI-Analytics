@@ -241,17 +241,15 @@ const Navbar = () => {
         <div className="nav-right-actions">
           {renderThemeChips()}
 
-          <a
-            href="https://wa.me/923215000242"
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            to="/contact"
+            onClick={handleLinkClick}
             className="lets-talk-btn"
-            aria-label="Get consultation on WhatsApp +92 321 5000242"
-            title="+92(321)5000242"
+            aria-label="Open consultation request form"
           >
             <span>Get Consultation</span>
             <ArrowUpRight size={15} strokeWidth={2.2} aria-hidden="true" />
-          </a>
+          </Link>
 
           <button
             type="button"
