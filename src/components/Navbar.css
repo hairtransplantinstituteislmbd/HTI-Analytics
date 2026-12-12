@@ -85,7 +85,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 9px 15px;
+  padding: 9px 12px;
   border-radius: 11px;
   color: #334155;
   font-family: 'Lato', sans-serif;
@@ -478,8 +478,12 @@
     border-radius: 14px;
   }
 
+  .nav-links {
+    gap: 2px;
+  }
+
   .nav-pill-link {
-    padding: 7px 7px;
+    padding: 7px 6px;
     font-size: 12px;
   }
 

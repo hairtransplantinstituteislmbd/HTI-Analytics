@@ -1,7 +1,9 @@
 // src/App.jsx
 import React from 'react';
 import Navbar from './components/Navbar';
+import PageBackBar from './components/PageBackBar';
 import Home from './components/Home';
+import DoctorsPage from './components/DoctorsPage';
 import DoctorDetail from './components/DoctorDetail';
 import Gallery from './components/Gallery';
 import Fellowship from './components/Fellowship';
@@ -30,9 +32,11 @@ function App() {
     <ThemeProvider>
       <RouteSeo />
       <Navbar />
+      <PageBackBar />
 
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/doctors" element={<DoctorsPage />} />
         <Route path="/doctor/:id" element={<DoctorDetail />} />
         <Route path="/services" element={<ServicesPage />} />
         <Route path="/service/:id" element={<ServiceDetail />} />

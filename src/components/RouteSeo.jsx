@@ -33,13 +33,14 @@ export default function RouteSeo() {
     document.title = seo.title;
     setMeta('name', 'description', seo.description);
     setMeta('name', 'robots', seo.robots);
+    setMeta('property', 'og:type', seo.ogType || 'website');
     setMeta('property', 'og:title', seo.title);
     setMeta('property', 'og:description', seo.description);
     setMeta('property', 'og:url', seo.canonical);
     setMeta('name', 'twitter:title', seo.title);
     setMeta('name', 'twitter:description', seo.description);
     setCanonical(seo.canonical);
-  }, [seo.title, seo.description, seo.robots, seo.canonical]);
+  }, [seo.title, seo.description, seo.robots, seo.canonical, seo.ogType]);
 
   if (!seo.jsonLd) return null;
   return (

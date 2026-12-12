@@ -84,6 +84,12 @@ const MenuOverlay = ({ isOpen, onClose, onServiceJump }) => {
                   </Link>
                 </li>
                 <li>
+                  <Link to="/doctors" onClick={onClose}>
+                    <span>Doctors</span>
+                    <ChevronRight size={16} className="menu-chevron" aria-hidden="true" />
+                  </Link>
+                </li>
+                <li>
                   <Link to="/services" onClick={onClose}>
                     <span>Services (FUT &amp; FUE)</span>
                     <ChevronRight size={16} className="menu-chevron" aria-hidden="true" />
@@ -103,7 +109,7 @@ const MenuOverlay = ({ isOpen, onClose, onServiceJump }) => {
                 </li>
                 <li>
                   <Link to="/videos" onClick={onClose}>
-                    <span>Video</span>
+                    <span>Videos</span>
                     <ChevronRight size={16} className="menu-chevron" aria-hidden="true" />
                   </Link>
                 </li>
@@ -152,6 +158,12 @@ const MenuOverlay = ({ isOpen, onClose, onServiceJump }) => {
               </h2>
 
               <ul className="menu-list">
+                <li>
+                  <Link to="/doctors" onClick={onClose}>
+                    <span>All Doctors</span>
+                    <ChevronRight size={16} className="menu-chevron" aria-hidden="true" />
+                  </Link>
+                </li>
                 {doctors.map((doc) => (
                   <li key={doc.id}>
                     <Link to={`/doctor/${doc.id}`} onClick={onClose}>

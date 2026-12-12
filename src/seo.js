@@ -22,14 +22,59 @@ const HOME = {
 
 const DOCTOR_SEO = {
   'Humayun-Saeed': {
-    fullName: 'Dr. Humayun Mohmand',
+    fullName: 'Dr. Mohammad Humayun Mohmand',
+    title: 'Dr. Mohammad Humayun Mohmand (FRCS, FISHRS, ABHRS) | HTI Islamabad',
     description:
-      'Dr. Humayun Mohmand, FRCS (Ed), FISHRS, ABHRS Diplomate, is a plastic and hair restoration surgeon in Islamabad with over 20 years of experience.',
+      'Dr. Mohammad Humayun Mohmand, FRCS (Ed), ABHRS, FISHRS, ISHRS Fellowship Chair, AAHRS Past President & US Patent holder with 23+ years in hair restoration.',
+    memberOf: [
+      'International Society of Hair Restoration Surgery (FISHRS — Chair Fellowship Training Committee)',
+      'American Board of Hair Restoration Surgery (ABHRS — Examiner & Former Director)',
+      'Royal College of Surgeons of Edinburgh (FRCS Ed)',
+      'Asian Association of Hair Restoration Surgeons (AAHRS — Past President 2018–2020)',
+      'Hair Restoration Society Pakistan (HRSP — Founder Elected President)',
+      'Pakistan Association of Plastic Surgeons (PAPS)',
+      'International Society of Aesthetic Plastic Surgery (ISAPS)',
+    ],
+    knowsAbout: [
+      'FUE Hair Transplant',
+      'FUT Hair Transplant',
+      'Natural Hairline Design',
+      'Temporal Peaks & Trichophytic Closure',
+      'Facial, Beard & Eyebrow Hair Restoration',
+      'Plastic & Aesthetic Surgery',
+    ],
+    awards: [
+      'Best Technique Award for Natural Hairline & Temporal Peaks (San Diego, USA, 2006)',
+      'Elected ISHRS Surgeon of the Month (March/April 2009)',
+      'US Patent No. 9,814,479 — Sundal Adson Brown Surgical Forceps',
+    ],
+    credentials: [
+      'MBBS — Ayub Medical College, Peshawar University (1988)',
+      'FRCS (Ed) — Royal College of Surgeons of Edinburgh (1996)',
+      'ABHRS Diplomate — American Board of Hair Restorative Surgeons (2010)',
+      'FISHRS — Fellow of International Society of Hair Restoration Surgery (2013)',
+      'Diploma in Aesthetic Medicine — AAAM USA (2015)',
+      'GMC UK Full Registration (4466619) · PMDC (4300-N) · DHCA Dubai (MS1511-16)',
+    ],
   },
   'dr-ali': {
     fullName: 'Dr. Shahrukh Mohmand',
+    title: 'Dr. Shahrukh Mohmand (FCPS) | Hair Transplant Surgeon HTI',
     description:
-      'Dr. Shahrukh Mohmand, FCPS, is a plastic and hair restoration surgeon at Hair Transplant Institute, Islamabad, focused on natural-looking hairlines.',
+      'Dr. Shahrukh Mohmand, FCPS Plastic & Hair Restoration Surgeon at HTI Islamabad (ISHRS, PAPS, ICOPLAST). Precision FUE and natural hairline design.',
+    memberOf: [
+      'College of Physicians and Surgeons of Pakistan (FCPS)',
+      'International Society of Hair Restoration Surgery (ISHRS)',
+      'Pakistan Association of Plastic Surgeons (PAPS)',
+      'ICOPLAST',
+      'Hair Restoration Society of Pakistan (HRSP)',
+    ],
+    knowsAbout: [
+      'FUE Hair Transplant',
+      'Natural Hairline Design',
+      'Crown & Midscalp Restoration',
+      'Aesthetic & Reconstructive Plastic Surgery',
+    ],
   },
 };
 
@@ -70,6 +115,12 @@ const STATIC_PAGES = {
     description:
       'Find Hair Transplant Institute in Islamabad and our Peshawar branch. Phone, WhatsApp, email and opening hours.',
     crumb: 'Location',
+  },
+  '/doctors': {
+    title: 'Hair Transplant Surgeons in Islamabad | Doctors | HTI',
+    description:
+      'Meet HTI Islamabad hair transplant doctors Dr. Mohammad Humayun Mohmand (FRCS, FISHRS) and Dr. Shahrukh Mohmand (FCPS). Surgeon-led FUE & FUT care.',
+    crumb: 'Doctors',
   },
   '/about-us': {
     title: 'About Hair Transplant Institute Islamabad | Surgeon-Led Clinic',
@@ -134,7 +185,12 @@ export function listRoutes() {
   const routes = Object.keys(STATIC_PAGES).map((path) => ({
     path,
     inSitemap: STATIC_PAGES[path].sitemap !== false,
-    priority: path === '/' ? '1.0' : path === COST_PAGE_PATH ? '0.9' : '0.7',
+    priority:
+      path === '/'
+        ? '1.0'
+        : path === COST_PAGE_PATH || path === '/doctors'
+          ? '0.9'
+          : '0.7',
   }));
   servicesData.forEach((s) =>
     routes.push({ path: `/service/${s.id}`, inSitemap: true, priority: '0.8' })
@@ -192,6 +248,30 @@ export function getSeo(pathname) {
           description: page.description,
           url: SITE_URL + path,
         },
+        '/doctors': {
+          '@context': 'https://schema.org',
+          '@type': 'CollectionPage',
+          name: page.title,
+          description: page.description,
+          url: SITE_URL + path,
+          isPartOf: { '@type': 'WebSite', name: SITE_NAME, url: SITE_URL + '/' },
+          mainEntity: {
+            '@type': 'ItemList',
+            itemListElement: doctors.map((doc, idx) => ({
+              '@type': 'ListItem',
+              position: idx + 1,
+              item: {
+                '@type': 'Physician',
+                name: clean(doc.fullName || doc.name),
+                honorificPrefix: 'Dr.',
+                jobTitle: clean(doc.title),
+                url: `${SITE_URL}/doctor/${doc.id}`,
+                medicalSpecialty: ['PlasticSurgery', 'HairRestoration'],
+                worksFor: { '@type': 'MedicalClinic', name: SITE_NAME, url: SITE_URL + '/' },
+              },
+            })),
+          },
+        },
         '/about-us': {
           '@context': 'https://schema.org',
           '@type': 'AboutPage',
@@ -240,24 +320,61 @@ export function getSeo(pathname) {
   if (!page && (m = path.match(/^\/doctor\/([^/]+)$/))) {
     const d = doctors.find((x) => x.id === m[1]);
     if (d) {
-      const info = DOCTOR_SEO[d.id] || { fullName: clean(d.name), description: clean(d.title) };
+      const info = DOCTOR_SEO[d.id] || {
+        fullName: clean(d.fullName || d.name),
+        title: `${clean(d.fullName || d.name)} | Hair Transplant Surgeon in Islamabad`,
+        description: clean(d.heroSummary || d.title),
+        memberOf: [],
+        knowsAbout: ['Hair Restoration Surgery', 'FUE Hair Transplant'],
+      };
       page = {
-        title: `${info.fullName} | Hair Transplant Surgeon in Islamabad`,
+        title: info.title || `${info.fullName} | Hair Transplant Surgeon in Islamabad`,
         description: info.description,
+        ogType: 'profile',
       };
       jsonLd = [
         breadcrumb([
           { name: 'Home', path: '/' },
+          { name: 'Doctors', path: '/doctors' },
           { name: info.fullName, path },
         ]),
         {
           '@context': 'https://schema.org',
           '@type': 'Physician',
           name: info.fullName,
+          honorificPrefix: 'Dr.',
           jobTitle: clean(d.title),
           description: info.description,
           url: SITE_URL + path,
-          worksFor: { '@type': 'MedicalClinic', name: SITE_NAME, url: SITE_URL + '/' },
+          image: `${SITE_URL}/hti-preview.jpg`,
+          medicalSpecialty: ['PlasticSurgery', 'HairRestoration'],
+          knowsAbout: info.knowsAbout,
+          ...(info.awards ? { award: info.awards } : {}),
+          ...(info.credentials
+            ? {
+                hasCredential: info.credentials.map((cred) => ({
+                  '@type': 'EducationalOccupationalCredential',
+                  name: cred,
+                })),
+              }
+            : {}),
+          memberOf: info.memberOf.map((org) => ({
+            '@type': 'MedicalOrganization',
+            name: org,
+          })),
+          worksFor: {
+            '@type': 'MedicalClinic',
+            name: SITE_NAME,
+            url: SITE_URL + '/',
+            telephone: '+92-51-8441444',
+            address: {
+              '@type': 'PostalAddress',
+              streetAddress: 'Plot No. 10, Street 25-A, F-6/2',
+              addressLocality: 'Islamabad',
+              postalCode: '44000',
+              addressCountry: 'PK',
+            },
+          },
         },
       ];
     }
@@ -286,6 +403,7 @@ export function getSeo(pathname) {
     title: page.title,
     description: page.description,
     canonical: SITE_URL + (path === '/' ? '/' : path),
+    ogType: page.ogType || 'website',
     robots: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
     jsonLd,
   };

@@ -1,60 +1,760 @@
 // src/doctorsData.js
 
-
 import DrHumayonSaeed from './Images/Dr_Humayun_Portrait.webp';
 import SecondDoctor from './Images/Dr_Shahrukh_Portrait.webp';
-import DrZahra from './Images/Dr_Zahra_Aslam-removebg-preview.webp';
-import ChWajahatBefore from './Images/Ch Wajahat FUE After.webp'; 
+import ChWajahatBefore from './Images/Ch Wajahat FUE After.webp';
 import ChWajahatAfter from './Images/Ch Wajahat FUE Before.webp';
-import MasabAnwarAfter from './Images/Masab Anwar FUE After.webp'; 
-import MasabAnwarBefore from './Images/Masab Anwar FUE Before.webp'; 
+import MasabAnwarAfter from './Images/Masab Anwar FUE After.webp';
+import MasabAnwarBefore from './Images/Masab Anwar FUE Before.webp';
+
 export const doctors = [
   {
-    id: "Humayun-Saeed",
-    name: "Dr. Humayun ",
-    title: "Founder & Medical Director",
-    image: DrHumayonSaeed, // Main Image
-    
-    shortBio: "As one of only 11 surgeons worldwide selected by the International Society of Hair Restoration Surgery (ISHRS) as a fellowship supervisor and mentor, Dr. Humayun Mohmand is an internationally recognized Plastic, Cosmetic, and Hair Restoration Surgeon with more than two decades of experience.He is a Fellow of the Royal College of Surgeons of Edinburgh (FRCS Ed), a Diplomate of the American Board of Hair Restoration Surgery (ABHRS), and a Fellow of the International Society of Hair Restoration Surgery (FISHRS). His career in hair restoration spans more than 20 years, with extensive experience in advanced hair restoration, natural hairline design, FUE and FUT techniques, and complex restoration of the scalp and facial hair.An active educator and contributor to the international hair-restoration community, Dr. Humayun has served as faculty and mentor for international training programs and has contributed to multiple international publications and scientific presentations. His practice is defined by meticulous planning, surgical precision, natural-looking results, and a patient-first approach to aesthetic and restorative surgery.",
-    journey: "Dr. Humayun Mohmand’s journey in Plastic Surgery and Hair Restoration spans more than two decades. After completing his medical education at Ayub Medical College, Peshawar University, he pursued his surgical training in the United Kingdom and obtained his FRCS from the Royal College of Surgeons of Edinburgh. Following his training, he continued his career in Plastic Surgery in the UK before returning to Pakistan in 2000 and establishing his aesthetic surgical practice.His journey in hair restoration also began in 2000, at a time when the field was still developing internationally. He presented his early work in hair restoration in 2002 and presented on FUE in an Asian patient as early as 2003. Over the years, his work has focused particularly on natural hairline design, hair restoration in challenging cases, and restoration of the moustache, beard, eyebrows, and hair affected by burns.Beyond clinical practice, Dr. Humayun has remained actively involved in advancing education in aesthetic and hair restoration surgery. He founded the Academy of Aesthetic Medicine & Surgery in 2013, creating a platform for doctors in Pakistan to access international teaching, hands-on training, workshops, and academic exchange.Today, he continues to combine clinical practice, teaching, research, and international academic engagement, while mentoring the next generation of surgeons in hair restoration.",
-    education: "Dr. Humayun Mohmand is a Fellow of the Royal College of Surgeons of Edinburgh (FRCS Ed), a Diplomate of the American Board of Hair Restoration Surgery (ABHRS), and a Fellow of the International Society of Hair Restoration Surgery (FISHRS). He was among the early physicians to receive Fellowship status from the ISHRS and has been a long-standing member and contributor to the international hair-restoration community.His professional experience includes extensive work in aesthetic plastic surgery and hair restoration, with particular expertise in natural hairline design, FUE and FUT techniques, facial hair restoration, and complex hair-restoration cases. His academic contributions include numerous publications and presentations in cosmetic surgery and hair restoration.Dr. Humayun has also contributed to the field through international teaching and professional leadership. He has served as faculty for international hair-restoration educational programs, including the Orlando Live Surgery Workshop, and has held leadership roles within regional hair-restoration organizations. He has also served on ISHRS committees, including the Fellowship Training Committee.His contributions to hair restoration have been recognized through international professional distinctions, including a Best Technique Award and recognition as “Surgeon of the Month.” He has also been involved in international academic programs as a speaker and faculty member, presenting his experience and techniques to fellow physicians.",
-    
-    // --- UPDATED WORKING IMAGES ---
-    beforeImage: ChWajahatAfter, // Man before
-    afterImage: ChWajahatBefore, // Man after (Happy)
-    caseStudy: "A 26-year-old patient underwent a 3,571-graft FUE dense-pack procedure to restore a high hairline and enhance thinning frontotemporal areas."
+    id: 'Humayun-Saeed',
+    name: 'Dr. Humayun',
+    fullName: 'Dr. Mohammad Humayun Mohmand',
+    title: 'Founder & Medical Director',
+    credentials: 'MBBS · FRCS (Ed) · ABHRS · FISHRS · Dip. Aesthetic Medicine',
+    experienceLine: 'Private Practice Since 2001 · Cosmetic, Plastic & Hair Restorative Surgeon · Islamabad & Peshawar',
+    image: DrHumayonSaeed,
+    heroSummary:
+      'Internationally recognized Cosmetic, Plastic, and Hair Restoration Surgeon with 23+ years in private surgical practice, Chair of the ISHRS Fellowship Training Committee, Past President of AAHRS, author of two international textbook chapters and 40+ peer-reviewed papers, and holder of US Patent 9,814,479.',
+    shortBio:
+      'As one of only 11 surgeons worldwide selected by the International Society of Hair Restoration Surgery (ISHRS) as a fellowship supervisor and mentor, Dr. Humayun Mohmand is an internationally recognized Plastic, Cosmetic, and Hair Restoration Surgeon with more than two decades of experience. He is a Fellow of the Royal College of Surgeons of Edinburgh (FRCS Ed), a Diplomate of the American Board of Hair Restoration Surgery (ABHRS), and a Fellow of the International Society of Hair Restoration Surgery (FISHRS). His career in hair restoration spans more than 20 years, with extensive experience in advanced hair restoration, natural hairline design, FUE and FUT techniques, and complex restoration of the scalp and facial hair. An active educator and contributor to the international hair-restoration community, Dr. Humayun has served as faculty and mentor for international training programs and has contributed to multiple international publications and scientific presentations. His practice is defined by meticulous planning, surgical precision, natural-looking results, and a patient-first approach to aesthetic and restorative surgery.',
+    quickFacts: [
+      {
+        label: 'Board Qualifications',
+        value: 'MBBS · FRCS (Ed) · ABHRS · FISHRS',
+      },
+      {
+        label: 'Medical Licenses',
+        value: 'GMC UK · PMDC · DHCA Dubai',
+      },
+      {
+        label: 'Innovation & Research',
+        value: 'US Patent 9,814,479 · 40+ Papers',
+      },
+      {
+        label: 'Global Leadership',
+        value: 'Chair ISHRS Fellowship · Past Pres. AAHRS',
+      },
+    ],
+    journeyParagraphs: [
+      'After graduating with an MBBS from Ayub Medical College (Peshawar University) in 1988, Dr. Mohammad Humayun Mohmand pursued specialist surgical training in the United Kingdom and obtained his FRCS from the Royal College of Surgeons of Edinburgh in 1996. Following his plastic surgery tenure in the UK, he established his private cosmetic, plastic, and hair restoration practice in Islamabad in 2001.',
+      'Entering hair restoration at an early stage of modern follicular surgery, he presented his super-expansion technique at the ISHRS 10th Annual Meeting in Chicago (2002) and presented Follicular Unit Extraction (FUE) in South Asian patients at the 11th Annual Meeting in New York (2003). His clinical focus spans natural hairline design, temporal peak architecture, donor scar minimization, and complex restoration of the beard, moustache, eyebrows, and burn-scarred scalp.',
+      'Alongside surgical practice, Dr. Humayun holds full specialist registrations with the General Medical Council (London), Pakistan Medical & Dental Council (Islamabad), and Dubai Healthcare City Authority, and serves actively on international live-surgery faculty rosters from Orlando and IMCAS Paris to ISHRS World Congresses.',
+    ],
+    journey:
+      'Dr. Mohammad Humayun Mohmand earned his MBBS in 1988 and FRCS (Ed) in 1996, practicing Plastic Surgery in the UK before establishing his private surgical setup in Pakistan in 2001. A pioneer in South Asian FUE and natural hairline design, he holds ABHRS and FISHRS honors, US Patent 9,814,479, two textbook chapters, and over 40 peer-reviewed publications.',
+    missionVision: {
+      heading: 'Mission, Medical Education & National Policy Impact',
+      paragraphs: [
+        'Since starting private practice in 2001, Dr. Humayun has remained committed to Continuing Medical Education (CME), organizing affordable hands-on workshops across Pakistan in hair transplantation, applied facial anatomy, fillers, threads, and fat grafting.',
+        'He founded the Academy of Aesthetic Medicine & Surgery Pakistan (2015) and hosted international conferences in Islamabad—bringing leading global faculty directly to young Pakistani physicians at their doorstep.',
+        'As a Member of the Pakistan Senate and Chairman of the Senate Standing Committee on National Health Services Regulations & Services (2021), as well as a Governor of Bacha Khan Medical College and Mardan Medical Complex (2016–2019) and KP Health Policy Board Member (2019–2021), he championed ethical medical regulation and formal recognition of hair restoration as a medical specialty in Pakistan.',
+      ],
+    },
+    educationParagraphs: [
+      'Dr. Humayun Mohmand earned his ABHRS Board Certification in 2010 and was awarded Fellowship of the International Society of Hair Restoration Surgery (FISHRS) in 2013, followed by a Diploma in Aesthetic Medicine from the American Academy of Aesthetic Medicine (USA) in 2015.',
+      'An international examiner for the American Board of Hair Restoration Surgery since 2015 and former ABHRS Director (2020–2021), he currently chairs the ISHRS Fellowship Training Committee (2022–Present) and trains qualified physicians worldwide in surgeon-led hair restoration.',
+    ],
+    education:
+      'MBBS (1988), FRCS (Ed) (1996), ABHRS Diplomate (2010), FISHRS (2013), and Diploma in Aesthetic Medicine AAAM USA (2015). Full registration with GMC London, PMDC, and Dubai Healthcare City Authority.',
+    qualifications: [
+      {
+        year: '1988',
+        degree: 'MBBS',
+        institution: 'Ayub Medical College, Abbottabad (Peshawar University, Pakistan)',
+      },
+      {
+        year: '1996',
+        degree: 'FRCS (Ed)',
+        institution: 'Royal College of Surgeons of Edinburgh, United Kingdom',
+      },
+      {
+        year: '2010',
+        degree: 'ABHRS Diplomate',
+        institution: 'American Board of Hair Restorative Surgeons, USA',
+      },
+      {
+        year: '2013',
+        degree: 'FISHRS Fellowship',
+        institution: 'International Society of Hair Restoration Surgery, USA',
+      },
+      {
+        year: '2015',
+        degree: 'Diploma in Aesthetic Medicine',
+        institution: 'American Academy of Aesthetic Medicine (AAAM), USA',
+      },
+    ],
+    registrations: [
+      {
+        body: 'General Medical Council (London)',
+        license: '4466619',
+        status: 'Full Registration',
+      },
+      {
+        body: 'Pakistan Medical & Dental Council',
+        license: '4300-N',
+        status: 'Full Registration',
+      },
+      {
+        body: 'Dubai Healthcare City Authority',
+        license: 'MS1511-16',
+        status: 'Healthcare Professional License',
+      },
+    ],
+    milestones: [
+      {
+        period: '1988 – 1996',
+        title: 'MBBS & FRCS (Royal College of Surgeons of Edinburgh)',
+        detail: 'Graduated from Ayub Medical College (1988), trained in UK Plastic Surgery, and achieved FRCS (Ed) in 1996.',
+      },
+      {
+        period: '2001 – 2006',
+        title: 'Islamabad Practice, FUE Pioneer & Best Technique Award',
+        detail: 'Established private setup (2001), presented South Asian FUE in New York (2003), and won the Best Technique Award in San Diego (2006).',
+      },
+      {
+        period: '2009 – 2016',
+        title: 'Surgeon of the Month, Academy Founder & Surgical Patent',
+        detail: 'Named ISHRS Surgeon of the Month (2009), certified ABHRS (2010) & FISHRS (2013), founded HRSP & AAMS, and patented Sundal Adson Brown forceps (US Patent 9,814,479).',
+      },
+      {
+        period: '2018 – Present',
+        title: 'AAHRS President, Senate Health Chair & ISHRS Committee Chair',
+        detail: 'Published two textbook chapters (2018), served as AAHRS President (2018–2020) and Pakistan Senator (2021), and chairs the ISHRS Fellowship Training Committee (2022–Present).',
+      },
+    ],
+    affiliations: [
+      'Pakistan Association of Plastic Surgeons (PAPS — Joined 2002)',
+      'International Society of Hair Restoration Surgery (ISHRS — Joined 2002; FISHRS 2013)',
+      'Orlando Live Surgery Workshop (OLSW Faculty Member — Since 2004)',
+      'American Association of Plastic Surgeons (AAPS — Joined 2007)',
+      'Asian Association of Hair Restoration Surgeons (AAHRS — Joined 2011; President 2018–2020)',
+      'American Academy of Aesthetic Medicine (AAAM — Joined 2012)',
+      'Hair Restoration Society Pakistan (HRSP — Founder Elected President, 2014–2017)',
+      'International Society of Aesthetic Plastic Surgery (ISAPS — Joined 2014)',
+      'IMCAS Paris World Congress (Faculty & Chair — Since 2017)',
+      'Member, Pakistan Senate & Chairman, Senate Standing Committee on NHS Regulations (2021)',
+    ],
+    honorsAndLeadership: {
+      awardsAndPatent: [
+        {
+          date: 'Oct 2006',
+          title: 'Best Technique Award — Natural Hairline & Temporal Peaks',
+          detail: 'Awarded in San Diego, California, USA for creation of natural-looking hairlines and temporal peaks.',
+        },
+        {
+          date: 'Mar / Apr 2009',
+          title: 'Elected "Surgeon of the Month" — ISHRS USA',
+          detail: 'Featured in Hair Transplant Forum International Journal (ISHRS), Vol. 19, No. 2.',
+        },
+        {
+          date: 'Patent 9,814,479',
+          title: 'Patented Surgical Instrument: Sundal Adson Brown Forceps',
+          detail: 'US Patent No. 9,814,479 — practical surgical modification also published in JPRAS (April 2016).',
+        },
+      ],
+      leadershipAndBoards: [
+        {
+          period: '2022 – Present',
+          role: 'Chair, Fellowship Training Committee',
+          org: 'International Society of Hair Restoration Surgery (ISHRS)',
+        },
+        {
+          period: '2015 – Present',
+          role: 'Examiner (2015–Present) & Board of Directors (2020–2021)',
+          org: 'American Board of Hair Restoration Surgery (ABHRS)',
+        },
+        {
+          period: '2018 – 2020',
+          role: 'Elected President & Board of Governors (2014–Present)',
+          org: 'Asian Association of Hair Restoration Surgeons (AAHRS)',
+        },
+        {
+          period: '2018 – 2020',
+          role: 'Chair Basic Course (2019 & 2020) · Co-Chair (2018)',
+          org: 'ISHRS World Congress',
+        },
+        {
+          period: '2015 – Present',
+          role: 'Founder & President',
+          org: 'Academy of Aesthetic Medicine & Surgery Pakistan',
+        },
+        {
+          period: '2014 – 2017',
+          role: 'Founder & Elected President',
+          org: 'Hair Restoration Society Pakistan (HRSP)',
+        },
+        {
+          period: '2021',
+          role: 'Member Pakistan Senate & Chairman, Senate Standing Committee',
+          org: 'National Health Services Regulations & Services, Pakistan',
+        },
+        {
+          period: '2016 – 2021',
+          role: 'Board of Governors Mardan Medical Complex (2016–19) & KP Health Advisory Board (2019–21)',
+          org: 'Government of Khyber Pakhtunkhwa, Pakistan',
+        },
+        {
+          period: '2002 – 2015',
+          role: 'Executive & Medical Advisory Boards; KOL & Trainer',
+          org: 'NESCOM Hospital Islamabad (2002–08) · Lexington International USA (2002–10) · ISHRS Core Curriculum (2008–12) · Anteis Switzerland (2012–15)',
+        },
+      ],
+    },
+    academicArchive: {
+      books: [
+        {
+          year: '2018',
+          chapterTitle: 'Chapter 13: When and How to Restore Temple Recession',
+          bookTitle: 'Practical Aspects of Hair Transplantation in Asians (Pathomvanich D, Imagawa K, Editors)',
+          publisher: 'Springer · ISBN: 978-4-431-56547-5-55 · pp. 521–534',
+          authors: 'Dr. Mohmand MH, Dr. Ahmad M',
+        },
+        {
+          year: '2018',
+          chapterTitle: 'Closure Techniques',
+          bookTitle: 'Hair Transplantation, 6th Edition (Unger & Shapiro, Editors)',
+          publisher: 'CRC Press, UK · ISBN: 978-149875483-X / 978-1498754811',
+          authors: 'Dr. Mohmand MH, Dr. Ahmad M',
+        },
+      ],
+      publications: [
+        {
+          year: '2023',
+          title: 'Effects of Dietary Counselling on Anthropometric Measurements of Liposuction Patients',
+          authors: 'Jehan A, Mohmand H, Bushra S, Sajid S, Jehan T, Kashif S',
+          journal: 'J Liaquat Univ Med Health Sci, April 11, 2023; 1–8',
+        },
+        {
+          year: '2023',
+          title: 'Effects of Dietary Counselling on Lipid Profile Among Liposuction Patients',
+          authors: 'Jehan A, Ahmed Z, Kashif S, Liaqat S, Mohmand H',
+          journal: 'J Pak Med Assoc, Vol. 73, No. 2; 245–248',
+        },
+        {
+          year: '2021',
+          title: 'In Loving Memory: Muhammad Ahmad, MD',
+          authors: 'Mohammad Humayun Mohmand',
+          journal: 'Hair Transplant Forum International, July 2021; 31(4): 152–153',
+        },
+        {
+          year: '2020',
+          title: 'Vertical vs Horizontal Scalp Mobility: What to Assess?',
+          authors: 'Dr. Mohmand MH, Ahmad M',
+          journal: 'Journal of Cosmetic Dermatology, Vol. 20, Issue 6',
+        },
+        {
+          year: '2020',
+          title: 'Anxiety and Hair Restoration',
+          authors: 'Ahmad M, Dr. Mohmand MH',
+          journal: 'American Journal of Cosmetic Surgery (Accepted 2020)',
+        },
+        {
+          year: '2020',
+          title: 'Dual Plane Thread Lift: An Innovation Technique for Longer Effects',
+          authors: 'Dr. Mohmand MH, Ahmad M, Javaid A',
+          journal: 'Pulsus J Surg Res, 2020; Vol. & Issue S(3)',
+        },
+        {
+          year: '2020',
+          title: 'Use of Nitroglycerin in Hair Restoration: A Case Report',
+          authors: 'Dr. Mohmand MH, Ahmad M',
+          journal: 'Hair Transplant Forum International, 2020; DOI: 10.33589/',
+        },
+        {
+          year: '2020',
+          title: 'A New Comprehensive Classification of Hair Transection',
+          authors: 'Ahmad M, Dr. Mohmand MH',
+          journal: 'Journal of Cosmetic Dermatology, 2020; 20(2): 0–5 (DOI: 10.1111/jocd.13524)',
+        },
+        {
+          year: '2020',
+          title: 'Pain Perception of a New Ahmad-Humayun Solution for Local Anaesthesia in Hair Transplantation: One Step Ahead',
+          authors: 'Mohmand MH, Ahmad M, Jabeen M',
+          journal: 'Journal of Cosmetic Dermatology, 2020; 00: 1–6 (DOI: 10.1111/jocd.13442)',
+        },
+        {
+          year: '2020',
+          title: 'Profilometry in Rhinoplasty: The Use of Gadgets',
+          authors: 'Dr. Mohmand MH, Ahmad M',
+          journal: 'Journal of Cosmetic Dermatology, 2020; 00: 1–2 (DOI: 10.1111/jocd.1337)',
+        },
+        {
+          year: '2020',
+          title: 'Effect of Hair Restoration Surgery on Scalp Sensitivity',
+          authors: 'Ahmad M, Dr. Mohmand MH',
+          journal: 'Journal of Cosmetic Dermatology, 2020; 00: 1–5 (DOI: 10.1111/jocd.13326)',
+        },
+        {
+          year: '2020',
+          title: 'Transection Rate at Different Areas of Scalp During Follicular Unit Extraction/Excision (FUE)',
+          authors: 'Dr. Mohmand MH, Ahmad M',
+          journal: 'Journal of Cosmetic Dermatology, 2020; 14(7): 1705–1708 (DOI: 10.1111/jocd.13191)',
+        },
+        {
+          year: '2020',
+          title: 'Revised NPRT System for Male and Female Hair Loss Classification: A Step Forward',
+          authors: 'Ahmad M, Dr. Mohmand MH',
+          journal: 'Hair Transplant Forum International, 2020; 30(3): 81–84 (DOI: 10.33589/30.3.81)',
+        },
+        {
+          year: '2020',
+          title: 'Technical Tip: Designing Using the Prayer Marks',
+          authors: 'Dr. Mohmand MH, Ahmad M',
+          journal: 'Hair Transplant Forum International, 2020; 30(2): 49 (DOI: 10.33589/30.2.49)',
+        },
+        {
+          year: '2019',
+          title: 'Battle of the Punches: Comparison of Transection Rates of Different Punches During FUE',
+          authors: 'Dr. Muhammad Humayun Mohmand, Muhammad Ahmad MD',
+          journal: 'Journal of Cosmetic Dermatology, 2019; 18(6): 1837–1840 (DOI: 10.1111/jocd.12957)',
+        },
+        {
+          year: '2019',
+          title: 'Transection Rate at Different Areas of Scalp During FUE',
+          authors: 'Muhammad Ahmed, M Humayun Mohmand',
+          journal: 'Journal of Cosmetic Dermatology, 2019; Vol. 19, Issue 7',
+        },
+        {
+          year: '2019',
+          title: 'Effect of Surgeon Workload on Rate of Transection During Follicular Unit Excision/Extraction (FUE)',
+          authors: 'Muhammad Ahmed, M Humayun Mohmand',
+          journal: 'Journal of Cosmetic Dermatology, 2019; 00: 1–5 (DOI: 10.1111/jocd.13078)',
+        },
+        {
+          year: '2019',
+          title: 'Influence of Needle Size & Injection Angle on the Distribution Pattern of Facial Soft Tissue Fillers',
+          authors: 'Pavicic T, Mohmand MH, Yankova M, Schenck TL, Frank K, Freytag DL, Green JB, Hamade H, Cassuto D, Cotofona S',
+          journal: 'Journal of Cosmetic Dermatology, 2019; 00: 1–7',
+        },
+        {
+          year: '2019',
+          title: 'Bi-Planer Thread Lift: An Innovation',
+          authors: 'Dr. Mohmand MH, Dr. Ahmad M',
+          journal: 'PRIME Journal, 2019 (Accepted)',
+        },
+        {
+          year: '2019',
+          title: 'Technical Tip: Hairline Designing – Use of Prayer Marks',
+          authors: 'Dr. Mohmand MH, Dr. Ahmad M',
+          journal: 'Hair Transplant Forum International, 2019 (Accepted)',
+        },
+        {
+          year: '2019',
+          title: 'Osteoplasty in Rhinoplasty',
+          authors: 'Dr. Mohmand MH, Dr. Ahmad M',
+          journal: 'Journal of Plastic, Reconstructive & Aesthetic Surgery (UK), 2019 (Accepted)',
+        },
+        {
+          year: '2019',
+          title: 'Use of Nitroglycerin in Hair Restoration: A Case Report',
+          authors: 'Dr. Mohmand MH, Dr. Ahmad M',
+          journal: 'World Journal of Plastic Surgery, 2019 (Accepted)',
+        },
+        {
+          year: '2019',
+          title: 'Occipital Hairline: A Forgotten Area',
+          authors: 'Dr. Ahmad M, Dr. Mohmand MH',
+          journal: 'Journal of Cosmetic Dermatology, 2019; 18: 1422–1423 (DOI: 10.1111/jocd.12816)',
+        },
+        {
+          year: '2019',
+          title: 'Analysis of the Changes in Scalp Hair Angles: In Vivo and In Vitro Comparison Before and After Tumescence',
+          authors: 'Muhammad Ahmad MD, Mohammad Humayun Mohmand FRCS',
+          journal: 'Journal of Cosmetic Dermatology, Vol. 18, Issue 1',
+        },
+        {
+          year: '2019',
+          title: 'Do You Wear a Mask in Operating Room? A Survey Among 200 Plastic Surgeons',
+          authors: 'Dr. Ahmad M, Dr. Mohmand MH, Ahmad T',
+          journal: 'World Journal of Plastic Surgery, 2019; 8(1): 1–4',
+        },
+        {
+          year: '2018',
+          title: 'The Use of Steroid Injections to Minimize Post-Operative Periorbital Oedema After Cosmetic Rhinoplasty',
+          authors: 'Dr. Mohmand MH, Dr. Ahmad M',
+          journal: 'PRIME Journal, 2018; 8(6): 70–73',
+        },
+        {
+          year: '2018',
+          title: 'Effect of Follicular Unit Extraction on Donor Hair Density',
+          authors: 'Dr. Mohmand MH, Dr. Ahmed M',
+          journal: 'World Journal of Plastic Surgery, 2018; 7(2)',
+        },
+        {
+          year: '2017',
+          title: 'Hairline Designing: A Wall Mirror Simple Solution to a Critical Problem',
+          authors: 'Dr. Ahmad M, Dr. Mohmand MH',
+          journal: 'American Journal of Cosmetic Surgery, 2017; 35(3): 56–58 (DOI: 10.1177/0748806817740203)',
+        },
+        {
+          year: '2017',
+          title: 'Use of Vibration Anaesthesia in Hair Restoration Surgery',
+          authors: 'Dr. Ahmed M, Dr. Mohmand MH',
+          journal: 'Journal of Pakistan Association of Dermatologists, 2017; 27(3): 247–251',
+        },
+        {
+          year: '2017',
+          title: 'Extended Hair Restoration: Combination of Two Techniques',
+          authors: 'Dr. Ahmed M, Dr. Mohmand MH',
+          journal: 'Journal of Plastic & Reconstructive Surgery USA, 2017; 3(2): 9 (DOI: 10.4172/2472-1095.100032)',
+        },
+        {
+          year: '2017',
+          title: 'An Innovative Way to Minimize the Complications of Filler Injection',
+          authors: 'Dr. Mohmand MH, Dr. Ahmed M, Dr. Javaid A',
+          journal: 'PRIME Journal, 2017; 7(6): 34–36',
+        },
+        {
+          year: '2017',
+          title: 'Clinical Significance of Vibration Anaesthesia on Reducing Pain',
+          authors: 'Dr. Ahmed M, Dr. Mohmand MH',
+          journal: 'Annals of Dermatological Research, 2017; 1: 001–005',
+        },
+        {
+          year: '2016',
+          title: 'Pre-Operative Estimation of Scalp Mobility for Strip Harvest',
+          authors: 'Dr. Mohmand MH, Dr. Mohammad Ahmad',
+          journal: 'Hair Transplant Forum International, Sept/Oct 2016: 198–199',
+        },
+        {
+          year: '2016',
+          title: 'The Humayun-Adson-Brown Forceps: A New Practical Modification',
+          authors: 'Dr. Mohammad Ahmad, Dr. Mohmand MH',
+          journal: 'Journal of Plastic, Reconstructive & Aesthetic Surgery, April 2016: e193–e194',
+        },
+        {
+          year: '2016',
+          title: 'Limitations of Implanters in Hair Restoration',
+          authors: 'Ahmad M, Dr. Mohmand MH',
+          journal: 'Hair Transplant Forum International, USA 2016; 26(3): 110–111 (DOI: 10.33589/26.3.0110)',
+        },
+        {
+          year: '2015',
+          title: 'Nerve Blocks vs Subcutaneous Injections: Comparison of Pain Levels in Hair Transplant Surgery',
+          authors: 'Ahmad M, Dr. Mohmand MH',
+          journal: 'Pakistan Journal of Plastic Surgery (PAPS), 2015; 4(1): 19–22',
+        },
+        {
+          year: '2014',
+          title: 'Component Rhinoplasty',
+          authors: 'Dr. Mohmand MH, Ahmad M',
+          journal: 'World Journal of Plastic Surgery, Iran 2014; 3(1): 18–23 (PMID: 25489519, PMCID: PMC4236976)',
+        },
+        {
+          year: '2013',
+          title: 'Follicular Unit Transplantation: Comparison of Three Cutting Techniques',
+          authors: 'Dr. Mohammad Ahmad, Dr. Mohmand MH',
+          journal: 'Hair Transplant Forum International, May/June 2013: 94–95',
+        },
+        {
+          year: '2013',
+          title: 'Tissue Expansion and Hair Restoration',
+          authors: 'Dr. Mohammad Ahmad, Dr. Mohmand MH',
+          journal: 'Hair Transplant Forum International, March/April 2013: 50–51',
+        },
+        {
+          year: '2013',
+          title: 'Follicular Unit Extraction: A New Armamentarium for Hair Restorative Surgeon',
+          authors: 'Ahmad M, Ahmad N, Dr. Mohmand MH',
+          journal: 'Journal of Pakistan Association of Dermatologists, 2013; 23(2): 194–197',
+        },
+        {
+          year: '2013',
+          title: 'Views of College Students on Plastic Surgery',
+          authors: 'Ahmad M, Ahmad N, Dr. Mohmand MH',
+          journal: 'World Journal of Plastic Surgery, 2013; 2(2): 104–110',
+        },
+        {
+          year: '2013',
+          title: 'Periareolar Extra-Glandular Breast Augmentation',
+          authors: 'Dr. Mohmand MH, Ahmad M, Ahmad N',
+          journal: 'World Journal of Plastic Surgery, 2013; 2(2): 87–92',
+        },
+        {
+          year: '2013',
+          title: 'Vacuum Assisted Closure (VAC) at Home: Developing a New Concept',
+          authors: 'Ahmad M, Ahmad N, Dr. Mohmand MH',
+          journal: 'World Journal of Plastic Surgery, 2013; 2(2): 87–92',
+        },
+        {
+          year: '2012',
+          title: 'Vacuum Assisted Closure (VAC) in Children',
+          authors: 'Ahmad M, Ahmad N, Dr. Mohmand MH',
+          journal: 'Pakistan Journal of Plastic Surgery, Vol. 1, No. 1, March 2012',
+        },
+        {
+          year: '2005',
+          title: 'Angle of Curvature of Hair Shaft: An Important Factor in Natural Looking Hair Line',
+          authors: 'Dr. Mohammad Humayun Mohmand MBBS, FRCS',
+          journal: 'ESHRS Journal, Vol. 5, No. 2, pp. 6–7, Winter 2005',
+        },
+        {
+          year: '2002',
+          title: 'Neurothekeoma in a Burned Hand',
+          authors: 'Mr. M H Mohmand, Mr. J Morris',
+          journal: 'Plastic & Reconstructive Surgery Journal, Vol. 110, No. 4, Sept 2002',
+        },
+        {
+          year: '2002',
+          title: 'Role of Travel Pillow in Hair Transplant Surgery',
+          authors: 'Mr. M H Mohmand, Mr. A S Toor',
+          journal: 'Plastic & Reconstructive Surgery Journal, Vol. 110, 2002',
+        },
+        {
+          year: '2002',
+          title: 'Double U Plasty for Nipple Areola Complex in Burns Patients',
+          authors: 'Mr. M H Mohmand, Mr. A Nassan',
+          journal: 'Plastic & Reconstructive Surgery Journal, Vol. 110, No. 6, July 2002',
+        },
+        {
+          year: '2001',
+          title: 'Fine Bone Rasp in Unusual Places',
+          authors: 'Mr. M H Mohmand, Mr. A Wilmhurst',
+          journal: 'British Journal of Plastic Surgery, 2001; 00: 1',
+        },
+        {
+          year: '2001',
+          title: 'Home Inflation of Tissue Expanders: A Safe and Reliable Alternative',
+          authors: 'Mr. M H Mohmand, Mr. G Sterne, Mr. D Gower',
+          journal: 'British Journal of Plastic Surgery, Oct 2001; Vol. 54, No. 7: 610–614',
+        },
+        {
+          year: '1999',
+          title: 'Dilute Adrenaline Infiltration and Reduced Blood Loss in Reduction Mammoplasty',
+          authors: 'Thomas SS, Srivastava S, Nancarrow JD, Mohmand MH',
+          journal: 'Annals of Plastic Surgery, Aug 1999; 43(2): 127–131',
+        },
+        {
+          year: '1997',
+          title: 'Use of Antibiotics in Sharply Cut / Lacerated Hand Injuries (Clinical Trial)',
+          authors: 'Mohmand MH, Titley OG, Sterne G, Nancarrow JD',
+          journal: 'Randomized Trial Comparing Irrigation Alone vs Systemic Antibiotics within 24 hrs of Injury',
+        },
+      ],
+      presentations: [
+        { date: 'Sept 2023', title: 'Hair Loss in Females: A Challenge?', venue: 'Advance Hair Loss Management Workshop, Islamabad, Pakistan' },
+        { date: 'Sept 2023', title: 'A Pill to Fight the Monster: Hair Loss!', venue: 'Advance Hair Loss Management Workshop, Islamabad, Pakistan' },
+        { date: 'Aug 2023', title: 'Dimple Creation: Micro-Liposuction Is a Simple & Versatile Solution', venue: 'World Congress, Athens, Greece' },
+        { date: 'Feb 2023', title: 'Pan-Facial Structural Rejuvenation with Fillers Using Different Points in Face', venue: 'PAPS Annual Meeting, Bahawalpur, Pakistan' },
+        { date: 'Oct 2022', title: 'Donor Planning & Safety FUE: The Conflict of Interest', venue: 'ISHRS World Congress, Panama' },
+        { date: 'Oct 2022', title: 'Role of Linear Scar Strip Excision in the World of Follicular Unit Excision: The Future', venue: 'ISHRS World Congress, Panama' },
+        { date: 'Sept 2022', title: 'Mesh Threads — A Way Forward in Non-Surgical Face Lift', venue: 'ISAPS World Congress, Istanbul, Turkey' },
+        { date: 'June 2022', title: 'The Power of Mesh Scaffolding: New Era of Thread-Lifting', venue: 'London, United Kingdom' },
+        { date: 'Dec 2021', title: 'Linear Scar Strip Surgery in the World of FUE', venue: 'HRSP Annual Conference, Pakistan' },
+        { date: 'Jan 2021', title: 'Important Factors in Making a Natural Looking Hair Transplant', venue: 'IMCAS World Congress, Paris, France' },
+        { date: 'Jan 2020', title: 'Faculty and Chair — IMCAS World Congress', venue: 'IMCAS, Paris, France' },
+        { date: 'Nov 2019', title: 'Chair, Basic Course — Hair Restoration World Congress', venue: 'ISHRS World Congress, Bangkok, Thailand' },
+        { date: 'Aug 2019', title: 'Webinar: How to Prevent Intravascular Complication in Filler Injection', venue: 'Canadian Board of Aesthetic Medicine' },
+        { date: 'June 2019', title: 'Faculty — Live Surgery Workshop Europe FUE', venue: 'Manchester, United Kingdom' },
+        { date: 'Feb 2019', title: 'Workshop on Dual Plane Thread Lift', venue: 'IMCAS, Paris, France' },
+        { date: 'Oct 2018', title: 'Co-Chair, Basic Course ISHRS', venue: 'ISHRS World Congress, Los Angeles, USA' },
+        { date: 'Mar 2018', title: 'Bergamo 6th Rhinoplasty Course (Faculty/Participation)', venue: 'Bergamo, Italy' },
+        { date: 'Feb 2018', title: 'Piezoelectric Rhinoplasty and Live Surgery', venue: 'PAPSCON 2018, Lahore, Pakistan' },
+        { date: 'Feb 2018', title: 'Dual Plane Thread Lift — Cones and Cogs Together', venue: 'IMCAS, Paris, France' },
+        { date: 'Nov 2017', title: 'Intravascular Complications and Their Prevention', venue: 'International Society of Dermatological Surgery, Bangkok, Thailand' },
+        { date: 'Jan 2017', title: 'Role of Doppler in Preventing Blindness in Fillers', venue: 'IMCAS, Paris, France' },
+        { date: 'Nov 2016', title: 'Master Trainer: Silhouette Soft & Ellanse Filler (1st Hands-on Workshop)', venue: 'Islamabad, Pakistan' },
+        { date: 'Oct 2016', title: 'Impact of FUE Harvest on Donor Area', venue: '24th Annual Meeting ISHRS, Chicago, USA' },
+        { date: 'Oct 2015', title: 'Is Knife Out of Date Today?', venue: '23rd Annual Meeting ISHRS, Chicago, USA' },
+        { date: 'Mar 2015', title: 'Is Knife Giving Way to the Needle?', venue: 'PAPS Annual Conference, Karachi, Pakistan' },
+        { date: 'Feb 2015', title: 'State of the Art Lecture: Full Face Approach for Rejuvenation', venue: 'International Aesthetic Lecture' },
+        { date: 'Oct 2014', title: 'Moderator Presentation on Potpourri', venue: '22nd Annual Scientific Meeting ISHRS, Kuala Lumpur, Malaysia' },
+        { date: 'Sept 2014', title: 'The Art of Natural Looking Hair Transplant: Temporal Peaks & Fronto-Temporal Angles', venue: '22nd Biennial Congress of ISAPS, Rio de Janeiro, Brazil' },
+        { date: 'Oct 2013–14', title: 'Training Workshops on Silhouette Soft Thread Lift', venue: 'Quarterly Workshops — Islamabad, Lahore & Karachi, Pakistan' },
+        { date: 'Jan 2013', title: 'Subglandular Circumareolar Breast Augmentation & Conchal Cartilage Graft Post-SMR', venue: 'IMCAS Annual Congress, Paris, France' },
+        { date: 'Dec 2012', title: 'Conchal Cartilage Graft in Secondary Post-SMR Nasal Support & Peri-Areolar Augmentation', venue: 'PAPS Conference, Karachi, Pakistan' },
+        { date: 'July 2012', title: 'Modelis Filler Live Demonstration Workshop', venue: 'PAPS Conference, Karachi, Pakistan' },
+        { date: 'May 2012', title: 'Type VI & VII MPB: A Challenge', venue: '1st Annual Meeting AAHRS, Seoul, South Korea' },
+        { date: 'Sept 2011', title: 'Type VI & VII MPB, Temporal Peaks & Reducing Donor Area Visibility (3 Papers)', venue: '19th Annual Scientific Meeting ISHRS, Anchorage, AK, USA' },
+        { date: 'June 2011', title: 'The Art of Natural Looking Hair Transplant Surgery', venue: '1st Annual Meeting AAHRS, Bangkok, Thailand' },
+        { date: 'Mar 2011', title: 'Facial Hair Transplant', venue: '17th Annual Live Surgery Workshop ISHRS, Orlando, FL, USA' },
+        { date: 'Oct 2010', title: 'Effect of Ethnic Origin in Facial Framing', venue: '18th Annual Scientific Meeting ISHRS, Boston, MA, USA' },
+        { date: 'Aug 2010', title: 'Minimal Visible Donor Scar in Hair Restoration Surgery', venue: '4th Brazilian Congress of Hair Restoration Surgery, Belo Horizonte, Brazil' },
+        { date: 'Apr 2010', title: 'Minimizing the Donor Scar', venue: '16th Annual Live Surgery Workshop ISHRS, Orlando, FL, USA' },
+        { date: 'Mar 2010', title: 'Art of Designing a Youthful Hairline, 3-D Lipo-Sculpture & Mammary Implants', venue: '15th Joint Conference PAPS & PSSH, Murree, Pakistan' },
+        { date: 'Apr 2009', title: 'Objective Evaluation of Improvement of Self Esteem in Hair Restoration', venue: '14th Annual Meeting OLSW, Orlando, FL, USA' },
+        { date: 'Apr 2008', title: 'Cosmetic Closure of Donor Area (Trichophytic Scar Closure)', venue: '14th Annual Meeting OLSW, Orlando, FL, USA' },
+        { date: 'Sept 2007', title: 'Type VII Male Pattern Baldness and Challenges to a Surgeon', venue: '15th Annual Meeting ISHRS, Las Vegas, USA' },
+        { date: 'Mar 2007', title: 'Important Factors in Creating Temporal Peaks and Fronto-Temporal Angles', venue: '13th Annual Meeting OLSW, Orlando, FL, USA' },
+        { date: 'May 2006', title: 'Wedge Closure: Donor Scar Visibility and Width of the Strip', venue: '9th Annual Congress & Live Surgery Workshop, Zurich, Switzerland' },
+        { date: 'Apr 2006', title: 'Tumescent Local Anaesthesia Liposuction', venue: 'Annual Meeting PAPS, Peshawar, Pakistan' },
+        { date: 'Mar 2006', title: 'Natural Looking Hair Line Design and Level of Hair Line', venue: 'XII Annual Meeting OLSW, Orlando, FL, USA' },
+        { date: 'Nov 2005', title: 'Conduct Workshop on Barbed Thread Lift (1st Thread Lift Workshop in Pakistan)', venue: 'Karachi, Pakistan' },
+        { date: 'Aug 2005', title: 'Hair Curvature: An Important Factor in Natural Looking Hair Line', venue: 'ISHRS Annual Meeting, Sydney, Australia' },
+        { date: 'June 2005', title: 'Artistry in Hair Line & Angle of Curvature', venue: 'ESHRS Annual Meeting, Brussels, Belgium' },
+        { date: 'Mar 2005', title: 'Donor Area Evaluation', venue: 'XI Annual Meeting OLSW, Orlando, FL, USA' },
+        { date: 'Feb 2005', title: 'Composite Reduction Rhinoplasty & Complications of Hair Transplant Surgery', venue: 'Pakistan Association of Plastic Surgeons, Islamabad, Pakistan' },
+        { date: 'Jan 2004', title: 'Art & History of Hair Transplant Surgery', venue: 'PAPS Annual Meeting, Hyderabad, Pakistan' },
+        { date: 'Sept 2003', title: 'Follicular Extraction Technique in South Asians', venue: '11th Annual Meeting ISHRS, New York, USA' },
+        { date: 'Oct 2002', title: 'Super Expansion Technique in Hair Transplant Surgery', venue: '10th Annual Meeting ISHRS, Chicago, USA' },
+        { date: '1999', title: 'Tissue Expansion: Improving the Patient Lot', venue: 'British Association of Plastic Surgeons (BAPS), London, UK' },
+        { date: '1998', title: 'Tissue Expansion at Home', venue: 'Frank Court Meeting, Wordsley Hospital, West Midlands, UK' },
+        { date: '1992', title: 'Trichobezoar (Case Report)', venue: 'Post Graduate Clinico-Pathological Conference, Abbottabad, Pakistan' },
+      ],
+      cmeCourses: [
+        { date: 'Mar 2017', title: 'Fellowship: Bergamo Secondary Rhinoplasty', location: 'Bergamo, Italy' },
+        { date: 'Nov 2016', title: 'Fellowship: Rhinoplasty', location: 'Cairo, Egypt' },
+        { date: 'Oct 2016', title: 'ISAPS 2016 Congress', location: 'Kyoto, Japan' },
+        { date: 'Oct 2015', title: 'ECAMS International Congress & Silhouette Soft World Expert Congress', location: 'Nice, France & Barcelona, Spain' },
+        { date: 'Mar 2015', title: 'Dallas Rhinoplasty & Facelift Course with Cadaveric Dissection', location: 'Dallas, Texas, USA' },
+        { date: 'Aug 2014', title: 'Diploma in Aesthetic Medicine', location: 'American Academy of Aesthetic Medicine (AAAM), USA' },
+        { date: 'Feb 2014', title: 'Certificate: Trainer in Filler Injection', location: 'Expert Now Academy, ANTEIS HQ, Geneva, Switzerland' },
+        { date: 'Oct 2013', title: 'Certificate in Aesthetic Medicine', location: 'American Academy of Aesthetic Medicine (AAAM), USA' },
+        { date: 'Jan 2013', title: 'Advance Training in Silhouette Soft', location: 'Paris, France' },
+        { date: 'Jun 2012', title: 'Certificate in Stem Cells Fat Injection', location: 'United Arab Emirates' },
+        { date: 'Mar 2012', title: 'Advance Training in Deep Filler', location: 'Bangkok, Thailand' },
+        { date: 'Nov 2009', title: 'Advance Training in Vaser-Liposuction', location: 'Capri, Italy' },
+        { date: 'Nov 2007', title: 'Advance Training in Vibro-Liposuction', location: 'Brussels, Belgium' },
+        { date: 'May 2007', title: 'Training Course in Facial Rejuvenation', location: 'Bangkok, Thailand' },
+        { date: 'Nov 2004', title: 'Advance Training — Thread Lift (Barbed Wires)', location: 'United States of America' },
+        { date: 'Nov 2003', title: 'Advance Laser Training', location: 'Florence, Italy' },
+        { date: 'Mar 2003', title: 'Dallas Rhinoplasty & Face Lift Course', location: 'Dallas, Texas, USA' },
+        { date: 'Oct 2002', title: 'Advance Hair Restorative Course', location: 'Chicago, USA' },
+        { date: 'Jun 2000', title: 'BAPS Advance Burns Course', location: 'Bristol, United Kingdom' },
+        { date: 'May 2000', title: 'Laser Annual Meeting & Head & Neck Oncology Course', location: 'Birmingham & Newcastle, UK' },
+        { date: 'Oct 1999', title: 'Endoscopic Plastic Surgery Course', location: 'Ninewells Hospital, Dundee, UK' },
+        { date: 'Dec 1998', title: 'BAPS Winter Meeting & Facial Rejuvenation Course', location: 'Royal College of Surgeons, London, UK' },
+        { date: 'Sept–Oct 1998', title: 'Canniesburn Flap Course (Glasgow) & A-O Mini-Fragment Hand Course', location: 'Glasgow & Derby, UK' },
+        { date: 'Jun 1998', title: 'ATLS Course', location: 'North Staffordshire Royal Infirmary, Stoke-on-Trent, UK' },
+        { date: 'Oct–Dec 1997', title: 'Advanced Course in Aesthetic Plastic Surgery & Flap/Winter Meetings', location: 'Glasgow & London, UK' },
+        { date: 'Apr–Jul 1997', title: 'Hand Trauma & Peripheral Nerve Surgery, Severe Burns & Breast UAL Courses', location: 'Sheffield, Newcastle & London, UK' },
+        { date: 'Mar–Nov 1996', title: 'Northwick Park Micro-Surgical Workshop, Hypospadias & Limb Trauma Management', location: 'London & Midlands, UK' },
+      ],
+    },
+    specialties: [
+      {
+        title: 'FUE Hair Transplantation',
+        detail: 'Individual follicular unit extraction with minimal donor transection and natural high-density hairlines.',
+        to: '/services?technique=FUE',
+      },
+      {
+        title: 'FUT Strip & Hybrid Restoration',
+        detail: 'Trichophytic donor closure and combined FUT + FUE planning for advanced male & female pattern loss.',
+        to: '/services?technique=FUT',
+      },
+      {
+        title: 'Facial, Eyebrow & Scar Restoration',
+        detail: 'Precision restoration of beard, moustache, eyebrows, temple peaks, and burn-scarred scalp areas.',
+        to: '/services',
+      },
+      {
+        title: 'ISHRS Fellowship Training',
+        detail: 'Accredited hands-on mentorship under the Chair of the ISHRS Fellowship Training Committee in Islamabad.',
+        to: '/fellowship',
+      },
+    ],
+    beforeImage: ChWajahatAfter,
+    afterImage: ChWajahatBefore,
+    caseId: 'wajahat-ch',
+    casePatientName: 'Ch. Wajahat',
+    caseGrafts: '3,571 Grafts · FUE Dense-Pack',
+    caseStudy:
+      'A 26-year-old patient underwent a 3,571-graft FUE dense-pack procedure to restore a high hairline and enhance thinning frontotemporal areas.',
   },
- 
   {
-    id: "dr-ali",
-    name: "Dr. Shahrukh",
-    title: "Hair Transplant Specialist",
+    id: 'dr-ali',
+    name: 'Dr. Shahrukh',
+    fullName: 'Dr. Shahrukh Mohmand',
+    title: 'Hair Transplant Specialist',
+    credentials: 'MBBS · FCPS (Plastic Surgery) · ISHRS Associate',
+    experienceLine: 'Plastic & Hair Restoration Surgeon · Islamabad & Peshawar',
     image: SecondDoctor,
-    
-    shortBio:"Dr. Shahrukh Mohmand is a Plastic and Reconstructive Surgeon specializing in aesthetic surgery and hair restoration. He is a Fellow of the College of Physicians and Surgeons of Pakistan (FCPS), a member of the Pakistan Association of Plastic Surgeons (PAPS) and ICOPLAST, and an Associate Member of the International Society of Hair Restoration Surgery (ISHRS) and the Hair Restoration Society of Pakistan (HRSP).An active national and international speaker, Dr. Shahrukh has presented at leading professional conferences.His clinical interests include hair restoration, hairline design, and aesthetic plastic surgery, with a focus on precision, natural-looking results, and individualized patient care.Combining formal training in plastic and reconstructive surgery with specialized expertise in hair restoration, he brings a contemporary, surgeon-led approach to aesthetic medicine and surgical care.",
-    journey: "As a second-generation Plastic Surgeon, Dr. Shahrukh Mohmand was introduced to the world of reconstructive and aesthetic surgery from an early stage. Growing up around surgical practice, he developed an appreciation for the precision, discipline, and artistry that define the specialty.He pursued his own path in Plastic and Reconstructive Surgery, completing his specialist training and FCPS while gaining broad experience across reconstructive, aesthetic, and surgical disciplines. Today, he practices as a Plastic and Hair Restoration Surgeon, combining the principles of plastic surgery with a specialized focus on natural, refined aesthetic outcomes.His journey has also extended beyond the operating room into academic medicine and professional education, with national and international presentations, research publications, and continued engagement with the global plastic surgery and hair restoration community.",
-    education : "Dr. Shahrukh Mohmand is a Fellow of the College of Physicians and Surgeons of Pakistan (FCPS) in Plastic Surgery. He is a member of the Pakistan Association of Plastic Surgeons (PAPS) and ICOPLAST, and an Associate Member of the International Society of Hair Restoration Surgery (ISHRS) and the Hair Restoration Society of Pakistan (HRSP).His areas of expertise include aesthetic plastic surgery, hair restoration, hairline design, and contemporary surgical approaches to achieving natural-looking results. His practice is guided by meticulous planning, surgical precision, and an individualized approach to each patient.An active national and international speaker, Dr. Shahrukh has presented at professional conferences and contributed to multiple international publications. He remains committed to continued education and advancing his practice through contemporary techniques, evidence-based medicine, and international collaboration.",
-    
-    // --- UPDATED WORKING IMAGES ---
-    beforeImage: MasabAnwarBefore, 
+    heroSummary:
+      'Fellow of the College of Physicians and Surgeons of Pakistan (FCPS) in Plastic Surgery, bringing formal reconstructive training and modern FUE precision to natural hairline design and aesthetic restoration.',
+    shortBio:
+      'Dr. Shahrukh Mohmand is a Plastic and Reconstructive Surgeon specializing in aesthetic surgery and hair restoration. He is a Fellow of the College of Physicians and Surgeons of Pakistan (FCPS), a member of the Pakistan Association of Plastic Surgeons (PAPS) and ICOPLAST, and an Associate Member of the International Society of Hair Restoration Surgery (ISHRS) and the Hair Restoration Society of Pakistan (HRSP). An active national and international speaker, Dr. Shahrukh has presented at leading professional conferences. His clinical interests include hair restoration, hairline design, and aesthetic plastic surgery, with a focus on precision, natural-looking results, and individualized patient care. Combining formal training in plastic and reconstructive surgery with specialized expertise in hair restoration, he brings a contemporary, surgeon-led approach to aesthetic medicine and surgical care.',
+    quickFacts: [
+      {
+        label: 'Specialist Degree',
+        value: 'FCPS (Plastic Surgery)',
+      },
+      {
+        label: 'Medical Societies',
+        value: 'ISHRS · PAPS · ICOPLAST · HRSP',
+      },
+      {
+        label: 'Clinical Focus',
+        value: 'FUE & Natural Hairline Design',
+      },
+      {
+        label: 'Practice Philosophy',
+        value: 'Surgeon-Led Individualized Care',
+      },
+    ],
+    journeyParagraphs: [
+      'As a second-generation Plastic Surgeon, Dr. Shahrukh Mohmand grew up alongside clinical and reconstructive practice, developing an early appreciation for the anatomical precision, surgical discipline, and artistry behind natural outcomes.',
+      'He pursued specialist training in Plastic and Reconstructive Surgery, earning his Fellowship of the College of Physicians and Surgeons of Pakistan (FCPS) while building comprehensive experience across reconstructive, aesthetic, and microsurgical disciplines.',
+      'Today, he practices as a Plastic and Hair Restoration Surgeon at HTI, combining plastic surgery principles with modern hair restoration techniques alongside active national and international academic presentations and research publications.',
+    ],
+    journey:
+      'As a second-generation Plastic Surgeon, Dr. Shahrukh Mohmand was introduced to the world of reconstructive and aesthetic surgery from an early stage. Growing up around surgical practice, he developed an appreciation for the precision, discipline, and artistry that define the specialty. He pursued his own path in Plastic and Reconstructive Surgery, completing his specialist training and FCPS while gaining broad experience across reconstructive, aesthetic, and surgical disciplines. Today, he practices as a Plastic and Hair Restoration Surgeon, combining the principles of plastic surgery with a specialized focus on natural, refined aesthetic outcomes. His journey has also extended beyond the operating room into academic medicine and professional education, with national and international presentations, research publications, and continued engagement with the global plastic surgery and hair restoration community.',
+    educationParagraphs: [
+      'Dr. Shahrukh Mohmand holds his FCPS in Plastic Surgery from the College of Physicians and Surgeons of Pakistan and is an active member of the Pakistan Association of Plastic Surgeons (PAPS) and ICOPLAST.',
+      'In dedicated hair restoration, he serves as an Associate Member of both the International Society of Hair Restoration Surgery (ISHRS) and the Hair Restoration Society of Pakistan (HRSP).',
+      'A regular speaker at national and international conferences and contributor to peer-reviewed publications, he focuses on evidence-based hairline design, meticulous donor stewardship, and contemporary FUE restoration.',
+    ],
+    education:
+      'Dr. Shahrukh Mohmand is a Fellow of the College of Physicians and Surgeons of Pakistan (FCPS) in Plastic Surgery. He is a member of the Pakistan Association of Plastic Surgeons (PAPS) and ICOPLAST, and an Associate Member of the International Society of Hair Restoration Surgery (ISHRS) and the Hair Restoration Society of Pakistan (HRSP). His areas of expertise include aesthetic plastic surgery, hair restoration, hairline design, and contemporary surgical approaches to achieving natural-looking results. His practice is guided by meticulous planning, surgical precision, and an individualized approach to each patient. An active national and international speaker, Dr. Shahrukh has presented at professional conferences and contributed to multiple international publications. He remains committed to continued education and advancing his practice through contemporary techniques, evidence-based medicine, and international collaboration.',
+    milestones: [
+      {
+        period: 'Specialist Training',
+        title: 'FCPS — Plastic & Reconstructive Surgery',
+        detail: 'Completed formal residency and fellowship certification with broad reconstructive and aesthetic surgical experience.',
+      },
+      {
+        period: 'Societies',
+        title: 'PAPS, ICOPLAST, ISHRS & HRSP',
+        detail: 'Active member across national and international plastic surgery and hair restoration medical bodies.',
+      },
+      {
+        period: 'Academic Work',
+        title: 'Conference Speaker & Researcher',
+        detail: 'Presented clinical papers at national and international conferences and contributed to surgical publications.',
+      },
+      {
+        period: 'Clinical Focus',
+        title: 'Contemporary FUE & Hairline Architecture',
+        detail: 'Tailored graft distribution and natural hairline transitions across frontal, midscalp, and crown zones.',
+      },
+    ],
+    affiliations: [
+      'College of Physicians and Surgeons of Pakistan (FCPS — Plastic Surgery)',
+      'International Society of Hair Restoration Surgery (ISHRS Associate Member)',
+      'Pakistan Association of Plastic Surgeons (PAPS)',
+      'International Confederation of Plastic Surgery Societies (ICOPLAST)',
+      'Hair Restoration Society of Pakistan (HRSP)',
+    ],
+    specialties: [
+      {
+        title: 'FUE Density & Crown Restoration',
+        detail: 'Single-session high-density FUE planning covering frontal, midscalp, and crown restoration.',
+        to: '/services?technique=FUE',
+      },
+      {
+        title: 'Natural Hairline Design',
+        detail: 'Age-appropriate, micro-irregular hairline geometry shaped through plastic surgery facial proportions.',
+        to: '/services?technique=FUE',
+      },
+      {
+        title: 'Hybrid & Regenerative Therapies',
+        detail: 'Comprehensive medical and surgical restoration including PRP and regenerative hair support.',
+        to: '/services',
+      },
+      {
+        title: 'Aesthetic Plastic Surgery',
+        detail: 'Surgeon-led individualized facial and reconstructive surgical care grounded in FCPS training.',
+        to: '/about-us',
+      },
+    ],
+    beforeImage: MasabAnwarBefore,
     afterImage: MasabAnwarAfter,
-    caseStudy: "A 28-year-old patient received 3,188 grafts in a single FUE session to restore thinning hair and increase density in the frontal, midscalp, and crown areas."
-  }
-
-
-   // {
-  //   id: "sahar-nadimi",
-  //   name: "Dr. Zahra Aslam",
-  //   title: "Hair Restoration Surgeon",
-  //   image: DrZahra,
-    
-  //   shortBio: "Dr. Zahra Aslam is an award-winning and board-certified Plastic Cosmetic and Hair Restoration Surgeon, known for her expertise in advanced hair restoration procedures. She is dedicated to delivering safe, effective, and personalized treatments, helping patients restore not only their hair but also their confidence. Her work reflects a strong commitment to excellence, precision, and natural-looking results.",
-  //   journey: "With a patient-centered approach, Dr. Zahra has built her career around modern and innovative hair restoration techniques. She specializes in procedures such as FUE, FUT, Hybrid Hair Transplants, PRP Therapy, and regenerative treatments. Over the years, she has developed a reputation for achieving natural hairlines, optimal density, and long-lasting outcomes by combining advanced medical knowledge with aesthetic detail.",
-  //   education: "Dr. Zahra Aslam holds an MBBS degree along with an MS in Plastic & Reconstructive Surgery. She is also an active member of the Hair Restoration Society, staying updated with the latest advancements and best practices in her field.",
-    
-  //   // --- UPDATED WORKING IMAGES ---
-  //   beforeImage: "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=600&auto=format&fit=crop&q=60", // Woman before
-  //   afterImage: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=600&auto=format&fit=crop&q=60", // Woman after
-  //   caseStudy: "The patient presented with thinning across the crown area. Dr. Nadimi utilized a non-shaven FUE technique to increase density without downtime, restoring volume and confidence."
-  // },
+    caseId: 'masab-anwar',
+    casePatientName: 'Masab Anwar',
+    caseGrafts: '3,188 Grafts · Full Scalp FUE',
+    caseStudy:
+      'A 28-year-old patient received 3,188 grafts in a single FUE session to restore thinning hair and increase density in the frontal, midscalp, and crown areas.',
+  },
 ];

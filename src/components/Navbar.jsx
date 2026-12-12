@@ -18,10 +18,11 @@ import { servicesData } from '../servicesData';
 
 const NAV_ITEMS = [
   { to: '/', label: 'Home' },
+  { to: '/doctors', label: 'Doctors' },
   { to: '/services', label: 'Services', hasDropdown: true },
   { to: '/fellowship', label: 'Fellowship' },
   { to: '/gallery', label: 'Gallery' },
-  { to: '/videos', label: 'Video' },
+  { to: '/videos', label: 'Videos' },
   { to: '/location', label: 'Location' },
   { to: '/contact', label: 'Contact' },
 ];
@@ -85,6 +86,9 @@ const Navbar = () => {
 
   const isNavActive = (itemTo) => {
     if (itemTo === '/') return normalizedPath === '/';
+    if (itemTo === '/doctors') {
+      return normalizedPath === '/doctors' || normalizedPath.startsWith('/doctor/');
+    }
     if (itemTo === '/services') {
       return normalizedPath === '/services' || normalizedPath.startsWith('/service/');
     }

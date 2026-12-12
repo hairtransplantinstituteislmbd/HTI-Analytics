@@ -1,0 +1,85 @@
+/* src/components/PageBackBar.css */
+
+.page-back-bar {
+  width: 100%;
+  background: #f8fafc;
+  border-bottom: 1px solid rgba(15, 41, 77, 0.1);
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.page-back-bar-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 10px 4%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.page-back-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 8px 16px;
+  border-radius: 9px;
+  border: 1px solid rgba(12, 78, 162, 0.24);
+  background: #ffffff;
+  color: #0c4ea2;
+  font-family: 'Lato', sans-serif;
+  font-size: 13.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+}
+
+.page-back-btn:hover {
+  background: #0c4ea2;
+  color: #ffffff;
+  border-color: #0c4ea2;
+  transform: translateX(-1px);
+}
+
+.page-back-btn:active {
+  transform: scale(0.97);
+}
+
+.page-back-home-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 10px;
+  font-family: 'Lato', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: #475569;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.18s ease;
+}
+
+.page-back-home-link:hover {
+  color: #0c4ea2;
+}
+
+@media screen and (max-width: 640px) {
+  .page-back-bar-inner {
+    padding: 8px 14px;
+  }
+
+  .page-back-btn {
+    min-height: 40px;
+    padding: 7px 14px;
+    font-size: 13.5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-back-btn {
+    transition: none;
+  }
+}
