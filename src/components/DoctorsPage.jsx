@@ -13,25 +13,27 @@ const DoctorsPage = () => {
   return (
     <main className="drp-page drd-page">
       <div className="drp-container">
-        <div className="drp-topbar">
-          <nav className="drp-breadcrumb" aria-label="Breadcrumb">
-            <Link to="/">Home</Link>
-            <ChevronRight size={14} aria-hidden="true" />
-            <span aria-current="page">Doctors</span>
-          </nav>
-
-          <Link to="/contact" className="drp-switch-link">
-            <span>Book Surgeon Consultation</span>
-            <ArrowRight size={14} aria-hidden="true" />
-          </Link>
-        </div>
-
         <header className="drd-header">
-          <p className="drp-eyebrow">Surgeon-Led Practice · Islamabad &amp; Peshawar</p>
-          <h1 className="drp-title">Doctors at Hair Transplant Institute</h1>
-          <p className="drd-lead">
-            Every hair restoration procedure at HTI is planned and performed by board-certified Plastic and Hair Restoration Surgeons—not technicians. Explore credentials, academic research, documented patient outcomes, and video briefings for each surgeon.
-          </p>
+          <div className="drd-header-copy">
+            <div className="drd-header-meta">
+              <nav className="drp-breadcrumb" aria-label="Breadcrumb">
+                <Link to="/">Home</Link>
+                <ChevronRight size={13} aria-hidden="true" />
+                <span aria-current="page">Doctors</span>
+              </nav>
+              <span className="drd-dot" aria-hidden="true">·</span>
+              <span className="drp-eyebrow drd-inline-eyebrow">Surgeon-Led Practice · Islamabad &amp; Peshawar</span>
+            </div>
+            <h1 className="drd-title">Doctors at Hair Transplant Institute</h1>
+            <p className="drd-lead">
+              Planned and performed by board-certified Plastic &amp; Hair Restoration Surgeons—not technicians.
+            </p>
+          </div>
+
+          <Link to="/contact" className="drp-btn drp-btn-primary drd-header-cta">
+            <CalendarCheck size={15} aria-hidden="true" />
+            <span>Book Consultation</span>
+          </Link>
         </header>
 
         <section className="drd-grid" aria-label="Surgical doctors directory">
