@@ -50,13 +50,6 @@ const Navbar = () => {
   const handleLinkClick = () => {
     setIsMenuOpen(false);
     setServicesDropdownOpen(false);
-
-    setTimeout(() => {
-      window.scrollTo({
-        top: 0,
-        behavior: 'smooth',
-      });
-    }, 0);
   };
 
   const handleServiceDropClick = () => {

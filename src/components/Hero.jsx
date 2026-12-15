@@ -77,6 +77,8 @@ const Hero = () => {
             <img
               src={DrHumayun}
               alt="Dr. Humayun - Hair Restoration Expert"
+              loading="eager"
+              decoding="sync"
               fetchPriority="high"
             />
           </div>

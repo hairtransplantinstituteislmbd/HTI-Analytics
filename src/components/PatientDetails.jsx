@@ -29,7 +29,7 @@ const ImageCard = ({ image, index, onClick }) => {
         <img
           src={image.src}
           alt={`${image.title} - ${image.label}`}
-          loading="lazy"
+          loading={index < 4 ? 'eager' : 'lazy'}
           decoding="async"
         />
 
@@ -141,13 +141,18 @@ const PatientDetails = () => {
       <div className="pd-header">
 
         <Link
-          to="/"
+          to="/gallery"
           className="back-btn"
         >
           <ArrowLeft size={16} aria-hidden="true" />
-          <span>Back</span>
+          <span>All Results Gallery</span>
         </Link>
 
+        {patient.procedure && (
+          <p className="pd-procedure-tag" style={{ marginTop: '16px', marginBottom: 0, fontSize: '12.5px', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#0C4EA2' }}>
+            {patient.procedure}
+          </p>
+        )}
 
         <h1 className="pd-main-heading">
           {patient.title}

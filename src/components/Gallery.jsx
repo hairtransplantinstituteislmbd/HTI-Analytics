@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { galleryData } from '../galleryData';
 import './Gallery.css';
@@ -27,14 +27,22 @@ const ComparisonSlider = ({ item, detailLink }) => {
 
   const [sliderPos, setSliderPos] = useState(50);
   const containerRef = useRef(null);
+  const rafRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    };
+  }, []);
 
   const handleMove = (e) => {
     if (!containerRef.current) return;
 
     const rect = containerRef.current.getBoundingClientRect();
     const x = e.type.includes('touch')
-      ? e.touches[0].clientX
+      ? e.touches[0]?.clientX
       : e.clientX;
+    if (x === undefined) return;
 
     const offsetX = x - rect.left;
     const percentage = Math.max(
@@ -42,7 +50,10 @@ const ComparisonSlider = ({ item, detailLink }) => {
       Math.min(100, (offsetX / rect.width) * 100)
     );
 
-    setSliderPos(percentage);
+    if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    rafRef.current = requestAnimationFrame(() => {
+      setSliderPos(percentage);
+    });
   };
 
 
@@ -166,20 +177,15 @@ const GALLERY_FILTERS = [
 ];
 
 const Gallery = () => {
-  const [searchParams, setSearchParams] = useSearchParams();
-  const rawProc = (searchParams.get('procedure') || 'all').toLowerCase();
-  const activeFilter = ['all', 'fue', 'fut', 'combo'].includes(rawProc) ? rawProc : 'all';
-
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
+  const { hash } = useLocation();
+  const [searchParams] = useSearchParams();
+  const hashFilter = hash ? hash.replace('#', '').toLowerCase() : '';
+  const rawProc = (hashFilter || searchParams.get('procedure') || 'all').toLowerCase();
+  const initialFilter = ['all', 'fue', 'fut', 'combo'].includes(rawProc) ? rawProc : 'all';
+  const [activeFilter, setActiveFilter] = useState(initialFilter);
 
   const handleFilterChange = (filterId) => {
-    if (filterId === 'all') {
-      setSearchParams({});
-    } else {
-      setSearchParams({ procedure: filterId });
-    }
+    setActiveFilter(filterId);
   };
 
   const firstSixPatients = [

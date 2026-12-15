@@ -13,7 +13,8 @@ import Footer from './components/Footer';
 import ContactForm from './components/ContactForm';
 import VideoPage from './components/VideoPage';
 import LocationSection from './components/LocationSection';
-import { Routes, Route, useLocation } from 'react-router-dom';
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import ScrollManager from './components/ScrollManager';
 import WhatsAppWidget from './components/WhatsAppWidget';
 import MobileAppBar from './components/MobileAppBar';
 import AboutUs from './components/AboutUs';
@@ -30,6 +31,7 @@ function App() {
   const location = useLocation();
   return (
     <ThemeProvider>
+      <ScrollManager />
       <RouteSeo />
       <Navbar />
       <PageBackBar />
@@ -49,6 +51,40 @@ function App() {
         <Route path="/gallery" element={<Gallery />} />
         <Route path="/patient-details/:patientId" element={<PatientDetails />} />
         <Route path="/hair-transplant-cost-pakistan" element={<HairTransplantCostPage />} />
+
+        {/* Legacy / short slug canonical redirects */}
+        <Route path="/home" element={<Navigate to="/" replace />} />
+        <Route path="/index.html" element={<Navigate to="/" replace />} />
+        <Route path="/service/fue" element={<Navigate to="/service/follicular-unit-extraction" replace />} />
+        <Route path="/service/fut" element={<Navigate to="/service/linear-strip-excision-fut" replace />} />
+        <Route path="/service/hybrid" element={<Navigate to="/service/hybrid-combo-fut-fue" replace />} />
+        <Route path="/service/prp" element={<Navigate to="/service/prp-prf" replace />} />
+        <Route path="/service/stem-cells" element={<Navigate to="/service/hair-derived-stem-cells" replace />} />
+        <Route path="/service/beard" element={<Navigate to="/service/eyebrow-beard-moustache-transplants" replace />} />
+        <Route path="/service/eyebrow" element={<Navigate to="/service/eyebrow-beard-moustache-transplants" replace />} />
+        <Route path="/fue" element={<Navigate to="/service/follicular-unit-extraction" replace />} />
+        <Route path="/fut" element={<Navigate to="/service/linear-strip-excision-fut" replace />} />
+        <Route path="/dhi" element={<Navigate to="/service/follicular-unit-extraction" replace />} />
+        <Route path="/prp" element={<Navigate to="/service/prp-prf" replace />} />
+        <Route path="/about" element={<Navigate to="/about-us" replace />} />
+        <Route path="/about-hti" element={<Navigate to="/about-us" replace />} />
+        <Route path="/contact-us" element={<Navigate to="/contact" replace />} />
+        <Route path="/book-consultation" element={<Navigate to="/contact" replace />} />
+        <Route path="/team" element={<Navigate to="/doctors" replace />} />
+        <Route path="/medical-team" element={<Navigate to="/doctors" replace />} />
+        <Route path="/doctor/dr-humayun" element={<Navigate to="/doctor/Humayun-Saeed" replace />} />
+        <Route path="/doctor/humayun" element={<Navigate to="/doctor/Humayun-Saeed" replace />} />
+        <Route path="/doctor/dr-shahrukh" element={<Navigate to="/doctor/dr-ali" replace />} />
+        <Route path="/doctor/shahrukh" element={<Navigate to="/doctor/dr-ali" replace />} />
+        <Route path="/results" element={<Navigate to="/gallery" replace />} />
+        <Route path="/before-and-after" element={<Navigate to="/gallery" replace />} />
+        <Route path="/cost" element={<Navigate to="/hair-transplant-cost-pakistan" replace />} />
+        <Route path="/pricing" element={<Navigate to="/hair-transplant-cost-pakistan" replace />} />
+        <Route path="/hair-transplant-cost" element={<Navigate to="/hair-transplant-cost-pakistan" replace />} />
+        <Route path="/video" element={<Navigate to="/videos" replace />} />
+        <Route path="/locations" element={<Navigate to="/location" replace />} />
+        <Route path="/privacy" element={<Navigate to="/privacy-policy" replace />} />
+
         <Route path="*" element={<NotFound />} />
       </Routes>
 

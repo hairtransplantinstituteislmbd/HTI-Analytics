@@ -125,7 +125,7 @@ export const CLINICAL_RESULTS_CASES = [
     summary: 'High-density Linear Strip (FUT) hair restoration yielding maximal follicular survival across thin zones.',
     before: ZeeshanBefore,
     after: ZeeshanAfter,
-    detailLink: '/gallery?procedure=fut',
+    detailLink: '/patient-details/zeeshan-irfan-fut',
     serviceIds: ['linear-strip-excision-fut'],
   },
   {
@@ -173,7 +173,7 @@ export const CLINICAL_RESULTS_CASES = [
     summary: 'Combined FUT and FUE surgical plan delivering dense frontal framing and crown coverage.',
     before: AyazBefore,
     after: AyazAfter,
-    detailLink: '/gallery?procedure=combo',
+    detailLink: '/patient-details/ayaz-laghari',
     serviceIds: ['hybrid-combo-fut-fue', 'body-hair-fue'],
   },
   {
@@ -209,7 +209,7 @@ export const CLINICAL_RESULTS_CASES = [
     summary: 'Surgical follicular restoration supported with regenerative growth-factor protocols for density.',
     before: RanaBefore,
     after: RanaAfter,
-    detailLink: '/gallery',
+    detailLink: '/patient-details/rana-naveed',
     serviceIds: ['prp-prf', 'exosomes', 'hair-derived-stem-cells', 'regenera-activa'],
   },
 ];

@@ -2,7 +2,7 @@
 import React from 'react';
 import './LocationSection.css';
 import { Link } from 'react-router-dom';
-import { Phone, Smartphone, Mail, Clock, Info } from 'lucide-react';
+import { Phone, Smartphone, Mail, Clock, Info, MapPin } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa';
 
 const LocationSection = () => {
@@ -14,6 +14,7 @@ const LocationSection = () => {
           <h2 className="loc-city">Hair Transplant Institute</h2>
 
           <div className="loc-address">
+            <p><MapPin size={15} aria-hidden="true" /> <span>Plot No. 10, Street 25-A, Sector F-6/2, Islamabad</span></p>
             <p><Phone size={15} aria-hidden="true" /> <span>Phone No: 051-8441444</span></p>
             <p><Smartphone size={15} aria-hidden="true" /> <span>Cell No: 0321-5000242</span></p>
             <p><FaWhatsapp size={15} aria-hidden="true" /> <span>WhatsApp: +92-300-9558737</span></p>
@@ -24,6 +25,7 @@ const LocationSection = () => {
           <h2 className="loc-city">PESHAWAR</h2>
 
           <div className="loc-address">
+            <p><MapPin size={15} aria-hidden="true" /> <span>Peshawar Consultation &amp; Surgical Wing, KP</span></p>
             <p><Phone size={15} aria-hidden="true" /> <span>Phone No: 051-8441444</span></p>
             <p><Smartphone size={15} aria-hidden="true" /> <span>Cell No: +92-321-5321974</span></p>
             <p><FaWhatsapp size={15} aria-hidden="true" /> <span>Whatsapp: +92-321-5321974</span></p>

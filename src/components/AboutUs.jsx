@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { Award, CheckCircle2, Stethoscope, Sparkles } from 'lucide-react';
 import './AboutUs.css';
 import htiServicesImg from '../Images/newformenu.webp';
@@ -113,8 +114,17 @@ const AboutUs = () => {
 
           <div className="quote-section">
             <p className="quote-text">
-              “A wonderful serenity has taken possession of my entire soul, like these
-              sweet mornings of spring which I enjoy with my whole heart...”
+              Every FUE, FUT, and regenerative procedure at HTI Islamabad &amp; Peshawar is
+              planned and performed by board-certified surgeons focused on natural hairlines,
+              high graft survival, and long-term donor preservation.{' '}
+              <Link to="/doctors" style={{ color: '#0C4EA2', fontWeight: 700 }}>
+                Meet our doctors
+              </Link>{' '}
+              or{' '}
+              <Link to="/services" style={{ color: '#0C4EA2', fontWeight: 700 }}>
+                explore all procedures
+              </Link>
+              .
             </p>
           </div>
         </section>

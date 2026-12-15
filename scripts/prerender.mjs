@@ -34,12 +34,17 @@ function buildPage(url, seo) {
   if (hints) html = html.replace('</head>', () => `${hints}\n  </head>`);
   html = swap(html, /<title>[\s\S]*?<\/title>/, `<title>${esc(seo.title)}</title>`, '<title>');
   html = swap(html, /<meta name="description"[^>]*>/, `<meta name="description" content="${esc(seo.description)}" />`, 'description');
-  html = swap(html, /<link rel="canonical"[^>]*>/, `<link rel="canonical" href="${esc(seo.canonical)}" />`, 'canonical');
+  html = swap(
+    html,
+    /<link rel="canonical"[^>]*>/,
+    seo.canonical ? `<link rel="canonical" href="${esc(seo.canonical)}" />` : '',
+    'canonical'
+  );
   html = swap(html, /<meta name="robots"[^>]*>/, `<meta name="robots" content="${esc(seo.robots)}" />`, 'robots');
   html = swap(html, /<meta property="og:type"[^>]*>/, `<meta property="og:type" content="${esc(seo.ogType || 'website')}" />`, 'og:type');
   html = swap(html, /<meta property="og:title"[^>]*>/, `<meta property="og:title" content="${esc(seo.title)}" />`, 'og:title');
   html = swap(html, /<meta property="og:description"[^>]*>/, `<meta property="og:description" content="${esc(seo.description)}" />`, 'og:description');
-  html = swap(html, /<meta property="og:url"[^>]*>/, `<meta property="og:url" content="${esc(seo.canonical)}" />`, 'og:url');
+  html = swap(html, /<meta property="og:url"[^>]*>/, `<meta property="og:url" content="${esc(seo.canonical || SITE_URL + '/')}" />`, 'og:url');
   html = swap(html, /<meta name="twitter:title"[^>]*>/, `<meta name="twitter:title" content="${esc(seo.title)}" />`, 'twitter:title');
   html = swap(html, /<meta name="twitter:description"[^>]*>/, `<meta name="twitter:description" content="${esc(seo.description)}" />`, 'twitter:description');
   return html;

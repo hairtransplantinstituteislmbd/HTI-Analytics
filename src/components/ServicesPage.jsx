@@ -43,6 +43,7 @@ const FEATURED_SHORTCUTS = [
 const MiniCompareSlider = ({ before, after, patientName }) => {
   const [pos, setPos] = useState(50);
   const boxRef = useRef(null);
+  const rafRef = useRef(null);
 
   const handleMove = (e) => {
     if (!boxRef.current) return;
@@ -50,7 +51,10 @@ const MiniCompareSlider = ({ before, after, patientName }) => {
     const clientX = e.clientX ?? (e.touches && e.touches[0]?.clientX);
     if (clientX === undefined) return;
     const pct = Math.max(0, Math.min(100, ((clientX - rect.left) / rect.width) * 100));
-    setPos(pct);
+    if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    rafRef.current = requestAnimationFrame(() => {
+      setPos(pct);
+    });
   };
 
   return (
@@ -428,11 +432,11 @@ const ServicesPage = () => {
                         <Link
                           to={
                             service.id === 'linear-strip-excision-fut'
-                              ? '/gallery?procedure=fut'
+                              ? '/gallery#fut'
                               : service.id === 'follicular-unit-extraction'
-                              ? '/gallery?procedure=fue'
+                              ? '/gallery#fue'
                               : service.id === 'hybrid-combo-fut-fue'
-                              ? '/gallery?procedure=combo'
+                              ? '/gallery#combo'
                               : '/gallery'
                           }
                           className="linked-gallery-btn"

@@ -130,9 +130,9 @@ const STATIC_PAGES = {
   },
   '/privacy-policy': {
     title: 'Privacy Policy | Hair Transplant Institute Islamabad',
-    description: 'Privacy policy of Hair Transplant Institute, Islamabad.',
+    description: 'Privacy policy and patient confidentiality standards of Hair Transplant Institute, Islamabad.',
     crumb: 'Privacy Policy',
-    sitemap: false,
+    sitemap: true,
   },
   [COST_PAGE_PATH]: {
     title: 'Hair Transplant Cost in Pakistan 2026 | HTI Islamabad',
@@ -190,7 +190,9 @@ export function listRoutes() {
         ? '1.0'
         : path === COST_PAGE_PATH || path === '/doctors'
           ? '0.9'
-          : '0.7',
+          : path === '/privacy-policy'
+            ? '0.3'
+            : '0.7',
   }));
   servicesData.forEach((s) =>
     routes.push({ path: `/service/${s.id}`, inSitemap: true, priority: '0.8' })
@@ -207,7 +209,7 @@ export function listRoutes() {
 export const NOT_FOUND_SEO = {
   title: 'Page Not Found | Hair Transplant Institute Islamabad',
   description: 'This page could not be found. Visit the Hair Transplant Institute homepage.',
-  canonical: SITE_URL + '/',
+  canonical: null,
   robots: 'noindex, follow',
   jsonLd: null,
 };
@@ -384,16 +386,32 @@ export function getSeo(pathname) {
     const p = patientDetailsData[m[1]];
     if (p) {
       const named = p.name && clean(p.name).toLowerCase() !== 'patient';
-      const heading = named ? `${clean(p.name)} Hair Transplant Results` : 'Hair Transplant Case Study';
+      const heading = named
+        ? `${clean(p.name)} Hair Transplant Result`
+        : clean(p.title || 'Hair Transplant Case Study');
       page = {
         title: withSuffix(heading, ' | HTI Islamabad'),
-        description: trim(`${clean(p.description)} Before and after photos from Hair Transplant Institute, Islamabad.`, 158),
+        description: trim(
+          `${clean(p.description)} Verified clinical before and after photographs from Hair Transplant Institute, Islamabad.`,
+          158
+        ),
       };
-      jsonLd = breadcrumb([
-        { name: 'Home', path: '/' },
-        { name: 'Gallery', path: '/gallery' },
-        { name: named ? clean(p.name) : 'Case Study', path },
-      ]);
+      jsonLd = [
+        breadcrumb([
+          { name: 'Home', path: '/' },
+          { name: 'Gallery', path: '/gallery' },
+          { name: named ? clean(p.name) : clean(p.title || 'Case Study'), path },
+        ]),
+        {
+          '@context': 'https://schema.org',
+          '@type': 'MedicalWebPage',
+          name: page.title,
+          description: page.description,
+          url: SITE_URL + path,
+          about: p.procedure || 'Hair Transplant Restoration',
+          publisher: { '@type': 'MedicalClinic', name: SITE_NAME, url: SITE_URL + '/' },
+        },
+      ];
     }
   }
 

@@ -1,4 +1,70 @@
 {
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "www.hti.com.pk" }],
+      "destination": "https://hti.com.pk/:path*",
+      "permanent": true
+    },
+    { "source": "/home", "destination": "/", "permanent": true },
+    { "source": "/index.php", "destination": "/", "permanent": true },
+    { "source": "/service/fue", "destination": "/service/follicular-unit-extraction", "permanent": true },
+    { "source": "/service/fut", "destination": "/service/linear-strip-excision-fut", "permanent": true },
+    { "source": "/service/hybrid", "destination": "/service/hybrid-combo-fut-fue", "permanent": true },
+    { "source": "/service/prp", "destination": "/service/prp-prf", "permanent": true },
+    { "source": "/service/stem-cells", "destination": "/service/hair-derived-stem-cells", "permanent": true },
+    { "source": "/service/beard", "destination": "/service/eyebrow-beard-moustache-transplants", "permanent": true },
+    { "source": "/service/eyebrow", "destination": "/service/eyebrow-beard-moustache-transplants", "permanent": true },
+    { "source": "/fue", "destination": "/service/follicular-unit-extraction", "permanent": true },
+    { "source": "/fut", "destination": "/service/linear-strip-excision-fut", "permanent": true },
+    { "source": "/dhi", "destination": "/service/follicular-unit-extraction", "permanent": true },
+    { "source": "/prp", "destination": "/service/prp-prf", "permanent": true },
+    { "source": "/about", "destination": "/about-us", "permanent": true },
+    { "source": "/about-hti", "destination": "/about-us", "permanent": true },
+    { "source": "/contact-us", "destination": "/contact", "permanent": true },
+    { "source": "/book-consultation", "destination": "/contact", "permanent": true },
+    { "source": "/team", "destination": "/doctors", "permanent": true },
+    { "source": "/medical-team", "destination": "/doctors", "permanent": true },
+    { "source": "/doctor/dr-humayun", "destination": "/doctor/Humayun-Saeed", "permanent": true },
+    { "source": "/doctor/humayun", "destination": "/doctor/Humayun-Saeed", "permanent": true },
+    { "source": "/doctor/dr-shahrukh", "destination": "/doctor/dr-ali", "permanent": true },
+    { "source": "/doctor/shahrukh", "destination": "/doctor/dr-ali", "permanent": true },
+    { "source": "/results", "destination": "/gallery", "permanent": true },
+    { "source": "/before-and-after", "destination": "/gallery", "permanent": true },
+    { "source": "/cost", "destination": "/hair-transplant-cost-pakistan", "permanent": true },
+    { "source": "/pricing", "destination": "/hair-transplant-cost-pakistan", "permanent": true },
+    { "source": "/hair-transplant-cost", "destination": "/hair-transplant-cost-pakistan", "permanent": true },
+    { "source": "/video", "destination": "/videos", "permanent": true },
+    { "source": "/locations", "destination": "/location", "permanent": true },
+    { "source": "/privacy", "destination": "/privacy-policy", "permanent": true }
+  ],
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    },
+    {
+      "source": "/sitemap.xml",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=3600, must-revalidate" }
+      ]
+    },
+    {
+      "source": "/robots.txt",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=3600, must-revalidate" }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+      ]
+    }
+  ]
 }

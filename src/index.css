@@ -33,7 +33,6 @@ html {
   width: 100%;
   max-width: 100%;
   overflow-x: clip;
-  scroll-behavior: smooth;
 }
 
 #root {
@@ -56,12 +55,15 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 
-img {
-  max-width: 100%;
+a,
+button {
+  touch-action: manipulation;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
+[id] {
+  scroll-margin-top: 108px;
+}
+
+img {
+  max-width: 100%;
 }

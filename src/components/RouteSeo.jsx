@@ -17,6 +17,10 @@ function setMeta(attr, key, content) {
 
 function setCanonical(href) {
   let el = document.head.querySelector('link[rel="canonical"]');
+  if (!href) {
+    if (el) el.remove();
+    return;
+  }
   if (!el) {
     el = document.createElement('link');
     el.setAttribute('rel', 'canonical');
@@ -36,7 +40,7 @@ export default function RouteSeo() {
     setMeta('property', 'og:type', seo.ogType || 'website');
     setMeta('property', 'og:title', seo.title);
     setMeta('property', 'og:description', seo.description);
-    setMeta('property', 'og:url', seo.canonical);
+    setMeta('property', 'og:url', seo.canonical || window.location.href);
     setMeta('name', 'twitter:title', seo.title);
     setMeta('name', 'twitter:description', seo.description);
     setCanonical(seo.canonical);

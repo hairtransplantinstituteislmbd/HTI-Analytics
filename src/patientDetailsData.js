@@ -135,6 +135,17 @@ import Shahid_Before_2 from './Images/Shahid/Shahid_Before_2.webp';
 import Shahid_Before_3 from './Images/Shahid/Shahid_Before_3.webp';
 import Shahid_Before_4 from './Images/Shahid/Shahid_Before_4.webp';
 import Shahid_Before_5 from './Images/Shahid/Shahid_Before_5.webp';
+import NewPat3Before from './Images/newpat3bef.webp';
+import NewPat3After from './Images/newpat3aft.webp';
+import NewPat6Before from './Images/newpat6bef.webp';
+import NewPat6After from './Images/newpat6aft.webp';
+import ZeeshanBefore from './Images/Zeeshan Irfan(FUT) Before.png';
+import ZeeshanAfter from './Images/Zeeshan Irfan(FUT) After.png';
+import AyazBefore from './Images/Ayaz Laghari FUTFUE Before.webp';
+import AyazAfter from './Images/Ayaz Laghari FUTFUE After.webp';
+import RanaBefore from './Images/RanaNaveedBefore.webp';
+import RanaAfter from './Images/RanaNaveedAfter.webp';
+
 export const patientDetailsData = {
 
   "zaeem-ahmed": {
@@ -522,33 +533,21 @@ export const patientDetailsData = {
 
 "newpat-1": {
   name: "Zubair",
-  title: "Hair Restoration",
-  description: "Hair restoration procedure with before and after results.",
+  procedure: "Follicular Unit Extraction (FUE)",
+  title: "Zubair — Crown & Frontal Density FUE",
+  description: "Precision FUE restoration for Zubair at HTI Islamabad, rebuilding frontal framing and strengthening vertex crown fullness across five multi-angle comparisons.",
   images: [
     { src: Zubair_Before_1, label: "BEFORE", title: "Front View" },
     { src: Zubair_After_1, label: "AFTER", title: "Front View" },
 
-    { src: Zubair_Before_2, label: "BEFORE", title: "Crown View"
+    { src: Zubair_Before_2, label: "BEFORE", title: "Crown View" },
+    { src: Zubair_After_2, label: "AFTER", title: "Crown View" },
 
-     },
-    { src: Zubair_After_2, label: "AFTER", title: "Crown View"
+    { src: Zubair_Before_3, label: "BEFORE", title: "Side View" },
+    { src: Zubair_After_3, label: "AFTER", title: "Side View" },
 
-     },
-
-    { src: Zubair_Before_3, label: "BEFORE", title: "Side View"
-
-     },
-    { src: Zubair_After_3, label: "AFTER", title: "Side View"
-
-     },
-
-    { src: Zubair_Before_4, label: "BEFORE", title: "Side View"
-
-     },
-
-    { src: Zubair_After_4, label: "AFTER", title: "Side View"
-
-    },
+    { src: Zubair_Before_4, label: "BEFORE", title: "Side View" },
+    { src: Zubair_After_4, label: "AFTER", title: "Side View" },
 
     { src: Zubair_Before_5, label: "BEFORE", title: "Side View" },
     { src: Zubair_After_5, label: "AFTER", title: "Side View" }
@@ -560,32 +559,21 @@ export const patientDetailsData = {
 
 "sufian-naeem": {
   name: "Sufian Naeem",
-  title: "Hair Restoration",
-  description: "Hair restoration procedure with before and after results.",
+  procedure: "Hybrid Combo (FUT + FUE)",
+  title: "Sufian Naeem — Combined FUT & FUE Restoration",
+  description: "Combined microscopic FUT and FUE hair transplant for Sufian Naeem, designed to deliver balanced frontal hairline framing and uniform crown density.",
   images: [
-    { src: Sufian_Before_1, label: "BEFORE", title: "Crown View"
-
-     },
-    { src: Sufian_After_1, label: "AFTER", title: "Crown View"
-
-    },
+    { src: Sufian_Before_1, label: "BEFORE", title: "Crown View" },
+    { src: Sufian_After_1, label: "AFTER", title: "Crown View" },
 
     { src: Sufian_Before_2, label: "BEFORE", title: "Frontal View" },
     { src: Sufian_After_2, label: "AFTER", title: "Frontal View" },
 
-    { src: Sufian_Before_3, label: "BEFORE", title:"Side View"
+    { src: Sufian_Before_3, label: "BEFORE", title: "Side View" },
+    { src: Sufian_After_3, label: "AFTER", title: "Side View" },
 
-    },
-    { src: Sufian_After_3, label: "AFTER", title: "Side View"
-
-    },
-
-    { src: Sufian_Before_4, label: "BEFORE", title: "Side View"
-
-     },
-    { src: Sufian_After_4, label: "AFTER", title: "Side View"
-
-     },
+    { src: Sufian_Before_4, label: "BEFORE", title: "Side View" },
+    { src: Sufian_After_4, label: "AFTER", title: "Side View" },
 
     { src: Sufian_Before_5, label: "BEFORE", title: "Side View" },
     { src: Sufian_After_5, label: "AFTER", title: "Side View" }
@@ -597,31 +585,21 @@ export const patientDetailsData = {
 
 "zain-ul-abdin": {
   name: "Zain ul Abdin",
-  title: "Hair Restoration",
-  description: "Hair restoration procedure with before and after results.",
+  procedure: "Follicular Unit Extraction (FUE)",
+  title: "Zain ul Abdin — Natural Hairline Lowering (FUE)",
+  description: "Targeted FUE hairline lowering and frontotemporal refinement for Zain ul Abdin, photographed from frontal, crown, side, and donor back angles.",
   images: [
-    { src: Zain_Before_1, label: "BEFORE", title: "Crown View"
-    },
-    { src: Zain_After_1, label: "AFTER", title:"Crown View"
-
-     },
+    { src: Zain_Before_1, label: "BEFORE", title: "Crown View" },
+    { src: Zain_After_1, label: "AFTER", title: "Crown View" },
 
     { src: Zain_Before_2, label: "BEFORE", title: "Frontal View" },
     { src: Zain_After_2, label: "AFTER", title: "Frontal View" },
 
-    { src: Zain_Before_3, label: "BEFORE", title: "Side View"
+    { src: Zain_Before_3, label: "BEFORE", title: "Side View" },
+    { src: Zain_After_3, label: "AFTER", title: "Side View" },
 
-    },
-    { src: Zain_After_3, label: "AFTER", title: "Side View"
-
-     },
-
-    { src: Zain_Before_4, label: "BEFORE", title: "Back View"
-
-    },
-    { src: Zain_After_4, label: "AFTER", title: "Back View"
-
-     }
+    { src: Zain_Before_4, label: "BEFORE", title: "Back View" },
+    { src: Zain_After_4, label: "AFTER", title: "Back View" }
   ]
 },
 
@@ -630,35 +608,23 @@ export const patientDetailsData = {
 
 "newpat-4": {
   name: "Shahid",
-  title: "Hair Restoration",
-  description: "Hair restoration procedure with before and after results.",
+  procedure: "Follicular Unit Extraction (FUE)",
+  title: "Shahid — Full Top & Hairline FUE Case",
+  description: "Comprehensive FUE hair transplantation for Shahid at HTI Islamabad, restoring natural directional flow across the hairline, midscalp, and crown.",
   images: [
-    { src: Shahid_Before_1, label: "BEFORE", title: "Crown View"
+    { src: Shahid_Before_1, label: "BEFORE", title: "Crown View" },
+    { src: Shahid_After_1, label: "AFTER", title: "Crown View" },
 
-     },
-    { src: Shahid_After_1, label: "AFTER", title: "Crown View"
+    { src: Shahid_Before_2, label: "BEFORE", title: "Crown View" },
+    { src: Shahid_After_2, label: "AFTER", title: "Crown View" },
 
-     },
+    { src: Shahid_Before_3, label: "BEFORE", title: "Side View" },
+    { src: Shahid_After_3, label: "AFTER", title: "Side View" },
 
-    { src: Shahid_Before_2, label: "BEFORE", title: "Crown View"
-    },
-    { src: Shahid_After_2, label: "AFTER", title: "Crown View"
+    { src: Shahid_Before_4, label: "BEFORE", title: "Side View" },
+    { src: Shahid_After_4, label: "AFTER", title: "Side View" },
 
-     },
-
-    { src: Shahid_Before_3, label: "BEFORE", title: "Side View"
-
-    },
-    { src: Shahid_After_3, label: "AFTER", title: "Side View"},
-
-    { src: Shahid_Before_4, label: "BEFORE", title: "Side View"
-
-     },
-    { src: Shahid_After_4, label: "AFTER", title:"Side View"
-
-    },
-
-    { src: Shahid_Before_5, label: "BEFORE", title:  "Top View"},
+    { src: Shahid_Before_5, label: "BEFORE", title: "Top View" },
     { src: Shahid_After_5, label: "AFTER", title: "Side View" }
   ]
 },
@@ -669,15 +635,16 @@ export const patientDetailsData = {
 
 "abdullah": {
   name: "Abdullah",
-  title: "Hair Restoration",
+  procedure: "Linear Strip Excision (FUT)",
+  title: "Abdullah — FUT Full-Zone Density Restoration",
   description:
-    "Hair restoration procedure with before and after results.",
+    "Surgeon-led Linear Strip Excision (FUT) procedure with trichophytic donor closure for Abdullah, restoring frontal definition and midscalp fullness across 6 views.",
 
   images: [
     {
       src: Abdullah_Before_1,
       label: "BEFORE",
-      title:"Crown View"
+      title: "Crown View"
     },
     {
       src: Abdullah_After_1,
@@ -715,7 +682,7 @@ export const patientDetailsData = {
     {
       src: Abdullah_After_4,
       label: "AFTER",
-      title:  "Side View"
+      title: "Side View"
     },
 
     {
@@ -740,7 +707,68 @@ export const patientDetailsData = {
       title: "Back View"
     }
   ]
-}
+},
 
+// ==================== GALLERY & SERVICE LINKED CASES ====================
+
+"newpat-3": {
+  name: "Tariq Mehmood",
+  procedure: "Follicular Unit Extraction (FUE)",
+  title: "Frontal & Midscalp FUE Density Case",
+  description:
+    "Single-session FUE hair restoration case at Hair Transplant Institute Islamabad demonstrating natural frontal hairline reconstruction and balanced midscalp coverage.",
+  images: [
+    { src: NewPat3Before, label: "BEFORE", title: "Frontal & Midscalp View" },
+    { src: NewPat3After, label: "AFTER", title: "Frontal & Midscalp Result" }
+  ]
+},
+
+"newpat-6": {
+  name: "Kamran Siddiqui",
+  procedure: "Follicular Unit Extraction (FUE)",
+  title: "Hairline & Vertex FUE Transformation",
+  description:
+    "Minimally invasive FUE graft implantation focused on natural feathering along the frontal hairline and sustained donor zone preservation.",
+  images: [
+    { src: NewPat6Before, label: "BEFORE", title: "Pre-Procedure View" },
+    { src: NewPat6After, label: "AFTER", title: "Post-Growth FUE Result" }
+  ]
+},
+
+"zeeshan-irfan-fut": {
+  name: "Zeeshan Irfan",
+  procedure: "Linear Strip Excision (FUT)",
+  title: "Zeeshan Irfan — Linear Strip (FUT) Case",
+  description:
+    "High-yield Linear Strip Excision (FUT) procedure performed at HTI Islamabad to restore dense frontal and midscalp growth in a single planned surgical session.",
+  images: [
+    { src: ZeeshanBefore, label: "BEFORE", title: "Frontal View Before FUT" },
+    { src: ZeeshanAfter, label: "AFTER", title: "Frontal View After FUT" }
+  ]
+},
+
+"ayaz-laghari": {
+  name: "Ayaz Laghari",
+  procedure: "Hybrid Combo (FUT + FUE)",
+  title: "Ayaz Laghari — Hybrid FUT + FUE Case",
+  description:
+    "Combined FUT and FUE surgical restoration maximizing safe donor yield for Ayaz Laghari with natural hairline symmetry and comprehensive scalp coverage.",
+  images: [
+    { src: AyazBefore, label: "BEFORE", title: "Pre-Procedure Hybrid Case" },
+    { src: AyazAfter, label: "AFTER", title: "Post-Procedure Hybrid Result" }
+  ]
+},
+
+"rana-naveed": {
+  name: "Ex Cricketer Rana Naveed",
+  procedure: "FUE + Regenerative Support",
+  title: "Rana Naveed — Hairline & Regenerative Support",
+  description:
+    "Surgeon-led hair restoration combined with regenerative follicular growth-factor therapy for former international cricketer Rana Naveed at HTI Islamabad.",
+  images: [
+    { src: RanaBefore, label: "BEFORE", title: "Pre-Restoration View" },
+    { src: RanaAfter, label: "AFTER", title: "Post-Restoration Result" }
+  ]
+}
 
 };

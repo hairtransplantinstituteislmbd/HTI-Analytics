@@ -628,12 +628,12 @@ export const doctors = [
       {
         title: 'FUE Hair Transplantation',
         detail: 'Individual follicular unit extraction with minimal donor transection and natural high-density hairlines.',
-        to: '/services?technique=FUE',
+        to: '/service/follicular-unit-extraction',
       },
       {
         title: 'FUT Strip & Hybrid Restoration',
         detail: 'Trichophytic donor closure and combined FUT + FUE planning for advanced male & female pattern loss.',
-        to: '/services?technique=FUT',
+        to: '/service/linear-strip-excision-fut',
       },
       {
         title: 'Facial, Eyebrow & Scar Restoration',
@@ -731,12 +731,12 @@ export const doctors = [
       {
         title: 'FUE Density & Crown Restoration',
         detail: 'Single-session high-density FUE planning covering frontal, midscalp, and crown restoration.',
-        to: '/services?technique=FUE',
+        to: '/service/follicular-unit-extraction',
       },
       {
         title: 'Natural Hairline Design',
         detail: 'Age-appropriate, micro-irregular hairline geometry shaped through plastic surgery facial proportions.',
-        to: '/services?technique=FUE',
+        to: '/service/follicular-unit-extraction',
       },
       {
         title: 'Hybrid & Regenerative Therapies',

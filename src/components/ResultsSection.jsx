@@ -69,6 +69,7 @@ const resultsData = [
 const ResultSlider = ({ before, after }) => {
   const [sliderPosition, setSliderPosition] = useState(50);
   const containerRef = useRef(null);
+  const rafRef = useRef(null);
 
   const handleMove = (e) => {
     if (!containerRef.current) return;
@@ -77,9 +78,11 @@ const ResultSlider = ({ before, after }) => {
     if (clientX === undefined) return;
     const x = clientX - rect.left;
     const width = rect.width;
-    let percent = (x / width) * 100;
-    percent = Math.max(0, Math.min(100, percent));
-    setSliderPosition(percent);
+    const percent = Math.max(0, Math.min(100, (x / width) * 100));
+    if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    rafRef.current = requestAnimationFrame(() => {
+      setSliderPosition(percent);
+    });
   };
 
   return (

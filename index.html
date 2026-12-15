@@ -14,6 +14,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="dns-prefetch" href="https://i.ytimg.com" />
     <link
       href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
       rel="stylesheet"
@@ -82,8 +83,16 @@
         "https://www.instagram.com/hairtransplantinstitute?igsh=MWF2NHVwNDBsbDlhYg%3D%3D&utm_source=qr"
       ],
       "employee": [
-        { "@type": "Physician", "name": "Dr. Humayun Mohmand" },
-        { "@type": "Physician", "name": "Dr. Shahrukh Mohmand" }
+        {
+          "@type": "Physician",
+          "name": "Dr. Mohammad Humayun Mohmand",
+          "url": "https://hti.com.pk/doctor/Humayun-Saeed"
+        },
+        {
+          "@type": "Physician",
+          "name": "Dr. Shahrukh Mohmand",
+          "url": "https://hti.com.pk/doctor/dr-ali"
+        }
       ]
     }
     </script>
@@ -106,30 +115,26 @@
       gtag('config', 'G-R6L69LBWNV', { send_page_view: true });
     </script>
 
-    <!-- Meta Pixel -->
+    <!-- Meta Pixel (activates automatically once a numeric Pixel ID is configured) -->
     <script>
-      !function(f,b,e,v,n,t,s)
-      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-      n.queue=[];t=b.createElement(e);t.async=!0;
-      t.src=v;s=b.getElementsByTagName(e)[0];
-      s.parentNode.insertBefore(t,s)}(window, document,'script',
-      'https://connect.facebook.net/en_US/fbevents.js');
-      fbq('init', 'YOUR_REAL_PIXEL_ID');
-      fbq('track', 'PageView');
+      (function () {
+        var pixelId = '';
+        if (!/^\d+$/.test(pixelId)) return;
+        !function(f,b,e,v,n,t,s)
+        {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+        n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+        if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+        n.queue=[];t=b.createElement(e);t.async=!0;
+        t.src=v;s=b.getElementsByTagName(e)[0];
+        s.parentNode.insertBefore(t,s)}(window, document,'script',
+        'https://connect.facebook.net/en_US/fbevents.js');
+        fbq('init', pixelId);
+        fbq('track', 'PageView');
+      })();
     </script>
   </head>
   <body>
     <div id="root"></div>
-    <noscript>
-      <img
-        height="1"
-        width="1"
-        style="display:none"
-        src="https://www.facebook.com/tr?id=YOUR_REAL_PIXEL_ID&ev=PageView&noscript=1"
-      />
-    </noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

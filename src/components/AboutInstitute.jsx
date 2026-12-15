@@ -147,7 +147,7 @@ const AboutInstitute = () => {
 
             <p className="ai-desc">
               With over 30 years of pioneering expertise in{' '}
-              <Link to="/service/fue" className="ai-link">
+              <Link to="/service/follicular-unit-extraction" className="ai-link">
                 hair restoration
               </Link>
               , Dr. Humayun and the team at the Hair Transplant Institute provide truly world-class care. Dr. Humayun holds the elite distinction of being one of only 11 surgeons in the world accredited as a Mentor for fellowship in hair restoration by the International Society of Hair Restoration Surgery (ISHRS). Alongside this global recognition, our doctors are proudly affiliated with leading professional associations, including:
