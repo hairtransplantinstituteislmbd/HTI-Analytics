@@ -9,7 +9,7 @@ import MasabAnwarBefore from './Images/Masab Anwar FUE Before.webp';
 
 export const doctors = [
   {
-    id: 'Humayun-Saeed',
+    id: 'm-humayun-mohmand',
     name: 'Dr. Humayun',
     fullName: 'Dr. Mohammad Humayun Mohmand',
     title: 'Founder & Medical Director',
@@ -655,7 +655,7 @@ export const doctors = [
       'A 26-year-old patient underwent a 3,571-graft FUE dense-pack procedure to restore a high hairline and enhance thinning frontotemporal areas.',
   },
   {
-    id: 'dr-ali',
+    id: 'dr-shahrukh',
     name: 'Dr. Shahrukh',
     fullName: 'Dr. Shahrukh Mohmand',
     title: 'Hair Transplant Specialist',

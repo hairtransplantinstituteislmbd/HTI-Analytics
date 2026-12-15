@@ -1,7 +1,7 @@
 // src/components/RouteSeo.jsx
 // Keeps the browser tab title and the SEO meta tags in sync with the current page.
 // The same values are written into the static HTML at build time (see scripts/prerender.mjs).
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 import { getSeo } from '../seo';
 
@@ -30,8 +30,9 @@ function setCanonical(href) {
 }
 
 export default function RouteSeo() {
-  const { pathname } = useLocation();
+  const { pathname, search } = useLocation();
   const seo = getSeo(pathname);
+  const hasMountedRef = useRef(false);
 
   useEffect(() => {
     document.title = seo.title;
@@ -44,7 +45,24 @@ export default function RouteSeo() {
     setMeta('name', 'twitter:title', seo.title);
     setMeta('name', 'twitter:description', seo.description);
     setCanonical(seo.canonical);
-  }, [seo.title, seo.description, seo.robots, seo.canonical, seo.ogType]);
+
+    // Initial page load is already tracked by index.html snippets; track every subsequent SPA navigation
+    if (!hasMountedRef.current) {
+      hasMountedRef.current = true;
+      return;
+    }
+
+    if (typeof window.fbq === 'function') {
+      window.fbq('track', 'PageView');
+    }
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', 'page_view', {
+        page_title: seo.title,
+        page_location: window.location.href,
+        page_path: pathname + search,
+      });
+    }
+  }, [pathname, search, seo.title, seo.description, seo.robots, seo.canonical, seo.ogType]);
 
   if (!seo.jsonLd) return null;
   return (

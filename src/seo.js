@@ -21,7 +21,7 @@ const HOME = {
 };
 
 const DOCTOR_SEO = {
-  'Humayun-Saeed': {
+  'm-humayun-mohmand': {
     fullName: 'Dr. Mohammad Humayun Mohmand',
     title: 'Dr. Mohammad Humayun Mohmand (FRCS, FISHRS, ABHRS) | HTI Islamabad',
     description:
@@ -57,7 +57,7 @@ const DOCTOR_SEO = {
       'GMC UK Full Registration (4466619) · PMDC (4300-N) · DHCA Dubai (MS1511-16)',
     ],
   },
-  'dr-ali': {
+  'dr-shahrukh': {
     fullName: 'Dr. Shahrukh Mohmand',
     title: 'Dr. Shahrukh Mohmand (FCPS) | Hair Transplant Surgeon HTI',
     description:

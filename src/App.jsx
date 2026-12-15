@@ -72,10 +72,15 @@ function App() {
         <Route path="/book-consultation" element={<Navigate to="/contact" replace />} />
         <Route path="/team" element={<Navigate to="/doctors" replace />} />
         <Route path="/medical-team" element={<Navigate to="/doctors" replace />} />
-        <Route path="/doctor/dr-humayun" element={<Navigate to="/doctor/Humayun-Saeed" replace />} />
-        <Route path="/doctor/humayun" element={<Navigate to="/doctor/Humayun-Saeed" replace />} />
-        <Route path="/doctor/dr-shahrukh" element={<Navigate to="/doctor/dr-ali" replace />} />
-        <Route path="/doctor/shahrukh" element={<Navigate to="/doctor/dr-ali" replace />} />
+        <Route path="/doctor/Humayun-Saeed" element={<Navigate to="/doctor/m-humayun-mohmand" replace />} />
+        <Route path="/doctor/dr-humayun" element={<Navigate to="/doctor/m-humayun-mohmand" replace />} />
+        <Route path="/doctor/humayun" element={<Navigate to="/doctor/m-humayun-mohmand" replace />} />
+        <Route path="/doctor/dr-m-humayun-mohmand" element={<Navigate to="/doctor/m-humayun-mohmand" replace />} />
+        <Route path="/doctor/dr-humayun-mohmand" element={<Navigate to="/doctor/m-humayun-mohmand" replace />} />
+        <Route path="/doctor/dr-ali" element={<Navigate to="/doctor/dr-shahrukh" replace />} />
+        <Route path="/doctor/shahrukh" element={<Navigate to="/doctor/dr-shahrukh" replace />} />
+        <Route path="/doctor/dr-shahrukh-mohmand" element={<Navigate to="/doctor/dr-shahrukh" replace />} />
+        <Route path="/doctor/shahrukh-mohmand" element={<Navigate to="/doctor/dr-shahrukh" replace />} />
         <Route path="/results" element={<Navigate to="/gallery" replace />} />
         <Route path="/before-and-after" element={<Navigate to="/gallery" replace />} />
         <Route path="/cost" element={<Navigate to="/hair-transplant-cost-pakistan" replace />} />
