@@ -59,7 +59,14 @@ const ServiceDetail = () => {
         </div>
 
         <div className="service-img">
-          <img loading="lazy" decoding="async" src={service.image} alt={service.title} />
+          <img
+            loading="eager"
+            decoding="async"
+            src={service.image}
+            alt={service.title}
+            width={800}
+            height={600}
+          />
         </div>
       </div>
 
@@ -77,8 +84,22 @@ const ServiceDetail = () => {
             {relatedResults.map((item) => (
               <Link key={item.id} to={item.detailLink} className="service-result-tile">
                 <div className="service-result-pair">
-                  <img src={item.before} alt={`${item.patientName} before`} loading="lazy" />
-                  <img src={item.after} alt={`${item.patientName} after`} loading="lazy" />
+                  <img
+                    src={item.before}
+                    alt={`${item.patientName} before`}
+                    width={560}
+                    height={560}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <img
+                    src={item.after}
+                    alt={`${item.patientName} after`}
+                    width={560}
+                    height={560}
+                    loading="lazy"
+                    decoding="async"
+                  />
                 </div>
                 <div className="service-result-copy">
                   <span className="service-result-meta">

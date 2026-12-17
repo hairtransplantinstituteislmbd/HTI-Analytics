@@ -25,6 +25,8 @@ const VideoCard = ({ vid, isActive, onSelect }) => {
             <img
               src={getYoutubeThumbnail(vid.youtubeId)}
               alt={vid.title}
+              width={480}
+              height={360}
               className="video-thumb-img"
               loading="lazy"
               decoding="async"
@@ -80,7 +82,7 @@ const VideoPage = () => {
     'Clinic Video';
 
   return (
-    <main className="video-page">
+    <div className="video-page">
       <section className="main-video-section" aria-label="Featured video player">
         <div className="video-player-shell">
           <p className="video-kicker">
@@ -175,7 +177,7 @@ const VideoPage = () => {
           ))}
         </div>
       </section>
-    </main>
+    </div>
   );
 };
 

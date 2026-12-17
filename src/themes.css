@@ -301,7 +301,7 @@ body,
 
 [data-theme="dark"] .dark-card a {
   color: #60a5fa;
-  border-bottom-color: #60a5fa;
+  text-decoration-color: #60a5fa;
 }
 
 /* DoctorsHighlight */
@@ -408,7 +408,7 @@ body,
 
 [data-theme="dark"] .ai-link {
   color: #60a5fa;
-  border-bottom-color: #60a5fa;
+  text-decoration-color: #60a5fa;
 }
 
 [data-theme="dark"] .result-card {
@@ -429,7 +429,8 @@ body,
 }
 
 [data-theme="dark"] .loc-address p,
-[data-theme="dark"] .loc-hours {
+[data-theme="dark"] .loc-hours,
+[data-theme="dark"] .loc-subnote {
   color: #cbd5e1;
 }
 
@@ -541,6 +542,7 @@ body,
 [data-theme="dark"] .page-title,
 [data-theme="dark"] .desc-title,
 [data-theme="dark"] .category-title,
+[data-theme="dark"] .fellowship-section h1,
 [data-theme="dark"] .fellowship-section h2,
 [data-theme="dark"] .fellowship-cta h2,
 [data-theme="dark"] .about-container h2 {
@@ -559,6 +561,8 @@ body,
 [data-theme="dark"] .gallery-section .gallery-card,
 [data-theme="dark"] .gallery-section .card-meta,
 [data-theme="dark"] .pd-gallery-grid .gallery-card,
+[data-theme="dark"] .pd-meta-card,
+[data-theme="dark"] .pd-clinical-summary,
 [data-theme="dark"] .video-card,
 [data-theme="dark"] .fellowship-card,
 [data-theme="dark"] .program-highlight,
@@ -571,6 +575,32 @@ body,
   border-color: rgba(148, 163, 184, 0.16);
 }
 
+[data-theme="dark"] .pd-meta-card dt {
+  color: #94a3b8;
+}
+
+[data-theme="dark"] .pd-meta-card dd,
+[data-theme="dark"] .pd-clinical-summary h2 {
+  color: #f8fafc;
+}
+
+[data-theme="dark"] .pd-meta-card dd a {
+  color: #60a5fa;
+}
+
+[data-theme="dark"] .pd-clinical-summary p {
+  color: #cbd5e1;
+}
+
+[data-theme="dark"] .pd-summary-link.primary {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+[data-theme="dark"] .pd-summary-link.primary:hover {
+  background: #1d4ed8;
+}
+
 [data-theme="dark"] .gallery-section .card-meta h4,
 [data-theme="dark"] .fellowship-card h3,
 [data-theme="dark"] .program-highlight h3 {
@@ -578,10 +608,16 @@ body,
 }
 
 [data-theme="dark"] .gallery-section .see-more-link,
-[data-theme="dark"] .back-link {
+[data-theme="dark"] .back-link,
+[data-theme="dark"] .pd-summary-link.secondary {
   background: rgba(37, 99, 235, 0.18);
   color: #93c5fd;
   border-color: rgba(96, 165, 250, 0.35);
+}
+
+[data-theme="dark"] .pd-summary-link.secondary:hover {
+  background: rgba(37, 99, 235, 0.3);
+  color: #f8fafc;
 }
 
 [data-theme="dark"] .video-title,
@@ -988,6 +1024,8 @@ body,
 [data-theme="champagne"] .gallery-section .gallery-card,
 [data-theme="champagne"] .gallery-section .card-meta,
 [data-theme="champagne"] .pd-gallery-grid .gallery-card,
+[data-theme="champagne"] .pd-meta-card,
+[data-theme="champagne"] .pd-clinical-summary,
 [data-theme="champagne"] .video-card,
 [data-theme="champagne"] .fellowship-card,
 [data-theme="champagne"] .structure-item,
@@ -996,6 +1034,43 @@ body,
 [data-theme="champagne"] .policy-container {
   background: #fffdf8;
   border-color: rgba(154, 99, 36, 0.18);
+}
+
+[data-theme="champagne"] .pd-meta-card dt {
+  color: #7c6855;
+}
+
+[data-theme="champagne"] .pd-meta-card dd,
+[data-theme="champagne"] .pd-clinical-summary h2 {
+  color: #1f1a17;
+}
+
+[data-theme="champagne"] .pd-meta-card dd a {
+  color: #8a5315;
+}
+
+[data-theme="champagne"] .pd-clinical-summary p,
+[data-theme="champagne"] .loc-subnote {
+  color: #463c34;
+}
+
+[data-theme="champagne"] .pd-summary-link.primary {
+  background: #9a6324;
+  color: #ffffff;
+}
+
+[data-theme="champagne"] .pd-summary-link.primary:hover {
+  background: #7c4d19;
+}
+
+[data-theme="champagne"] .pd-summary-link.secondary {
+  background: #fbf8f1;
+  color: #8a5315;
+  border-color: rgba(154, 99, 36, 0.3);
+}
+
+[data-theme="champagne"] .pd-summary-link.secondary:hover {
+  background: #f3e8d6;
 }
 
 [data-theme="champagne"] .dr-name {
@@ -1029,7 +1104,8 @@ body,
 [data-theme="champagne"] .about-container h2,
 [data-theme="champagne"] .policy-section h2,
 [data-theme="champagne"] .section-label,
-[data-theme="champagne"] .gallery-intro h1 {
+[data-theme="champagne"] .gallery-intro h1,
+[data-theme="champagne"] .fellowship-section h1 {
   color: #8a5315;
 }
 

@@ -46,6 +46,8 @@ const AboutUs = () => {
               decoding="async"
               src={htiServicesImg}
               alt="Dr. Humayun's Hair Transplant Institute Services"
+              width={1024}
+              height={944}
               className="side-img"
             />
           </div>

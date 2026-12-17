@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import { ChevronRight } from 'lucide-react';
 import { servicesData } from '../servicesData';
 import './FeaturedProcedures.css';
-import RanaNaveedBefore from '../Images/rananaveedfront.webp';
+import RanaNaveedBefore from '../Images/opt/rananaveedfront.webp';
 
 const FeaturedProcedures = () => {
   return (
@@ -81,6 +81,8 @@ const FeaturedProcedures = () => {
             <img
               loading="lazy"
               decoding="async"
+              width={680}
+              height={680}
               src={RanaNaveedBefore}
               alt="Ex Cricketer Rana Naveed hair restoration case"
             />

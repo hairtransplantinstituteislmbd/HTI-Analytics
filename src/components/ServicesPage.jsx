@@ -72,6 +72,8 @@ const MiniCompareSlider = ({ before, after, patientName }) => {
         decoding="async"
         src={after}
         alt={`${patientName} after hair restoration`}
+        width={560}
+        height={560}
         className="sp-compare-base"
       />
       <span className="sp-ba-tag after">After</span>
@@ -82,6 +84,8 @@ const MiniCompareSlider = ({ before, after, patientName }) => {
           decoding="async"
           src={before}
           alt={`${patientName} before hair restoration`}
+          width={560}
+          height={560}
         />
         <span className="sp-ba-tag before">Before</span>
       </div>
@@ -197,7 +201,7 @@ const ServicesPage = () => {
   };
 
   return (
-    <main className="services-hub-page">
+    <div className="services-hub-page">
       {/* TOP HERO & FUT / FUE TECHNIQUE SELECTOR */}
       <section className="services-hero-band">
         <div className="services-hero-inner">
@@ -354,6 +358,8 @@ const ServicesPage = () => {
                         <img
                           src={service.image}
                           alt={service.title}
+                          width={800}
+                          height={600}
                           loading={index < 2 ? 'eager' : 'lazy'}
                           decoding="async"
                         />
@@ -366,6 +372,8 @@ const ServicesPage = () => {
                               <img
                                 src={imgSrc}
                                 alt={`${service.shortLabel} clinical view ${i + 1}`}
+                                width={240}
+                                height={180}
                                 loading="lazy"
                                 decoding="async"
                               />
@@ -526,11 +534,21 @@ const ServicesPage = () => {
 
             <div className="case-lightbox-pair">
               <figure>
-                <img src={previewCase.before} alt={`${previewCase.patientName} before`} />
+                <img
+                  src={previewCase.before}
+                  alt={`${previewCase.patientName} before`}
+                  width={560}
+                  height={560}
+                />
                 <figcaption>Before Procedure</figcaption>
               </figure>
               <figure>
-                <img src={previewCase.after} alt={`${previewCase.patientName} after`} />
+                <img
+                  src={previewCase.after}
+                  alt={`${previewCase.patientName} after`}
+                  width={560}
+                  height={560}
+                />
                 <figcaption>After Restoration</figcaption>
               </figure>
             </div>
@@ -549,7 +567,7 @@ const ServicesPage = () => {
           </div>
         </div>
       )}
-    </main>
+    </div>
   );
 };
 

@@ -29,6 +29,8 @@ const ImageCard = ({ image, index, onClick }) => {
         <img
           src={image.src}
           alt={`${image.title} - ${image.label}`}
+          width={680}
+          height={680}
           loading={index < 4 ? 'eager' : 'lazy'}
           decoding="async"
         />
@@ -163,11 +165,40 @@ const PatientDetails = () => {
           {patient.description}
         </p>
 
+        <dl className="pd-meta-grid">
+          <div className="pd-meta-card">
+            <dt>Procedure</dt>
+            <dd>
+              {patient.procedureLink ? (
+                <Link to={patient.procedureLink}>{patient.procedure}</Link>
+              ) : (
+                patient.procedure || 'Surgeon-Led Hair Restoration'
+              )}
+            </dd>
+          </div>
+          <div className="pd-meta-card">
+            <dt>Graft Volume</dt>
+            <dd>{patient.graftCount || 'Individualized Graft Plan'}</dd>
+          </div>
+          <div className="pd-meta-card">
+            <dt>Target Zone</dt>
+            <dd>{patient.targetZone || 'Hairline & Scalp Density'}</dd>
+          </div>
+          <div className="pd-meta-card">
+            <dt>Surgical Team</dt>
+            <dd>
+              <Link to="/doctor/m-humayun-mohmand">Dr. M. Humayun Mohmand</Link>
+              {' · '}
+              <Link to="/doctor/dr-shahrukh">Dr. Shahrukh Mohmand</Link>
+            </dd>
+          </div>
+        </dl>
+
       </div>
 
 
       {/* ===============================
-          10 IMAGES
+          CLINICAL IMAGES
       =============================== */}
 
       <div className="gallery-grid pd-gallery-grid">
@@ -184,6 +215,28 @@ const PatientDetails = () => {
         ))}
 
       </div>
+
+      {/* ===============================
+          CLINICAL NOTES & NEXT STEPS
+      =============================== */}
+
+      <section className="pd-clinical-summary" aria-label="Clinical case overview">
+        <h2>Clinical Case Summary &amp; Surgical Standards</h2>
+        <p>
+          {patient.clinicalNotes || patient.description} Every restoration procedure at Hair Transplant Institute Islamabad (Sector F-6/2) is planned and led directly by board-certified plastic and hair restoration surgeons rather than delegated to technicians.
+        </p>
+        <div className="pd-summary-links">
+          <Link to={patient.procedureLink || '/services'} className="pd-summary-link primary">
+            Explore {patient.procedure || 'Procedure Details'}
+          </Link>
+          <Link to="/doctors" className="pd-summary-link secondary">
+            Meet Our Surgeons
+          </Link>
+          <Link to="/contact" className="pd-summary-link secondary">
+            Book Assessment
+          </Link>
+        </div>
+      </section>
 
 
       {/* ===============================

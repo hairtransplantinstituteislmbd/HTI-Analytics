@@ -139,9 +139,9 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 24px;
-  height: 32px;
-  margin-left: -6px;
+  width: 28px;
+  height: 36px;
+  margin-left: 2px;
   margin-right: 4px;
   border: none;
   border-radius: 7px;
@@ -488,9 +488,9 @@
   }
 
   .nav-dropdown-caret-btn {
-    width: 20px;
-    height: 28px;
-    margin-left: -4px;
+    width: 24px;
+    height: 32px;
+    margin-left: 1px;
     margin-right: 2px;
   }
 
@@ -499,8 +499,8 @@
   }
 
   .nav-right-actions .theme-chip-btn {
-    width: 25px;
-    height: 25px;
+    width: 26px;
+    height: 26px;
   }
 
   .lets-talk-btn,

@@ -2,8 +2,9 @@ import React from 'react';
 import './Hero.css';
 import { Link } from 'react-router-dom';
 
-import DrHumayun from '../Images/DrHumayonSaeed.webp';
-import HeroBg from '../Images/Hero-Pic.webp';
+import HeroDr480 from '../Images/opt/Hero-DrHumayun-480.webp';
+import HeroDr800 from '../Images/opt/Hero-DrHumayun-800.webp';
+import HeroBg from '../Images/opt/Hero-Pic-960.webp';
 
 const Hero = () => {
   return (
@@ -13,6 +14,7 @@ const Hero = () => {
         backgroundImage: `linear-gradient(to right, rgba(22, 24, 29, 0.96) 0%, rgba(24, 26, 31, 0.82) 52%, rgba(24, 26, 31, 0.42) 100%), url(${HeroBg})`,
       }}
     >
+      <link rel="preload" as="image" href={HeroBg} />
       <div className="hero-containers">
         {/* Container 1: Transparent Writing Container */}
         <div className="hero-container-card hero-writing-container">
@@ -75,10 +77,14 @@ const Hero = () => {
         <div className="hero-container-card hero-photo-container">
           <div className="hero-image">
             <img
-              src={DrHumayun}
+              src={HeroDr800}
+              srcSet={`${HeroDr480} 480w, ${HeroDr800} 800w`}
+              sizes="(max-width: 600px) 320px, 480px"
+              width={480}
+              height={720}
               alt="Dr. Humayun - Hair Restoration Expert"
               loading="eager"
-              decoding="sync"
+              decoding="async"
               fetchPriority="high"
             />
           </div>

@@ -13,9 +13,9 @@ import {
   LayoutGrid,
 } from 'lucide-react';
 
-import Menutop1 from '../Images/Menutop1_opt.webp';
-import Menutop2 from '../Images/Menutop2_opt.webp';
-import Menutop3 from '../Images/Menutop3_opt.webp';
+import Menutop1 from '../Images/opt/Menutop1.webp';
+import Menutop2 from '../Images/opt/Menutop2.webp';
+import Menutop3 from '../Images/opt/Menutop3.webp';
 
 const img1 = Menutop1;
 const img2 = Menutop2;
@@ -50,8 +50,10 @@ const MenuOverlay = ({ isOpen, onClose, onServiceJump }) => {
             className="quick-action-tile whatsapp"
           >
             <img
-              src="/assets/whatsapp-icon.png"
+              src="/assets/whatsapp-icon-sm.webp"
               alt=""
+              width={20}
+              height={20}
               className="quick-wa-icon"
               aria-hidden="true"
             />
@@ -68,7 +70,7 @@ const MenuOverlay = ({ isOpen, onClose, onServiceJump }) => {
           {!showServicesOnly && (
             <div className="menu-column main-navigation-column">
               <div className="menu-image-container">
-                <img loading="lazy" decoding="async" src={img3} alt="Main Navigation" />
+                <img loading="lazy" decoding="async" width={640} height={426} src={img3} alt="Main Navigation" />
               </div>
 
               <h2 className="menu-header">
@@ -149,7 +151,7 @@ const MenuOverlay = ({ isOpen, onClose, onServiceJump }) => {
           {!showServicesOnly && (
             <div className="menu-column">
               <div className="menu-image-container">
-                <img loading="lazy" decoding="async" src={img1} alt="About Us" />
+                <img loading="lazy" decoding="async" width={640} height={426} src={img1} alt="About Us" />
               </div>
 
               <h2 className="menu-header">
@@ -193,7 +195,7 @@ const MenuOverlay = ({ isOpen, onClose, onServiceJump }) => {
           <div className="menu-column">
             {!showServicesOnly && (
               <div className="menu-image-container">
-                <img loading="lazy" decoding="async" src={img2} alt="Hair Restoration" />
+                <img loading="lazy" decoding="async" width={640} height={426} src={img2} alt="Hair Restoration" />
               </div>
             )}
 

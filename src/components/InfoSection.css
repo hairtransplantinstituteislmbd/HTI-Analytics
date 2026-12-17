@@ -315,8 +315,10 @@
 .dark-card a {
   color: #0C4EA2;
   font-weight: 700;
-  text-decoration: none;
-  border-bottom: 1px solid #0C4EA2;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  display: inline-block;
+  padding: 4px 0;
 }
 
 /* --- RESPONSIVE TABLET & MOBILE --- */

@@ -1,7 +1,7 @@
 // src/doctorsData.js
 
-import DrHumayonSaeed from './Images/Dr_Humayun_Portrait.webp';
-import SecondDoctor from './Images/Dr_Shahrukh_Portrait.webp';
+import DrHumayonSaeed from './Images/opt/Dr_Humayun_Portrait.webp';
+import SecondDoctor from './Images/opt/Dr_Shahrukh_Portrait.webp';
 import ChWajahatBefore from './Images/Ch Wajahat FUE After.webp';
 import ChWajahatAfter from './Images/Ch Wajahat FUE Before.webp';
 import MasabAnwarAfter from './Images/Masab Anwar FUE After.webp';

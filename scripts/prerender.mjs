@@ -23,23 +23,24 @@ function swap(html, regex, replacement, label) {
   return html.replace(regex, () => replacement);
 }
 
-function buildPage(url, seo) {
+async function buildPage(url, seo) {
   let html = template;
-  let app = render(url);
+  let app = await render(url);
   // React 19 puts image preload hints at the very start of its output. They belong in <head>
-  // (it is faster there, and leaving them in the body breaks hydration).
+  // (earlier in <head> lets the browser preload LCP images before third-party scripts/styles).
   const hints = (app.match(/^(?:<link[^>]*>)+/) || [''])[0];
   app = app.slice(hints.length);
   html = swap(html, /<div id="root"><\/div>/, `<div id="root">${app}</div>`, '#root');
-  if (hints) html = html.replace('</head>', () => `${hints}\n  </head>`);
+  if (hints) {
+    if (/<meta name="viewport"[^>]*>/.test(html)) {
+      html = html.replace(/(<meta name="viewport"[^>]*>)/, `$1\n    ${hints}`);
+    } else {
+      html = html.replace('</head>', () => `${hints}\n  </head>`);
+    }
+  }
   html = swap(html, /<title>[\s\S]*?<\/title>/, `<title>${esc(seo.title)}</title>`, '<title>');
   html = swap(html, /<meta name="description"[^>]*>/, `<meta name="description" content="${esc(seo.description)}" />`, 'description');
-  html = swap(
-    html,
-    /<link rel="canonical"[^>]*>/,
-    seo.canonical ? `<link rel="canonical" href="${esc(seo.canonical)}" />` : '',
-    'canonical'
-  );
+  html = swap(html, /<link rel="canonical"[^>]*>/, seo.canonical ? `<link rel="canonical" href="${esc(seo.canonical)}" />` : '', 'canonical');
   html = swap(html, /<meta name="robots"[^>]*>/, `<meta name="robots" content="${esc(seo.robots)}" />`, 'robots');
   html = swap(html, /<meta property="og:type"[^>]*>/, `<meta property="og:type" content="${esc(seo.ogType || 'website')}" />`, 'og:type');
   html = swap(html, /<meta property="og:title"[^>]*>/, `<meta property="og:title" content="${esc(seo.title)}" />`, 'og:title');
@@ -63,14 +64,14 @@ function write(file, content) {
 
 const routes = listRoutes();
 for (const r of routes) {
-  const html = buildPage(r.path, getSeo(r.path));
+  const html = await buildPage(r.path, getSeo(r.path));
   const file = r.path === '/' ? path.join(dist, 'index.html') : path.join(dist, r.path, 'index.html');
   write(file, html);
   console.log('prerendered', r.path);
 }
 
 // 404 page (served by the host for unknown addresses, and told not to be indexed)
-write(path.join(dist, '404.html'), buildPage('/__not-found__', NOT_FOUND_SEO));
+write(path.join(dist, '404.html'), await buildPage('/__not-found__', NOT_FOUND_SEO));
 console.log('wrote 404.html');
 
 // sitemap.xml built from the same route list

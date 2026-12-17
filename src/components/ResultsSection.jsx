@@ -2,18 +2,18 @@ import React, { useState, useRef } from 'react';
 import './ResultsSection.css';
 import { Link } from 'react-router-dom';
 import { Images, ArrowRight } from 'lucide-react';
-import ChWajahatBefore from '../Images/Ch Wajahat FUE After.webp';
-import ChWajahatAfter from '../Images/Ch Wajahat FUE Before.webp';
-import MasabAnwarAfter from '../Images/Masab Anwar FUE After.webp';
-import MasabAnwarBefore from '../Images/Masab Anwar FUE Before.webp';
-import MuhammadSaadAfter from '../Images/Muhammad Saad After.webp';
-import MuhammadSaadBefore from '../Images/Muhammad Saad Before.webp';
-import newpat6aft from '../Images/Naveed Malik After.webp';
-import newpat6bef from '../Images/Naveed Malik Before.webp';
-import img1 from '../Images/Cricketerdata/1.webp';
-import img2 from '../Images/Cricketerdata/2.webp';
-import RashidJanjuaAfter from '../Images/Rashid Janjua FUE After.webp';
-import RashidJanjuaBefore from '../Images/Rashid Janjua FUE Before.webp';
+import ChWajahatBefore from '../Images/opt/results/wajahat-after.webp';
+import ChWajahatAfter from '../Images/opt/results/wajahat-before.webp';
+import MasabAnwarAfter from '../Images/opt/results/masab-after.webp';
+import MasabAnwarBefore from '../Images/opt/results/masab-before.webp';
+import MuhammadSaadAfter from '../Images/opt/results/saad-after.webp';
+import MuhammadSaadBefore from '../Images/opt/results/saad-before.webp';
+import newpat6aft from '../Images/opt/results/naveed-after.webp';
+import newpat6bef from '../Images/opt/results/naveed-before.webp';
+import img1 from '../Images/opt/results/zaeem-before.webp';
+import img2 from '../Images/opt/results/zaeem-after.webp';
+import RashidJanjuaAfter from '../Images/opt/results/rashid-after.webp';
+import RashidJanjuaBefore from '../Images/opt/results/rashid-before.webp';
 
 const resultsData = [
   {
@@ -93,11 +93,11 @@ const ResultSlider = ({ before, after }) => {
       onTouchMove={handleMove}
       onClick={handleMove}
     >
-      <img loading="lazy" decoding="async" src={after} alt="After hair transplant" className="res-img-base" />
+      <img loading="lazy" decoding="async" width={560} height={560} src={after} alt="After hair transplant" className="res-img-base" />
       <span className="res-label label-after">After</span>
 
       <div className="res-img-overlay" style={{ width: `${sliderPosition}%` }}>
-        <img loading="lazy" decoding="async" src={before} alt="Before hair transplant" />
+        <img loading="lazy" decoding="async" width={560} height={560} src={before} alt="Before hair transplant" />
         <span className="res-label label-before">Before</span>
       </div>
 
@@ -121,8 +121,12 @@ const ResultCard = ({ item }) => {
           <h3 className="res-title">{item.title}</h3>
 
           {item.detailLink && (
-            <Link to={item.detailLink} className="see-more-link">
-              <span>See More</span>
+            <Link
+              to={item.detailLink}
+              className="see-more-link"
+              aria-label={`View ${item.title} case results`}
+            >
+              <span>View Case</span>
               <ArrowRight size={13} aria-hidden="true" />
             </Link>
           )}

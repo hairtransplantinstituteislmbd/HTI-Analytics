@@ -39,8 +39,12 @@ const MobileAppBar = () => {
       >
         <span className="ishrs-logo-badge">
           <img
-            src="/assets/aistudio/International_Hair_Restoration_Society_Emblem_62a8f8c6.png"
+            src="/assets/ishrs-emblem-sm.webp"
             alt=""
+            width={30}
+            height={30}
+            loading="lazy"
+            decoding="async"
             className="ishrs-tab-logo"
             aria-hidden="true"
           />

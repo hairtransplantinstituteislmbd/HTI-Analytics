@@ -222,7 +222,7 @@ const css = `
 
 export default function HairTransplantCostPage() {
   return (
-    <main className="htc">
+    <div className="htc">
       <style>{css}</style>
       <script
         type="application/ld+json"
@@ -387,6 +387,6 @@ export default function HairTransplantCostPage() {
           </p>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

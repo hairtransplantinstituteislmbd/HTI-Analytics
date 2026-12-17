@@ -30,6 +30,9 @@ export default defineConfig(() => {
         '@': path.resolve(__dirname, '.'),
       },
     },
+    build: {
+      target: 'es2020',
+    },
     server: {
       host: '0.0.0.0',
       port: 3000,

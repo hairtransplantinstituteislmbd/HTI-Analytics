@@ -79,6 +79,8 @@ const ComparisonSlider = ({ item, detailLink }) => {
           <img
             src={item.after}
             alt="After hair transplant"
+            width={560}
+            height={560}
             loading="lazy"
             decoding="async"
           />
@@ -100,6 +102,8 @@ const ComparisonSlider = ({ item, detailLink }) => {
           <img
             src={item.before}
             alt="Before hair transplant"
+            width={560}
+            height={560}
             loading="lazy"
             decoding="async"
           />
@@ -158,8 +162,9 @@ const ComparisonSlider = ({ item, detailLink }) => {
         <Link
           to={detailLink}
           className="see-more-link"
+          aria-label={`View ${item.type} hair transplant case details (${item.id})`}
         >
-          <span>See More</span>
+          <span>View Case</span>
           <ArrowRight size={15} aria-hidden="true" />
         </Link>
 

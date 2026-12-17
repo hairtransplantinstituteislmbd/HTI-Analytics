@@ -140,7 +140,7 @@ const DoctorDetailView = ({ id }) => {
 
   if (!doc) {
     return (
-      <main className="drp-page drp-not-found">
+      <div className="drp-page drp-not-found">
         <div className="drp-container">
           <h1>Surgeon Profile Not Found</h1>
           <p>The requested doctor profile could not be located.</p>
@@ -149,7 +149,7 @@ const DoctorDetailView = ({ id }) => {
             <span>Back to Home</span>
           </Link>
         </div>
-      </main>
+      </div>
     );
   }
 
@@ -161,7 +161,7 @@ const DoctorDetailView = ({ id }) => {
       : filteredArchiveItems.slice(0, 8);
 
   return (
-    <main className="drp-page">
+    <div className="drp-page">
       <div className="drp-container">
         {/* Top Breadcrumb & Surgeon Switcher */}
         <div className="drp-topbar">
@@ -215,9 +215,12 @@ const DoctorDetailView = ({ id }) => {
             <div className="drp-portrait-glow" aria-hidden="true" />
             <img
               src={doc.image}
+              width={680}
+              height={1020}
               alt={`${displayFullName}, ${doc.title} at Hair Transplant Institute Islamabad`}
               className="drp-portrait-img"
               decoding="async"
+              fetchPriority="high"
               referrerPolicy="no-referrer"
             />
           </div>
@@ -573,6 +576,8 @@ const DoctorDetailView = ({ id }) => {
                 loading="lazy"
                 decoding="async"
                 src={doc.beforeImage}
+                width={600}
+                height={600}
                 alt={`${doc.casePatientName || 'Patient'} before hair transplant with ${displayFullName}`}
                 referrerPolicy="no-referrer"
               />
@@ -584,6 +589,8 @@ const DoctorDetailView = ({ id }) => {
                 loading="lazy"
                 decoding="async"
                 src={doc.afterImage}
+                width={600}
+                height={600}
                 alt={`${doc.casePatientName || 'Patient'} after hair transplant with ${displayFullName}`}
                 referrerPolicy="no-referrer"
               />
@@ -658,6 +665,8 @@ const DoctorDetailView = ({ id }) => {
                             <img
                               src={getYoutubeThumbnail(vid.youtubeId)}
                               alt=""
+                              width={480}
+                              height={360}
                               loading="lazy"
                               decoding="async"
                               referrerPolicy="no-referrer"
@@ -687,6 +696,8 @@ const DoctorDetailView = ({ id }) => {
               <img
                 src={otherDoctor.image}
                 alt={`${otherDoctor.fullName || otherDoctor.name}, ${otherDoctor.title}`}
+                width={680}
+                height={1020}
                 loading="lazy"
                 decoding="async"
                 referrerPolicy="no-referrer"
@@ -706,7 +717,7 @@ const DoctorDetailView = ({ id }) => {
           </section>
         )}
       </div>
-    </main>
+    </div>
   );
 };
 

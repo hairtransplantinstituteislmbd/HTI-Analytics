@@ -34,6 +34,14 @@
   font-weight: 400;
 }
 
+.loc-subnote {
+  margin: 0 0 18px;
+  max-width: 46ch;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: #475569;
+}
+
 .loc-address {
   margin-bottom: 24px;
 }

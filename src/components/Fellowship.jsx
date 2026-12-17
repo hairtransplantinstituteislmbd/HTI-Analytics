@@ -32,6 +32,10 @@ const Fellowship = () => {
         <img
           src={fellowshipBanner}
           alt="ISHRS Fellowship - Dr. Humayun"
+          width={2004}
+          height={785}
+          decoding="async"
+          fetchPriority="high"
           className="fellowship-hero-image"
         />
 
@@ -72,9 +76,9 @@ const Fellowship = () => {
             DR. HUMAYUN &amp; ISHRS
           </span>
 
-          <h2>
-            ISHRS Fellowship Training
-          </h2>
+          <h1>
+            ISHRS Fellowship Training in Islamabad
+          </h1>
 
           <p>
             Dr. Humayun combines world-class surgical training with

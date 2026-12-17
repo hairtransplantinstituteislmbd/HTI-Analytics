@@ -1,17 +1,29 @@
 // src/components/LocationSection.jsx
 import React from 'react';
 import './LocationSection.css';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { Phone, Smartphone, Mail, Clock, Info, MapPin } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa';
 
 const LocationSection = () => {
+  const { pathname } = useLocation();
+  const isLocationPage = pathname.replace(/\/$/, '') === '/location';
+
   return (
     <div className="location-section">
       <div className="loc-container">
         {/* --- LEFT COLUMN: INFO --- */}
         <div className="loc-info-col">
-          <h2 className="loc-city">Hair Transplant Institute</h2>
+          {isLocationPage ? (
+            <>
+              <h1 className="loc-city">Hair Transplant Institute — Islamabad</h1>
+              <p className="loc-subnote">
+                Surgeon-led hair restoration clinic located in Sector F-6/2, Islamabad with consultations and follow-up care also offered at our Peshawar surgical wing.
+              </p>
+            </>
+          ) : (
+            <h2 className="loc-city">Hair Transplant Institute</h2>
+          )}
 
           <div className="loc-address">
             <p><MapPin size={15} aria-hidden="true" /> <span>Plot No. 10, Street 25-A, Sector F-6/2, Islamabad</span></p>

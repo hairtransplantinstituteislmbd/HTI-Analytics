@@ -3,7 +3,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Users, Globe, ShieldCheck, CalendarCheck } from 'lucide-react';
 import './AboutInstitute.css';
-import DrHumayun from '../Images/Dr_Humayun_Portrait.webp';
+import DrHumayun from '../Images/opt/Dr_Humayun_Portrait.webp';
 
 const CREDENTIALS = [
   {
@@ -124,6 +124,8 @@ const AboutInstitute = () => {
             <img
               loading="lazy"
               decoding="async"
+              width={680}
+              height={1020}
               src={DrHumayun}
               alt="Dr. Humayun - Hair Restoration Expert"
             />

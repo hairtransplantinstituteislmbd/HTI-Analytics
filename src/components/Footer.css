@@ -69,16 +69,24 @@
   justify-content: center;
   align-items: center;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 10px 12px;
   font-size: 14px;
   font-weight: 600;
 }
 
 .footer-link {
   color: #0C4EA2;
-  text-decoration: none;
-  padding: 4px 2px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  padding: 6px 6px;
   transition: color 0.2s;
+}
+
+.footer-nav .footer-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 10px;
 }
 
 .footer-link:hover {

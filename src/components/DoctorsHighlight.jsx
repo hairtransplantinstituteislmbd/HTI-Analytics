@@ -86,6 +86,8 @@ const DoctorsHighlight = () => {
                   <img
                     loading="lazy"
                     decoding="async"
+                    width={680}
+                    height={1020}
                     src={doc.image}
                     alt={`${doc.name.trim()}, ${doc.title}`}
                     className="dr-img"

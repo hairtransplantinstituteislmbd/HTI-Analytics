@@ -2,9 +2,9 @@ import React, { useState, useRef } from 'react';
 import './InfoSection.css';
 import { Link } from 'react-router-dom';
 import { CalendarCheck, PhoneCall, Stethoscope, Award, CheckCircle2 } from 'lucide-react';
-import AyazLaghariAfter from '../Images/Ayaz Laghari FUTFUE After.webp';
-import AyazLaghariBefore from '../Images/Ayaz Laghari FUTFUE Before.webp';
-import DrHumayonSurical from '../Images/Consultation.webp';
+import AyazLaghariAfter from '../Images/opt/AyazAfter.webp';
+import AyazLaghariBefore from '../Images/opt/AyazBefore.webp';
+import DrHumayonSurical from '../Images/opt/Consultation.webp';
 
 const laptopMan = DrHumayonSurical;
 
@@ -43,11 +43,11 @@ const InfoSection = () => {
             onTouchMove={handleMove}
             onClick={handleMove}
           >
-            <img loading="lazy" decoding="async" src={AyazLaghariAfter} alt="After hair transplant" className="img-base" />
+            <img loading="lazy" decoding="async" width={640} height={640} src={AyazLaghariAfter} alt="After hair transplant" className="img-base" />
             <span className="slider-label label-after">After</span>
 
             <div className="img-overlay" style={{ width: `${sliderPosition}%` }}>
-              <img loading="lazy" decoding="async" src={AyazLaghariBefore} alt="Before hair transplant" />
+              <img loading="lazy" decoding="async" width={640} height={640} src={AyazLaghariBefore} alt="Before hair transplant" />
               <span className="slider-label label-before">Before</span>
             </div>
 
@@ -81,7 +81,7 @@ const InfoSection = () => {
           </div>
 
           <div className="consult-img-wrapper">
-            <img loading="lazy" decoding="async" src={laptopMan} alt="Virtual Consultation" />
+            <img loading="lazy" decoding="async" width={640} height={640} src={laptopMan} alt="Virtual Consultation" />
           </div>
 
           <div className="info-text-wrapper">

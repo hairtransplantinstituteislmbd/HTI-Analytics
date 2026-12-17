@@ -38,11 +38,11 @@ const ExpertCare = () => {
             onTouchMove={handleMove}
             onClick={handleMove}
           >
-            <img loading="lazy" decoding="async" src={imgAfter} alt="After hair transplant" className="img-base" />
+            <img loading="lazy" decoding="async" width={540} height={420} src={imgAfter} alt="After hair transplant" className="img-base" />
             <span className="slider-label label-after">After</span>
 
             <div className="img-overlay" style={{ width: `${sliderPosition}%` }}>
-              <img loading="lazy" decoding="async" src={imgBefore} alt="Before hair transplant" />
+              <img loading="lazy" decoding="async" width={540} height={420} src={imgBefore} alt="Before hair transplant" />
               <span className="slider-label label-before">Before</span>
             </div>
 

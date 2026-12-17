@@ -78,6 +78,126 @@
   line-height: 1.6;
 }
 
+.pd-meta-grid {
+  margin: 24px auto 0;
+  max-width: 1080px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  text-align: left;
+}
+
+.pd-meta-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+.pd-meta-card dt {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #64748b;
+  margin-bottom: 4px;
+}
+
+.pd-meta-card dd {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #0f294d;
+  line-height: 1.4;
+}
+
+.pd-meta-card dd a {
+  color: #0C4EA2;
+  text-decoration: none;
+}
+
+.pd-meta-card dd a:hover {
+  text-decoration: underline;
+}
+
+.pd-clinical-summary {
+  max-width: 1080px;
+  margin: 34px auto 0;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 24px 28px;
+}
+
+.pd-clinical-summary h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.25rem, 2.4vw, 1.65rem);
+  margin: 0 0 10px;
+  color: #0f294d;
+}
+
+.pd-clinical-summary p {
+  margin: 0 0 18px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: #334155;
+}
+
+.pd-summary-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.pd-summary-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 9px 18px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.pd-summary-link.primary {
+  background: #0C4EA2;
+  color: #ffffff;
+}
+
+.pd-summary-link.primary:hover {
+  background: #093b7d;
+  transform: translateY(-1px);
+}
+
+.pd-summary-link.secondary {
+  background: #f1f5f9;
+  color: #0C4EA2;
+  border: 1px solid #cbd5e1;
+}
+
+.pd-summary-link.secondary:hover {
+  background: #e2e8f0;
+}
+
+@media screen and (max-width: 900px) {
+  .pd-meta-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media screen and (max-width: 560px) {
+  .pd-meta-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pd-clinical-summary {
+    padding: 18px 18px;
+  }
+}
+
 
 /* =========================================
    Gallery Grid - Scoped to .pd-gallery-grid

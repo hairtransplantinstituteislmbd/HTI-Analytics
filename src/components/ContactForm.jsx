@@ -19,12 +19,13 @@ const ContactForm = () => {
 
   const GOOGLE_SCRIPT_URL =
     import.meta.env.VITE_GOOGLE_SCRIPT_URL || DEFAULT_GOOGLE_SCRIPT_URL;
+  const isContactPage = pathname.replace(/\/$/, '') === '/contact';
 
   useEffect(() => {
-    if (pathname.replace(/\/$/, '') === '/contact') {
+    if (isContactPage) {
       window.scrollTo(0, 0);
     }
-  }, [pathname]);
+  }, [isContactPage]);
 
   const buildPayload = (formEl) => {
     const raw = new FormData(formEl);
@@ -109,10 +110,21 @@ const ContactForm = () => {
         {/* --- LEFT PANEL (Info) --- */}
         <div className="contact-info">
           <div>
-            <h2 className="info-heading">Contact Us</h2>
-            <p className="info-sub">
-              Not sure what you need? The team at Hair Transplant Institute will be happy to listen to you and suggest ideas you hadn&apos;t considered.
-            </p>
+            {isContactPage ? (
+              <>
+                <h1 className="info-heading">Book a Hair Transplant Consultation</h1>
+                <p className="info-sub">
+                  Schedule an in-person surgical evaluation at Plot No. 10, Street 25-A, Sector F-6/2, Islamabad (Monday–Friday, 7:30 AM – 5:00 PM) or request a remote photo review with Dr. Mohammad Humayun Mohmand and Dr. Shahrukh Mohmand for FUE, FUT, or regenerative hair restoration.
+                </p>
+              </>
+            ) : (
+              <>
+                <h2 className="info-heading">Contact Us</h2>
+                <p className="info-sub">
+                  Not sure what you need? The team at Hair Transplant Institute will be happy to listen to you and suggest ideas you hadn&apos;t considered.
+                </p>
+              </>
+            )}
           </div>
 
           <div className="info-details">

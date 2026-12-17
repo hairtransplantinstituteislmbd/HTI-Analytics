@@ -1,31 +1,32 @@
 // src/App.jsx
-import React from 'react';
+import React, { lazy, Suspense } from 'react';
 import Navbar from './components/Navbar';
 import PageBackBar from './components/PageBackBar';
 import Home from './components/Home';
-import DoctorsPage from './components/DoctorsPage';
-import DoctorDetail from './components/DoctorDetail';
-import Gallery from './components/Gallery';
-import Fellowship from './components/Fellowship';
-import ServiceDetail from './components/ServiceDetail';
-import ServicesPage from './components/ServicesPage';
 import Footer from './components/Footer';
 import ContactForm from './components/ContactForm';
-import VideoPage from './components/VideoPage';
 import LocationSection from './components/LocationSection';
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import ScrollManager from './components/ScrollManager';
 import WhatsAppWidget from './components/WhatsAppWidget';
 import MobileAppBar from './components/MobileAppBar';
-import AboutUs from './components/AboutUs';
-import PrivacyPolicy from './components/PrivacyPolicy';
-import PatientDetails from './components/PatientDetails';
-import HairTransplantCostPage from './components/HairTransplantCostPage';
-import NotFound from './components/NotFound';
 import RouteSeo from './components/RouteSeo';
 import { ThemeProvider } from './components/ThemeContext';
 import './App.css';
 import './themes.css';
+
+const DoctorsPage = lazy(() => import('./components/DoctorsPage'));
+const DoctorDetail = lazy(() => import('./components/DoctorDetail'));
+const Gallery = lazy(() => import('./components/Gallery'));
+const Fellowship = lazy(() => import('./components/Fellowship'));
+const ServiceDetail = lazy(() => import('./components/ServiceDetail'));
+const ServicesPage = lazy(() => import('./components/ServicesPage'));
+const VideoPage = lazy(() => import('./components/VideoPage'));
+const AboutUs = lazy(() => import('./components/AboutUs'));
+const PrivacyPolicy = lazy(() => import('./components/PrivacyPolicy'));
+const PatientDetails = lazy(() => import('./components/PatientDetails'));
+const HairTransplantCostPage = lazy(() => import('./components/HairTransplantCostPage'));
+const NotFound = lazy(() => import('./components/NotFound'));
 
 function App() {
   const location = useLocation();
@@ -36,7 +37,9 @@ function App() {
       <Navbar />
       <PageBackBar />
 
-      <Routes>
+      <main id="main-content">
+        <Suspense fallback={null}>
+          <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/doctors" element={<DoctorsPage />} />
         <Route path="/doctor/:id" element={<DoctorDetail />} />
@@ -170,11 +173,13 @@ function App() {
         <Route path="/terms" element={<Navigate to="/privacy-policy" replace />} />
 
         <Route path="*" element={<NotFound />} />
-      </Routes>
+          </Routes>
+        </Suspense>
 
-      {location.pathname.replace(/\/$/, '') !== '/contact' && (
-        <ContactForm />
-      )}
+        {location.pathname.replace(/\/$/, '') !== '/contact' && (
+          <ContactForm />
+        )}
+      </main>
       <Footer />
       <WhatsAppWidget />
       <MobileAppBar />

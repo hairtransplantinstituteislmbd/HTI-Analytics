@@ -11,7 +11,7 @@ const DoctorsPage = () => {
   }, []);
 
   return (
-    <main className="drp-page drd-page">
+    <div className="drp-page drd-page">
       <div className="drp-container">
         <header className="drd-header">
           <div className="drd-header-copy">
@@ -45,6 +45,8 @@ const DoctorsPage = () => {
                   <div className="drp-portrait-glow" aria-hidden="true" />
                   <img
                     src={doc.image}
+                    width={680}
+                    height={1020}
                     alt={`${fullName}, ${doc.title} at Hair Transplant Institute Islamabad`}
                     className="drp-portrait-img"
                     decoding="async"
@@ -98,7 +100,7 @@ const DoctorsPage = () => {
           </Link>
         </section>
       </div>
-    </main>
+    </div>
   );
 };
 

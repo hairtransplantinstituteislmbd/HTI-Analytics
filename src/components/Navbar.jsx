@@ -1,7 +1,6 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, lazy, Suspense } from 'react';
 import './Navbar.css';
-import MenuOverlay from './MenuOverlay';
-import logo from '../Images/newnavbarlogo.webp';
+import logo from '../Images/opt/newnavbarlogo.webp';
 import { Link, useLocation } from 'react-router-dom';
 import {
   Menu,
@@ -15,6 +14,8 @@ import {
 } from 'lucide-react';
 import { useTheme } from './ThemeContext';
 import { servicesData } from '../servicesData';
+
+const MenuOverlay = lazy(() => import('./MenuOverlay'));
 
 const NAV_ITEMS = [
   { to: '/', label: 'Home' },
@@ -127,6 +128,8 @@ const Navbar = () => {
           <img
             src={logo}
             alt="HTI Logo"
+            width={223}
+            height={62}
             className="nav-logo-img"
           />
         </Link>
@@ -285,11 +288,15 @@ const Navbar = () => {
         </div>
       </header>
 
-      <MenuOverlay
-        isOpen={isMenuOpen}
-        onClose={handleLinkClick}
-        onServiceJump={handleServiceDropClick}
-      />
+      {isMenuOpen && (
+        <Suspense fallback={null}>
+          <MenuOverlay
+            isOpen={isMenuOpen}
+            onClose={handleLinkClick}
+            onServiceJump={handleServiceDropClick}
+          />
+        </Suspense>
+      )}
     </>
   );
 };

@@ -15,8 +15,12 @@ const WhatsAppWidget = () => {
       aria-label="Contact HTI on WhatsApp"
     >
       <img
-        src="/assets/whatsapp-icon.png"
+        src="/assets/whatsapp-icon-sm.webp"
         alt=""
+        width={32}
+        height={32}
+        loading="lazy"
+        decoding="async"
         className="whatsapp-floating-icon"
         aria-hidden="true"
       />

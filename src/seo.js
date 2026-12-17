@@ -298,9 +298,10 @@ export function getSeo(pathname) {
   if (!page && (m = path.match(/^\/service\/([^/]+)$/))) {
     const s = servicesData.find((x) => x.id.toLowerCase() === m[1]);
     if (s) {
+      const baseTitle = s.title.length < 22 ? `${s.title} Hair Treatment in Islamabad` : `${s.title} in Islamabad`;
       page = {
-        title: withSuffix(`${s.title} in Islamabad`, ' | HTI'),
-        description: trim(`${s.description} Hair Transplant Institute, Islamabad.`, 158),
+        title: withSuffix(baseTitle, ' | HTI'),
+        description: trim(`${s.description} Surgeon-led care at Hair Transplant Institute, Islamabad.`, 158),
       };
       jsonLd = [
         breadcrumb([

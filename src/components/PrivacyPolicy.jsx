@@ -17,7 +17,7 @@ const PrivacyPolicy = () => {
         </div>
       </section>
 
-      <main className="privacy-main">
+      <div className="privacy-main">
         <div className="policy-container">
           <div className="policy-section">
             <h2>
@@ -82,7 +82,7 @@ const PrivacyPolicy = () => {
             </div>
           </div>
         </div>
-      </main>
+      </div>
     </div>
   );
 };
