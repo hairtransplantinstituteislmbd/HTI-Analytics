@@ -52,6 +52,9 @@ export default function RouteSeo() {
       return;
     }
 
+    // Do not report 404/not-found screens as normal page views in GA4 or Meta Pixel
+    if (!seo.canonical) return;
+
     if (typeof window.fbq === 'function') {
       window.fbq('track', 'PageView');
     }

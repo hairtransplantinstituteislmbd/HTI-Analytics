@@ -47,6 +47,12 @@ function buildPage(url, seo) {
   html = swap(html, /<meta property="og:url"[^>]*>/, `<meta property="og:url" content="${esc(seo.canonical || SITE_URL + '/')}" />`, 'og:url');
   html = swap(html, /<meta name="twitter:title"[^>]*>/, `<meta name="twitter:title" content="${esc(seo.title)}" />`, 'twitter:title');
   html = swap(html, /<meta name="twitter:description"[^>]*>/, `<meta name="twitter:description" content="${esc(seo.description)}" />`, 'twitter:description');
+  if (!seo.canonical) {
+    html = html
+      .replace(/<!-- Google Analytics \(GA4\) -->[\s\S]*?gtag\('config',[\s\S]*?<\/script>\s*/g, '')
+      .replace(/<!-- Meta Pixel Code -->[\s\S]*?<!-- End Meta Pixel Code -->\s*/g, '')
+      .replace(/<noscript><img[^>]*facebook\.com\/tr\?[^>]*><\/noscript>\s*/g, '');
+  }
   return html;
 }
 

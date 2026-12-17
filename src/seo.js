@@ -174,7 +174,7 @@ function breadcrumb(items) {
 }
 
 function normalize(pathname) {
-  let p = (pathname || '/').split('?')[0].split('#')[0];
+  let p = (pathname || '/').split('?')[0].split('#')[0].toLowerCase();
   if (p.length > 1 && p.endsWith('/')) p = p.slice(0, -1);
   return p || '/';
 }
@@ -296,7 +296,7 @@ export function getSeo(pathname) {
 
   let m;
   if (!page && (m = path.match(/^\/service\/([^/]+)$/))) {
-    const s = servicesData.find((x) => x.id === m[1]);
+    const s = servicesData.find((x) => x.id.toLowerCase() === m[1]);
     if (s) {
       page = {
         title: withSuffix(`${s.title} in Islamabad`, ' | HTI'),
@@ -320,7 +320,7 @@ export function getSeo(pathname) {
   }
 
   if (!page && (m = path.match(/^\/doctor\/([^/]+)$/))) {
-    const d = doctors.find((x) => x.id === m[1]);
+    const d = doctors.find((x) => x.id.toLowerCase() === m[1]);
     if (d) {
       const info = DOCTOR_SEO[d.id] || {
         fullName: clean(d.fullName || d.name),
@@ -383,7 +383,8 @@ export function getSeo(pathname) {
   }
 
   if (!page && (m = path.match(/^\/patient-details\/([^/]+)$/))) {
-    const p = patientDetailsData[m[1]];
+    const matchedKey = Object.keys(patientDetailsData).find((k) => k.toLowerCase() === m[1]);
+    const p = matchedKey ? patientDetailsData[matchedKey] : null;
     if (p) {
       const named = p.name && clean(p.name).toLowerCase() !== 'patient';
       const heading = named
