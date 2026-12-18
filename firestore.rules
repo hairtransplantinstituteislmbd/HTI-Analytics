@@ -1,0 +1,235 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global Safety Net (Default-Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // -----------------------------------------------------------------------
+    // Primitives & Identity Helpers
+    // -----------------------------------------------------------------------
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isEmailVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isBootstrappedAdmin() {
+      return isEmailVerified() &&
+        request.auth.token.email == 'hairtransplantinstituteislmbd@gmail.com';
+    }
+
+    function isAdmin() {
+      return isBootstrappedAdmin() || (
+        isEmailVerified() &&
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string &&
+        id.size() >= 1 &&
+        id.size() <= 128 &&
+        id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidSha256(val) {
+      return val is string &&
+        val.size() == 64 &&
+        val.matches('^[a-f0-9]{64}$');
+    }
+
+    function isValidSlug(slug) {
+      return slug is string &&
+        slug.size() >= 3 &&
+        slug.size() <= 120 &&
+        slug.matches('^[a-z0-9]+(-[a-z0-9]+)*$');
+    }
+
+    function isValidDateString(val) {
+      return val is string &&
+        val.size() == 10 &&
+        val.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$');
+    }
+
+    function isValidAdminUser(data, adminId) {
+      return data.keys().hasAll(['uid', 'displayName', 'role', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['uid', 'displayName', 'role', 'createdAt', 'updatedAt']) &&
+        data.uid is string && data.uid == adminId && data.uid.size() >= 1 && data.uid.size() <= 128 &&
+        data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 120 &&
+        data.role == 'admin' &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidGateStatus(data) {
+      return data.keys().hasAll(['configured', 'updatedBy', 'updatedAt']) &&
+        data.keys().hasOnly(['configured', 'updatedBy', 'updatedAt']) &&
+        data.configured is bool &&
+        data.updatedBy is string && data.updatedBy == request.auth.uid &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidAdminGate(data, passHash) {
+      return data.keys().hasAll([
+          'passHash', 'usernameHash', 'encEmail', 'encIv', 'encSalt', 'updatedBy', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'passHash', 'usernameHash', 'encEmail', 'encIv', 'encSalt', 'updatedBy', 'updatedAt'
+        ]) &&
+        isValidSha256(data.passHash) && data.passHash == passHash &&
+        data.usernameHash is string && data.usernameHash.size() <= 64 &&
+        data.encEmail is string && data.encEmail.size() <= 600 &&
+        data.encIv is string && data.encIv.size() <= 64 &&
+        data.encSalt is string && data.encSalt.size() <= 64 &&
+        data.updatedBy is string && data.updatedBy == request.auth.uid &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidBlogPost(data, postSlug) {
+      return data.keys().hasAll([
+          'slug', 'status', 'h1', 'seoTitle', 'metaDescription',
+          'categoryId', 'categoryLabel', 'publishedAt', 'updatedAtLabel',
+          'readTime', 'authorId', 'authorName', 'authorCredentials',
+          'reviewedBy', 'coverPreset', 'coverUrl', 'coverAlt', 'excerpt',
+          'featured', 'keyTakeaways', 'sections', 'internalLinks', 'faq',
+          'authorUid', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'slug', 'status', 'h1', 'seoTitle', 'metaDescription',
+          'categoryId', 'categoryLabel', 'publishedAt', 'updatedAtLabel',
+          'readTime', 'authorId', 'authorName', 'authorCredentials',
+          'reviewedBy', 'coverPreset', 'coverUrl', 'coverAlt', 'excerpt',
+          'featured', 'keyTakeaways', 'sections', 'internalLinks', 'faq',
+          'authorUid', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidSlug(data.slug) && data.slug == postSlug &&
+        data.status in ['draft', 'published'] &&
+        data.h1 is string && data.h1.size() >= 5 && data.h1.size() <= 180 &&
+        data.seoTitle is string && data.seoTitle.size() >= 5 && data.seoTitle.size() <= 120 &&
+        data.metaDescription is string && data.metaDescription.size() >= 10 && data.metaDescription.size() <= 260 &&
+        data.categoryId in ['methods', 'facial-hair', 'supportive-care', 'recovery-cost'] &&
+        data.categoryLabel is string && data.categoryLabel.size() >= 2 && data.categoryLabel.size() <= 60 &&
+        isValidDateString(data.publishedAt) &&
+        isValidDateString(data.updatedAtLabel) &&
+        data.readTime is string && data.readTime.size() >= 3 && data.readTime.size() <= 30 &&
+        data.authorId in ['m-humayun-mohmand', 'dr-shahrukh'] &&
+        data.authorName is string && data.authorName.size() >= 3 && data.authorName.size() <= 120 &&
+        data.authorCredentials is string && data.authorCredentials.size() >= 2 && data.authorCredentials.size() <= 140 &&
+        data.reviewedBy is string && data.reviewedBy.size() >= 3 && data.reviewedBy.size() <= 140 &&
+        data.coverPreset in ['fue', 'recovery', 'prp', 'facial', 'custom'] &&
+        data.coverUrl is string && data.coverUrl.size() <= 500 &&
+        data.coverAlt is string && data.coverAlt.size() >= 5 && data.coverAlt.size() <= 220 &&
+        data.excerpt is string && data.excerpt.size() >= 10 && data.excerpt.size() <= 420 &&
+        data.featured is bool &&
+        data.keyTakeaways is list && data.keyTakeaways.size() <= 8 &&
+        (data.keyTakeaways.size() == 0 || (data.keyTakeaways[0] is string && data.keyTakeaways[0].size() <= 500)) &&
+        data.sections is list && data.sections.size() >= 1 && data.sections.size() <= 15 &&
+        (data.sections[0] is map) &&
+        data.internalLinks is list && data.internalLinks.size() <= 8 &&
+        (data.internalLinks.size() == 0 || (data.internalLinks[0] is map)) &&
+        data.faq is list && data.faq.size() <= 10 &&
+        (data.faq.size() == 0 || (data.faq[0] is map)) &&
+        data.authorUid is string && data.authorUid.size() >= 1 && data.authorUid.size() <= 128 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    // -----------------------------------------------------------------------
+    // /admins/{adminId}
+    // -----------------------------------------------------------------------
+    match /admins/{adminId} {
+      allow get: if isValidId(adminId) && (
+        isBootstrappedAdmin() ||
+        (isEmailVerified() && request.auth.uid == adminId)
+      );
+      allow list: if isBootstrappedAdmin();
+      allow create: if isBootstrappedAdmin() &&
+        isValidId(adminId) &&
+        isValidAdminUser(incoming(), adminId) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isBootstrappedAdmin() &&
+        isValidId(adminId) &&
+        isValidAdminUser(incoming(), adminId) &&
+        incoming().uid == existing().uid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'role', 'updatedAt']);
+      allow delete: if isBootstrappedAdmin() && isValidId(adminId);
+    }
+
+    // -----------------------------------------------------------------------
+    // /admin_gate_status/current (Non-sensitive flag only; never stores secrets)
+    // -----------------------------------------------------------------------
+    match /admin_gate_status/{statusId} {
+      allow get: if statusId == 'current';
+      allow list: if false;
+      allow create, update: if isAdmin() &&
+        statusId == 'current' &&
+        isValidGateStatus(incoming()) &&
+        incoming().updatedAt == request.time;
+      allow delete: if isAdmin() && statusId == 'current';
+    }
+
+    // -----------------------------------------------------------------------
+    // /admin_gate/{passHash} (No list allowed; only exact SHA-256 doc lookup)
+    // -----------------------------------------------------------------------
+    match /admin_gate/{passHash} {
+      allow get: if isValidSha256(passHash);
+      allow list: if false;
+      allow create, update: if isAdmin() &&
+        isValidSha256(passHash) &&
+        isValidAdminGate(incoming(), passHash) &&
+        incoming().updatedAt == request.time;
+      allow delete: if isAdmin() && isValidSha256(passHash);
+    }
+
+    // -----------------------------------------------------------------------
+    // /blog_posts/{postSlug}
+    // -----------------------------------------------------------------------
+    match /blog_posts/{postSlug} {
+      allow get: if isValidId(postSlug) && (
+        resource == null ||
+        existing().status == 'published' ||
+        isAdmin()
+      );
+      allow list: if existing().status == 'published' || isAdmin();
+      allow create: if isAdmin() &&
+        isValidId(postSlug) &&
+        isValidBlogPost(incoming(), postSlug) &&
+        incoming().authorUid == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isAdmin() &&
+        isValidId(postSlug) &&
+        isValidBlogPost(incoming(), postSlug) &&
+        incoming().slug == existing().slug &&
+        incoming().authorUid == existing().authorUid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'status', 'h1', 'seoTitle', 'metaDescription',
+          'categoryId', 'categoryLabel', 'publishedAt', 'updatedAtLabel',
+          'readTime', 'authorId', 'authorName', 'authorCredentials',
+          'reviewedBy', 'coverPreset', 'coverUrl', 'coverAlt', 'excerpt',
+          'featured', 'keyTakeaways', 'sections', 'internalLinks', 'faq',
+          'updatedAt'
+        ]);
+      allow delete: if isAdmin() && isValidId(postSlug);
+    }
+  }
+}

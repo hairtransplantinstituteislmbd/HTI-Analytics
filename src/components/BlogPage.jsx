@@ -1,7 +1,9 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, CalendarCheck, ChevronRight, Search, X } from 'lucide-react';
+import { ArrowRight, CalendarCheck, ChevronRight, PenLine, Search, X } from 'lucide-react';
 import { BLOG_CATEGORIES, MEDICAL_DISCLAIMER, blogPosts } from '../blogData';
+import { fetchPublishedBlogPosts, mergeBuiltInAndCloudPosts } from '../blogService';
+import { useAuth } from './AuthContext';
 import './BlogPage.css';
 
 const formatDisplayDate = (isoDate) => {
@@ -17,15 +19,39 @@ const formatDisplayDate = (isoDate) => {
 const BlogPage = () => {
   const [activeCategory, setActiveCategory] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
+  const [cloudPosts, setCloudPosts] = useState([]);
+  const { isAdmin } = useAuth();
 
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
 
+  useEffect(() => {
+    let active = true;
+    fetchPublishedBlogPosts()
+      .then((posts) => {
+        if (active && Array.isArray(posts)) setCloudPosts(posts);
+      })
+      .catch(() => {
+        // Fall back silently to static built-in articles if offline
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const allPosts = useMemo(
+    () =>
+      cloudPosts.length > 0
+        ? mergeBuiltInAndCloudPosts(cloudPosts)
+        : blogPosts,
+    [cloudPosts]
+  );
+
   const normalizedQuery = searchQuery.trim().toLowerCase();
 
   const filteredPosts = useMemo(() => {
-    return blogPosts.filter((post) => {
+    return allPosts.filter((post) => {
       const catMatch = activeCategory === 'all' || post.categoryId === activeCategory;
       if (!catMatch) return false;
       if (!normalizedQuery) return true;
@@ -40,7 +66,7 @@ const BlogPage = () => {
         .toLowerCase();
       return haystack.includes(normalizedQuery);
     });
-  }, [activeCategory, normalizedQuery]);
+  }, [activeCategory, allPosts, normalizedQuery]);
 
   const featuredPost =
     activeCategory === 'all' && !normalizedQuery
@@ -70,6 +96,15 @@ const BlogPage = () => {
           <p className="blog-main-lead">
             Evidence-based guides written and reviewed by HTI surgeons covering FUE, FUT, hairline planning, recovery stages, facial hair restoration, and supportive PRP or exosome therapy.
           </p>
+
+          {isAdmin && (
+            <p style={{ margin: '0 0 18px' }}>
+              <Link to="/admin/blog" className="blog-read-link">
+                <PenLine size={15} aria-hidden="true" />
+                <span>Open No-Code Blog Studio (Add / Edit Articles)</span>
+              </Link>
+            </p>
+          )}
 
           <div className="blog-controls-row">
             <div className="blog-search-wrap" role="search">

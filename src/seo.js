@@ -147,6 +147,14 @@ const STATIC_PAGES = {
       'Surgeon-reviewed hair transplant guides from HTI Islamabad & Peshawar covering FUE, FUT, recovery timelines, beard restoration, PRP, and cost factors.',
     crumb: 'Blog',
   },
+  '/admin/blog': {
+    title: 'Blog Admin Studio | Hair Transplant Institute',
+    description: 'Authorized blog publishing and content studio for HTI.',
+    crumb: 'Blog Admin',
+    sitemap: false,
+    canonical: null,
+    robots: 'noindex, nofollow',
+  },
 };
 
 // ---------- helpers ----------
@@ -490,9 +498,11 @@ export function getSeo(pathname) {
   return {
     title: page.title,
     description: page.description,
-    canonical: SITE_URL + (path === '/' ? '/' : path),
+    canonical: page.canonical === null ? null : SITE_URL + (path === '/' ? '/' : path),
     ogType: page.ogType || 'website',
-    robots: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
+    robots:
+      page.robots ||
+      'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
     jsonLd,
   };
 }

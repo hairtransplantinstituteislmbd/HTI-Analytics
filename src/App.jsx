@@ -12,6 +12,7 @@ import WhatsAppWidget from './components/WhatsAppWidget';
 import MobileAppBar from './components/MobileAppBar';
 import RouteSeo from './components/RouteSeo';
 import { ThemeProvider } from './components/ThemeContext';
+import { AuthProvider } from './components/AuthContext';
 import './App.css';
 import './themes.css';
 
@@ -28,13 +29,16 @@ const PatientDetails = lazy(() => import('./components/PatientDetails'));
 const HairTransplantCostPage = lazy(() => import('./components/HairTransplantCostPage'));
 const BlogPage = lazy(() => import('./components/BlogPage'));
 const BlogPostPage = lazy(() => import('./components/BlogPostPage'));
+const BlogAdminPage = lazy(() => import('./components/BlogAdminPage'));
 const NotFound = lazy(() => import('./components/NotFound'));
 
 function App() {
   const location = useLocation();
+  const normalizedPathname = location.pathname.replace(/\/$/, '');
   return (
     <ThemeProvider>
-      <ScrollManager />
+      <AuthProvider>
+        <ScrollManager />
       <RouteSeo />
       <Navbar />
       <PageBackBar />
@@ -58,6 +62,8 @@ function App() {
         <Route path="/hair-transplant-cost-pakistan" element={<HairTransplantCostPage />} />
         <Route path="/blog" element={<BlogPage />} />
         <Route path="/blog/:slug" element={<BlogPostPage />} />
+        <Route path="/admin/blog" element={<BlogAdminPage />} />
+        <Route path="/admin" element={<Navigate to="/admin/blog" replace />} />
 
         {/* Legacy / short slug canonical redirects */}
         <Route path="/home" element={<Navigate to="/" replace />} />
@@ -182,13 +188,14 @@ function App() {
           </Routes>
         </Suspense>
 
-        {location.pathname.replace(/\/$/, '') !== '/contact' && (
+        {normalizedPathname !== '/contact' && !normalizedPathname.startsWith('/admin') && (
           <ContactForm />
         )}
       </main>
       <Footer />
       <WhatsAppWidget />
       <MobileAppBar />
+      </AuthProvider>
     </ThemeProvider>
   );
 }

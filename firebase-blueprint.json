@@ -1,0 +1,134 @@
+{
+  "entities": {
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized clinic administrator who can create, edit, publish, and delete HTI blog articles.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["admin"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "role", "createdAt", "updatedAt"],
+      "additionalProperties": false
+    },
+    "AdminGateStatus": {
+      "title": "AdminGateStatus",
+      "description": "Public non-sensitive indicator showing whether the Step 1 security gate passcode has been configured.",
+      "type": "object",
+      "properties": {
+        "configured": { "type": "boolean" },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["configured", "updatedBy", "updatedAt"],
+      "additionalProperties": false
+    },
+    "AdminGate": {
+      "title": "AdminGate",
+      "description": "SHA-256 keyed access gate entry with optional passcode-encrypted username recovery envelope.",
+      "type": "object",
+      "properties": {
+        "passHash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "usernameHash": { "type": "string", "maxLength": 64 },
+        "encEmail": { "type": "string", "maxLength": 600 },
+        "encIv": { "type": "string", "maxLength": 64 },
+        "encSalt": { "type": "string", "maxLength": 64 },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "passHash",
+        "usernameHash",
+        "encEmail",
+        "encIv",
+        "encSalt",
+        "updatedBy",
+        "updatedAt"
+      ],
+      "additionalProperties": false
+    },
+    "BlogPost": {
+      "title": "BlogPost",
+      "description": "Clinical hair restoration article published through the HTI Admin Blog Studio.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "minLength": 3, "maxLength": 120, "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+        "status": { "type": "string", "enum": ["draft", "published"] },
+        "h1": { "type": "string", "minLength": 5, "maxLength": 180 },
+        "seoTitle": { "type": "string", "minLength": 5, "maxLength": 120 },
+        "metaDescription": { "type": "string", "minLength": 10, "maxLength": 260 },
+        "categoryId": { "type": "string", "enum": ["methods", "facial-hair", "supportive-care", "recovery-cost"] },
+        "categoryLabel": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "publishedAt": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "updatedAtLabel": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "readTime": { "type": "string", "minLength": 3, "maxLength": 30 },
+        "authorId": { "type": "string", "enum": ["m-humayun-mohmand", "dr-shahrukh"] },
+        "authorName": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "authorCredentials": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "reviewedBy": { "type": "string", "minLength": 3, "maxLength": 140 },
+        "coverPreset": { "type": "string", "enum": ["fue", "recovery", "prp", "facial", "custom"] },
+        "coverUrl": { "type": "string", "maxLength": 500 },
+        "coverAlt": { "type": "string", "minLength": 5, "maxLength": 220 },
+        "excerpt": { "type": "string", "minLength": 10, "maxLength": 420 },
+        "featured": { "type": "boolean" },
+        "keyTakeaways": { "type": "array", "maxItems": 8, "items": { "type": "string", "maxLength": 500 } },
+        "sections": { "type": "array", "minItems": 1, "maxItems": 15, "items": { "type": "object" } },
+        "internalLinks": { "type": "array", "maxItems": 8, "items": { "type": "object" } },
+        "faq": { "type": "array", "maxItems": 10, "items": { "type": "object" } },
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "slug",
+        "status",
+        "h1",
+        "seoTitle",
+        "metaDescription",
+        "categoryId",
+        "categoryLabel",
+        "publishedAt",
+        "updatedAtLabel",
+        "readTime",
+        "authorId",
+        "authorName",
+        "authorCredentials",
+        "reviewedBy",
+        "coverPreset",
+        "coverUrl",
+        "coverAlt",
+        "excerpt",
+        "featured",
+        "keyTakeaways",
+        "sections",
+        "internalLinks",
+        "faq",
+        "authorUid",
+        "createdAt",
+        "updatedAt"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "firestore": {
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Admin user accounts."
+    },
+    "/admin_gate_status/{statusId}": {
+      "schema": { "$ref": "#/entities/AdminGateStatus" },
+      "description": "Non-sensitive gate configuration status."
+    },
+    "/admin_gate/{passHash}": {
+      "schema": { "$ref": "#/entities/AdminGate" },
+      "description": "Passcode-keyed gate verification entries."
+    },
+    "/blog_posts/{postSlug}": {
+      "schema": { "$ref": "#/entities/BlogPost" },
+      "description": "Publicly readable published articles and admin-only drafts."
+    }
+  }
+}

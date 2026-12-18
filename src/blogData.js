@@ -10,6 +10,20 @@ import recoveryCover from './Images/opt/blog/recovery-timeline.webp';
 import prpExosomesCover from './Images/opt/blog/prp-exosomes.webp';
 import facialHairCover from './Images/opt/blog/facial-hair.webp';
 
+export const BLOG_COVER_MAP = {
+  fue: fueGuideCover,
+  recovery: recoveryCover,
+  prp: prpExosomesCover,
+  facial: facialHairCover,
+};
+
+export function resolveBlogCoverImage(coverPreset, coverUrl) {
+  if (coverPreset === 'custom' && coverUrl && /^https?:\/\/|^\/assets\//i.test(coverUrl)) {
+    return coverUrl;
+  }
+  return BLOG_COVER_MAP[coverPreset] || fueGuideCover;
+}
+
 export const BLOG_CATEGORIES = [
   { id: 'all', label: 'All Articles' },
   { id: 'methods', label: 'FUE & FUT Methods' },
@@ -37,6 +51,8 @@ export const blogPosts = [
     authorName: 'Dr. Mohammad Humayun Mohmand',
     authorCredentials: 'MBBS, FRCS (Ed), ABHRS, FISHRS',
     reviewedBy: 'Reviewed by HTI Surgical Board · Islamabad & Peshawar',
+    coverPreset: 'fue',
+    coverUrl: '',
     coverImage: fueGuideCover,
     coverWidth: 768,
     coverHeight: 512,
@@ -137,6 +153,8 @@ export const blogPosts = [
     authorName: 'Dr. Shahrukh Mohmand',
     authorCredentials: 'MBBS, FCPS (Plastic Surgery), ISHRS',
     reviewedBy: 'Reviewed by HTI Surgical Board · Islamabad & Peshawar',
+    coverPreset: 'recovery',
+    coverUrl: '',
     coverImage: recoveryCover,
     coverWidth: 768,
     coverHeight: 512,
@@ -235,6 +253,8 @@ export const blogPosts = [
     authorName: 'Dr. Mohammad Humayun Mohmand',
     authorCredentials: 'MBBS, FRCS (Ed), ABHRS, FISHRS',
     reviewedBy: 'Reviewed by HTI Surgical Board · Islamabad & Peshawar',
+    coverPreset: 'prp',
+    coverUrl: '',
     coverImage: prpExosomesCover,
     coverWidth: 768,
     coverHeight: 512,
@@ -310,6 +330,8 @@ export const blogPosts = [
     authorName: 'Dr. Shahrukh Mohmand',
     authorCredentials: 'MBBS, FCPS (Plastic Surgery), ISHRS',
     reviewedBy: 'Reviewed by HTI Surgical Board · Islamabad & Peshawar',
+    coverPreset: 'facial',
+    coverUrl: '',
     coverImage: facialHairCover,
     coverWidth: 768,
     coverHeight: 512,

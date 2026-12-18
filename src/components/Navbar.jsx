@@ -11,8 +11,11 @@ import {
   Sparkles,
   ChevronDown,
   ChevronRight,
+  UserCog,
+  ShieldCheck,
 } from 'lucide-react';
 import { useTheme } from './ThemeContext';
+import { useAuth } from './AuthContext';
 import { servicesData } from '../servicesData';
 
 const MenuOverlay = lazy(() => import('./MenuOverlay'));
@@ -42,7 +45,9 @@ const Navbar = () => {
   const dropdownRef = useRef(null);
   const { pathname } = useLocation();
   const { theme, setTheme } = useTheme();
+  const { isAdmin } = useAuth();
   const normalizedPath = pathname.replace(/\/$/, '') || '/';
+  const isAdminRoute = normalizedPath.startsWith('/admin');
 
   const toggleMenu = () => {
     setServicesDropdownOpen(false);
@@ -269,9 +274,24 @@ const Navbar = () => {
             )}
             <span>{isMenuOpen ? 'CLOSE' : 'MENU'}</span>
           </button>
+
+          <Link
+            to="/admin/blog"
+            onClick={handleLinkClick}
+            className={`nav-admin-btn ${isAdmin ? 'signed-in' : ''} ${isAdminRoute ? 'active' : ''}`}
+            aria-label={isAdmin ? 'Open Blog Admin Studio' : 'Admin Login'}
+            title={isAdmin ? 'Admin Blog Studio' : 'Admin Login'}
+          >
+            {isAdmin ? (
+              <ShieldCheck size={16} strokeWidth={2.2} aria-hidden="true" />
+            ) : (
+              <UserCog size={16} strokeWidth={2.2} aria-hidden="true" />
+            )}
+            <span className="nav-admin-label">{isAdmin ? 'Admin' : 'Login'}</span>
+          </Link>
         </div>
 
-        {/* MOBILE / TABLET PORTRAIT ACTIONS: COMPACT 3-THEME SWITCHER + MENU */}
+        {/* MOBILE / TABLET PORTRAIT ACTIONS: COMPACT 3-THEME SWITCHER + MENU + ADMIN */}
         <div className="mobile-nav-actions">
           {renderThemeChips()}
 
@@ -289,6 +309,20 @@ const Navbar = () => {
               <Menu size={17} strokeWidth={2.3} aria-hidden="true" />
             )}
           </button>
+
+          <Link
+            to="/admin/blog"
+            onClick={handleLinkClick}
+            className={`mobile-admin-btn ${isAdmin ? 'signed-in' : ''} ${isAdminRoute ? 'active' : ''}`}
+            aria-label={isAdmin ? 'Open Blog Admin Studio' : 'Admin Login'}
+            title={isAdmin ? 'Admin Blog Studio' : 'Admin Login'}
+          >
+            {isAdmin ? (
+              <ShieldCheck size={15} strokeWidth={2.2} aria-hidden="true" />
+            ) : (
+              <UserCog size={15} strokeWidth={2.2} aria-hidden="true" />
+            )}
+          </Link>
         </div>
       </header>
 

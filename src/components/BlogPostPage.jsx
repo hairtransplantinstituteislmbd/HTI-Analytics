@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -6,13 +6,19 @@ import {
   CalendarCheck,
   CheckCircle2,
   ChevronRight,
+  PenLine,
   Stethoscope,
 } from 'lucide-react';
 import {
   MEDICAL_DISCLAIMER,
-  getBlogPostBySlug,
-  getRelatedPosts,
+  blogPosts,
 } from '../blogData';
+import {
+  fetchAllAdminBlogPosts,
+  fetchPublishedBlogPosts,
+  mergeBuiltInAndCloudPosts,
+} from '../blogService';
+import { useAuth } from './AuthContext';
 import './BlogPostPage.css';
 
 const formatDisplayDate = (isoDate) => {
@@ -27,12 +33,80 @@ const formatDisplayDate = (isoDate) => {
 
 const BlogPostPage = () => {
   const { slug } = useParams();
-  const post = getBlogPostBySlug(slug);
-  const relatedPosts = getRelatedPosts(slug, 3);
+  const { isAdmin } = useAuth();
+  const [cloudPosts, setCloudPosts] = useState([]);
+  const [loadingCloud, setLoadingCloud] = useState(
+    () => !blogPosts.some((b) => b.slug.toLowerCase() === String(slug || '').toLowerCase())
+  );
 
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [slug]);
+
+  useEffect(() => {
+    let active = true;
+    const loader = isAdmin ? fetchAllAdminBlogPosts : fetchPublishedBlogPosts;
+    loader()
+      .then((posts) => {
+        if (active && Array.isArray(posts)) setCloudPosts(posts);
+      })
+      .catch(() => {
+        // Silent fallback to built-in posts when offline
+      })
+      .finally(() => {
+        if (active) setLoadingCloud(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [isAdmin, slug]);
+
+  const allPosts = useMemo(
+    () => (cloudPosts.length > 0 ? mergeBuiltInAndCloudPosts(cloudPosts) : blogPosts),
+    [cloudPosts]
+  );
+
+  const normalizedSlug = String(slug || '').toLowerCase().trim();
+  const post = allPosts.find((p) => p.slug.toLowerCase() === normalizedSlug);
+
+  const relatedPosts = useMemo(() => {
+    const others = allPosts.filter((p) => p.slug.toLowerCase() !== normalizedSlug);
+    if (!post) return others.slice(0, 3);
+    const sameCat = others.filter((p) => p.categoryId === post.categoryId);
+    const diffCat = others.filter((p) => p.categoryId !== post.categoryId);
+    return [...sameCat, ...diffCat].slice(0, 3);
+  }, [allPosts, normalizedSlug, post]);
+
+  useEffect(() => {
+    if (!post) return;
+    const isBuiltInStatic = blogPosts.some((b) => b.slug.toLowerCase() === normalizedSlug);
+    if (isBuiltInStatic) return;
+    document.title = post.seoTitle || `${post.h1} | HTI Blog`;
+    const descEl = document.head.querySelector('meta[name="description"]');
+    if (descEl && (post.metaDescription || post.excerpt)) {
+      descEl.setAttribute('content', post.metaDescription || post.excerpt);
+    }
+    const robotsEl = document.head.querySelector('meta[name="robots"]');
+    if (robotsEl) {
+      robotsEl.setAttribute(
+        'content',
+        post.status === 'draft'
+          ? 'noindex, nofollow'
+          : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+      );
+    }
+  }, [normalizedSlug, post]);
+
+  if (!post && loadingCloud) {
+    return (
+      <div className="blog-post-page">
+        <div className="bp-shell bp-not-found">
+          <h1>Loading Clinical Article…</h1>
+          <p>Retrieving latest article details from Hair Transplant Institute.</p>
+        </div>
+      </div>
+    );
+  }
 
   if (!post) {
     return (
@@ -92,6 +166,15 @@ const BlogPostPage = () => {
               {post.authorCredentials}) · {post.reviewedBy}
             </span>
           </div>
+
+          {isAdmin && (
+            <p style={{ margin: '12px 0 0' }}>
+              <Link to="/admin/blog" className="bp-related-link">
+                <PenLine size={14} aria-hidden="true" />
+                <span>Manage / Edit in Blog Studio</span>
+              </Link>
+            </p>
+          )}
         </div>
       </header>
 
