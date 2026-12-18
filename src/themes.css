@@ -47,7 +47,16 @@ body,
 .services-hero-band,
 .service-showcase-card,
 .page-back-bar,
-.page-back-btn {
+.page-back-btn,
+.blog-page,
+.blog-hero-band,
+.blog-lead-card,
+.blog-article-card,
+.blog-post-page,
+.bp-header-band,
+.bp-sidebar-card,
+.bp-related-band,
+.bp-related-card {
   transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
 }
 
@@ -877,6 +886,121 @@ body,
   color: #60a5fa;
 }
 
+/* Blog Hub & Article Pages in Dark Mode */
+[data-theme="dark"] .blog-page,
+[data-theme="dark"] .blog-post-page {
+  background-color: #090d16;
+  color: #e2e8f0;
+}
+
+[data-theme="dark"] .blog-hero-band,
+[data-theme="dark"] .bp-header-band,
+[data-theme="dark"] .bp-related-band {
+  background: #0e1424;
+  border-color: rgba(148, 163, 184, 0.14);
+}
+
+[data-theme="dark"] .blog-main-title,
+[data-theme="dark"] .blog-lead-title,
+[data-theme="dark"] .blog-card-title,
+[data-theme="dark"] .blog-directory-strip h2,
+[data-theme="dark"] .bp-title,
+[data-theme="dark"] .bp-takeaways h2,
+[data-theme="dark"] .bp-article-section h2,
+[data-theme="dark"] .bp-subsection h3,
+[data-theme="dark"] .bp-faq-section h2,
+[data-theme="dark"] .bp-faq-item summary,
+[data-theme="dark"] .bp-sidebar-card h2,
+[data-theme="dark"] .bp-related-heading,
+[data-theme="dark"] .bp-related-card h3 {
+  color: #f8fafc;
+}
+
+[data-theme="dark"] .blog-main-lead,
+[data-theme="dark"] .blog-lead-excerpt,
+[data-theme="dark"] .blog-card-excerpt,
+[data-theme="dark"] .blog-byline,
+[data-theme="dark"] .blog-disclaimer-box p,
+[data-theme="dark"] .blog-directory-strip p,
+[data-theme="dark"] .bp-lead,
+[data-theme="dark"] .bp-author-line,
+[data-theme="dark"] .bp-takeaways li,
+[data-theme="dark"] .bp-article-section p,
+[data-theme="dark"] .bp-bullet-list li,
+[data-theme="dark"] .bp-numbered-list li,
+[data-theme="dark"] .bp-faq-item p,
+[data-theme="dark"] .bp-disclaimer p,
+[data-theme="dark"] .bp-sidebar-cta p {
+  color: #cbd5e1;
+}
+
+[data-theme="dark"] .blog-meta-line,
+[data-theme="dark"] .bp-meta-row,
+[data-theme="dark"] .bp-cover-figure figcaption,
+[data-theme="dark"] .blog-breadcrumb,
+[data-theme="dark"] .bp-breadcrumb {
+  color: #94a3b8;
+}
+
+[data-theme="dark"] .blog-eyebrow,
+[data-theme="dark"] .blog-meta-kicker,
+[data-theme="dark"] .blog-read-link,
+[data-theme="dark"] .blog-breadcrumb a,
+[data-theme="dark"] .blog-byline a,
+[data-theme="dark"] .bp-breadcrumb a,
+[data-theme="dark"] .bp-category-text,
+[data-theme="dark"] .bp-author-line a,
+[data-theme="dark"] .bp-author-line svg,
+[data-theme="dark"] .bp-takeaways li svg,
+[data-theme="dark"] .bp-toc-list a,
+[data-theme="dark"] .bp-sidebar-links a,
+[data-theme="dark"] .bp-related-link {
+  color: #60a5fa;
+}
+
+[data-theme="dark"] .blog-search-wrap,
+[data-theme="dark"] .blog-lead-card,
+[data-theme="dark"] .blog-article-card,
+[data-theme="dark"] .blog-empty-state,
+[data-theme="dark"] .blog-directory-strip,
+[data-theme="dark"] .blog-dir-link,
+[data-theme="dark"] .bp-takeaways,
+[data-theme="dark"] .bp-faq-item,
+[data-theme="dark"] .bp-sidebar-card,
+[data-theme="dark"] .bp-related-card {
+  background: #131b2e;
+  border-color: rgba(148, 163, 184, 0.18);
+}
+
+[data-theme="dark"] .blog-dir-link.primary,
+[data-theme="dark"] .bp-cta-btn {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+}
+
+[data-theme="dark"] .blog-disclaimer-box,
+[data-theme="dark"] .bp-disclaimer,
+[data-theme="dark"] .blog-category-tabs,
+[data-theme="dark"] .bp-back-btn {
+  background: #0f172a;
+  border-color: rgba(148, 163, 184, 0.18);
+  color: #e2e8f0;
+}
+
+[data-theme="dark"] .blog-search-input {
+  color: #f8fafc;
+}
+
+[data-theme="dark"] .blog-cat-tab {
+  color: #cbd5e1;
+}
+
+[data-theme="dark"] .blog-cat-tab.active {
+  background: #2563eb;
+  color: #ffffff;
+}
+
 /* ==========================================================================
    THEME 3: WARM CHAMPAGNE SILK & ROYAL GOLD
    ========================================================================== */
@@ -1230,4 +1354,67 @@ body,
 
 [data-theme="champagne"] .page-back-home-link:hover {
   color: #8a5315;
+}
+
+/* Blog Hub & Article Pages in Champagne Theme */
+[data-theme="champagne"] .blog-page {
+  background-color: #f6f1e7;
+}
+
+[data-theme="champagne"] .blog-post-page {
+  background-color: #fbf8f1;
+}
+
+[data-theme="champagne"] .blog-hero-band,
+[data-theme="champagne"] .bp-header-band,
+[data-theme="champagne"] .bp-related-band {
+  background: #efe7d8;
+  border-color: rgba(154, 99, 36, 0.18);
+}
+
+[data-theme="champagne"] .blog-lead-card,
+[data-theme="champagne"] .blog-article-card,
+[data-theme="champagne"] .blog-directory-strip,
+[data-theme="champagne"] .blog-search-wrap,
+[data-theme="champagne"] .bp-takeaways,
+[data-theme="champagne"] .bp-faq-item,
+[data-theme="champagne"] .bp-sidebar-card,
+[data-theme="champagne"] .bp-related-card,
+[data-theme="champagne"] .blog-dir-link {
+  background: #fffdf8;
+  border-color: rgba(154, 99, 36, 0.2);
+}
+
+[data-theme="champagne"] .blog-category-tabs,
+[data-theme="champagne"] .blog-disclaimer-box,
+[data-theme="champagne"] .bp-disclaimer,
+[data-theme="champagne"] .bp-back-btn {
+  background: rgba(154, 99, 36, 0.1);
+  border-color: rgba(154, 99, 36, 0.2);
+}
+
+[data-theme="champagne"] .blog-cat-tab.active,
+[data-theme="champagne"] .blog-dir-link.primary,
+[data-theme="champagne"] .bp-cta-btn {
+  background: #9a6324;
+  color: #ffffff;
+  border-color: #9a6324;
+}
+
+[data-theme="champagne"] .blog-eyebrow,
+[data-theme="champagne"] .blog-meta-kicker,
+[data-theme="champagne"] .blog-read-link,
+[data-theme="champagne"] .blog-breadcrumb a,
+[data-theme="champagne"] .bp-breadcrumb a,
+[data-theme="champagne"] .bp-category-text,
+[data-theme="champagne"] .bp-author-line a,
+[data-theme="champagne"] .bp-toc-list a,
+[data-theme="champagne"] .bp-sidebar-links a,
+[data-theme="champagne"] .bp-related-link,
+[data-theme="champagne"] .blog-dir-link {
+  color: #8a5315;
+}
+
+[data-theme="champagne"] .blog-dir-link.primary {
+  color: #ffffff;
 }

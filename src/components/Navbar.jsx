@@ -24,6 +24,7 @@ const NAV_ITEMS = [
   { to: '/fellowship', label: 'Fellowship' },
   { to: '/gallery', label: 'Gallery' },
   { to: '/videos', label: 'Videos' },
+  { to: '/blog', label: 'Blog' },
   { to: '/location', label: 'Location' },
   { to: '/contact', label: 'Contact' },
 ];
@@ -88,6 +89,9 @@ const Navbar = () => {
     }
     if (itemTo === '/gallery') {
       return normalizedPath === '/gallery' || normalizedPath.startsWith('/patient-details');
+    }
+    if (itemTo === '/blog') {
+      return normalizedPath === '/blog' || normalizedPath.startsWith('/blog/');
     }
     return normalizedPath === itemTo;
   };

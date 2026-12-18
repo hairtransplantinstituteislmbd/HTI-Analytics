@@ -116,6 +116,12 @@ const MenuOverlay = ({ isOpen, onClose, onServiceJump }) => {
                   </Link>
                 </li>
                 <li>
+                  <Link to="/blog" onClick={onClose}>
+                    <span>Blog</span>
+                    <ChevronRight size={16} className="menu-chevron" aria-hidden="true" />
+                  </Link>
+                </li>
+                <li>
                   <Link to="/location" onClick={onClose}>
                     <span>Location</span>
                     <ChevronRight size={16} className="menu-chevron" aria-hidden="true" />

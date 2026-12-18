@@ -66,6 +66,8 @@ const Footer = () => {
         <div className="footer-nav">
           <Link to="/doctors" className="footer-link">Doctors</Link>
           <span aria-hidden="true"> · </span>
+          <Link to="/blog" className="footer-link">Blog</Link>
+          <span aria-hidden="true"> · </span>
           <Link to="/hair-transplant-cost-pakistan" className="footer-link">Hair Transplant Cost</Link>
           <span aria-hidden="true"> · </span>
           <Link to="/privacy-policy" className="footer-link">Privacy Policy</Link>

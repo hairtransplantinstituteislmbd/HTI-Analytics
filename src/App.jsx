@@ -26,6 +26,8 @@ const AboutUs = lazy(() => import('./components/AboutUs'));
 const PrivacyPolicy = lazy(() => import('./components/PrivacyPolicy'));
 const PatientDetails = lazy(() => import('./components/PatientDetails'));
 const HairTransplantCostPage = lazy(() => import('./components/HairTransplantCostPage'));
+const BlogPage = lazy(() => import('./components/BlogPage'));
+const BlogPostPage = lazy(() => import('./components/BlogPostPage'));
 const NotFound = lazy(() => import('./components/NotFound'));
 
 function App() {
@@ -54,6 +56,8 @@ function App() {
         <Route path="/gallery" element={<Gallery />} />
         <Route path="/patient-details/:patientId" element={<PatientDetails />} />
         <Route path="/hair-transplant-cost-pakistan" element={<HairTransplantCostPage />} />
+        <Route path="/blog" element={<BlogPage />} />
+        <Route path="/blog/:slug" element={<BlogPostPage />} />
 
         {/* Legacy / short slug canonical redirects */}
         <Route path="/home" element={<Navigate to="/" replace />} />
@@ -169,6 +173,8 @@ function App() {
         <Route path="/peshawar" element={<Navigate to="/location" replace />} />
         <Route path="/ishrs-fellowship" element={<Navigate to="/fellowship" replace />} />
         <Route path="/fellowship-training" element={<Navigate to="/fellowship" replace />} />
+        <Route path="/articles" element={<Navigate to="/blog" replace />} />
+        <Route path="/news" element={<Navigate to="/blog" replace />} />
         <Route path="/privacy" element={<Navigate to="/privacy-policy" replace />} />
         <Route path="/terms" element={<Navigate to="/privacy-policy" replace />} />
 

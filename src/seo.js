@@ -8,6 +8,7 @@
 import { servicesData } from './servicesData';
 import { doctors } from './doctorsData';
 import { patientDetailsData } from './patientDetailsData';
+import { blogPosts } from './blogData';
 
 export const SITE_URL = 'https://hti.com.pk';
 export const SITE_NAME = 'Hair Transplant Institute (HTI)';
@@ -140,6 +141,12 @@ const STATIC_PAGES = {
       'How much does a hair transplant cost in Pakistan? See what decides the price, FUE vs DHI vs FUT, and how to get your quote from Dr. Humayun in Islamabad.',
     crumb: 'Hair Transplant Cost',
   },
+  '/blog': {
+    title: 'Hair Transplant Blog & Patient Guides | HTI Islamabad',
+    description:
+      'Surgeon-reviewed hair transplant guides from HTI Islamabad & Peshawar covering FUE, FUT, recovery timelines, beard restoration, PRP, and cost factors.',
+    crumb: 'Blog',
+  },
 };
 
 // ---------- helpers ----------
@@ -202,6 +209,9 @@ export function listRoutes() {
   );
   Object.keys(patientDetailsData).forEach((id) =>
     routes.push({ path: `/patient-details/${id}`, inSitemap: true, priority: '0.6' })
+  );
+  blogPosts.forEach((post) =>
+    routes.push({ path: `/blog/${post.slug}`, inSitemap: true, priority: '0.7' })
   );
   return routes;
 }
@@ -288,6 +298,21 @@ export function getSeo(pathname) {
           description: page.description,
           url: SITE_URL + path,
           provider: { '@type': 'MedicalClinic', name: SITE_NAME, url: SITE_URL + '/' },
+        },
+        '/blog': {
+          '@context': 'https://schema.org',
+          '@type': 'Blog',
+          name: page.title,
+          description: page.description,
+          url: SITE_URL + path,
+          publisher: { '@type': 'MedicalClinic', name: SITE_NAME, url: SITE_URL + '/' },
+          blogPost: blogPosts.map((post) => ({
+            '@type': 'BlogPosting',
+            headline: post.h1,
+            url: `${SITE_URL}/blog/${post.slug}`,
+            datePublished: post.publishedAt,
+            dateModified: post.updatedAt || post.publishedAt,
+          })),
         },
       };
       jsonLd = extraSchemas[path] ? [crumbs, extraSchemas[path]] : crumbs;
@@ -412,6 +437,49 @@ export function getSeo(pathname) {
           url: SITE_URL + path,
           about: p.procedure || 'Hair Transplant Restoration',
           publisher: { '@type': 'MedicalClinic', name: SITE_NAME, url: SITE_URL + '/' },
+        },
+      ];
+    }
+  }
+
+  if (!page && (m = path.match(/^\/blog\/([^/]+)$/))) {
+    const post = blogPosts.find((b) => b.slug.toLowerCase() === m[1]);
+    if (post) {
+      page = {
+        title: post.seoTitle || withSuffix(post.h1, ' | HTI Blog'),
+        description: trim(post.metaDescription || post.excerpt, 158),
+        ogType: 'article',
+      };
+      jsonLd = [
+        breadcrumb([
+          { name: 'Home', path: '/' },
+          { name: 'Blog', path: '/blog' },
+          { name: post.categoryLabel, path },
+        ]),
+        {
+          '@context': 'https://schema.org',
+          '@type': 'BlogPosting',
+          headline: post.h1,
+          description: page.description,
+          url: SITE_URL + path,
+          datePublished: post.publishedAt,
+          dateModified: post.updatedAt || post.publishedAt,
+          articleSection: post.categoryLabel,
+          mainEntityOfPage: {
+            '@type': 'WebPage',
+            '@id': SITE_URL + path,
+          },
+          image: `${SITE_URL}/hti-preview.jpg`,
+          author: {
+            '@type': 'Physician',
+            name: post.authorName,
+            url: `${SITE_URL}/doctor/${post.authorId}`,
+          },
+          publisher: {
+            '@type': 'MedicalClinic',
+            name: SITE_NAME,
+            url: SITE_URL + '/',
+          },
         },
       ];
     }
