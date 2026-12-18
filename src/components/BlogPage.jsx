@@ -298,9 +298,11 @@ const BlogPage = () => {
               </p>
             </div>
             <div className="blog-directory-links">
+              <Link to="/videos" className="blog-dir-link">Clinical Videos</Link>
               <Link to="/services" className="blog-dir-link">FUE &amp; FUT Services</Link>
               <Link to="/gallery" className="blog-dir-link">Results Gallery</Link>
               <Link to="/hair-transplant-cost-pakistan" className="blog-dir-link">Cost Guide</Link>
+              <Link to="/fellowship" className="blog-dir-link">ISHRS Fellowship</Link>
               <Link to="/doctors" className="blog-dir-link">Meet Our Doctors</Link>
               <Link to="/contact" className="blog-dir-link primary">
                 <CalendarCheck size={15} aria-hidden="true" />

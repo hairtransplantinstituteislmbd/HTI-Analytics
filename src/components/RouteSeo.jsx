@@ -42,8 +42,11 @@ export default function RouteSeo() {
     setMeta('property', 'og:title', seo.title);
     setMeta('property', 'og:description', seo.description);
     setMeta('property', 'og:url', seo.canonical || window.location.href);
+    setMeta('property', 'og:image', seo.ogImage || 'https://hti.com.pk/hti-preview.jpg');
+    setMeta('property', 'og:image:alt', seo.ogImageAlt || seo.title);
     setMeta('name', 'twitter:title', seo.title);
     setMeta('name', 'twitter:description', seo.description);
+    setMeta('name', 'twitter:image', seo.ogImage || 'https://hti.com.pk/hti-preview.jpg');
     setCanonical(seo.canonical);
 
     // Initial page load is already tracked by index.html snippets; track every subsequent SPA navigation
@@ -65,7 +68,17 @@ export default function RouteSeo() {
         page_path: pathname + search,
       });
     }
-  }, [pathname, search, seo.title, seo.description, seo.robots, seo.canonical, seo.ogType]);
+  }, [
+    pathname,
+    search,
+    seo.title,
+    seo.description,
+    seo.robots,
+    seo.canonical,
+    seo.ogType,
+    seo.ogImage,
+    seo.ogImageAlt,
+  ]);
 
   if (!seo.jsonLd) return null;
   return (

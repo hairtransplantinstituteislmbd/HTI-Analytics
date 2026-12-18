@@ -8,10 +8,18 @@
 import { servicesData } from './servicesData';
 import { doctors } from './doctorsData';
 import { patientDetailsData } from './patientDetailsData';
-import { blogPosts } from './blogData';
+import { blogPosts, resolveBlogCoverImage } from './blogData';
+import {
+  VIDEO_CATEGORIES,
+  clinicVideos,
+  getYoutubeEmbedUrl,
+  getYoutubeThumbnail,
+  getYoutubeWatchUrl,
+} from './videosData';
 
 export const SITE_URL = 'https://hti.com.pk';
 export const SITE_NAME = 'Hair Transplant Institute (HTI)';
+const DEFAULT_OG_IMAGE = `${SITE_URL}/hti-preview.jpg`;
 
 export const COST_PAGE_PATH = '/hair-transplant-cost-pakistan';
 
@@ -175,6 +183,12 @@ function withSuffix(title, suffix, max = 62) {
   return (title + suffix).length <= max ? title + suffix : title;
 }
 
+function toAbsoluteUrl(assetUrl) {
+  if (!assetUrl) return DEFAULT_OG_IMAGE;
+  if (/^https?:\/\//i.test(assetUrl)) return assetUrl;
+  return `${SITE_URL}${assetUrl.startsWith('/') ? assetUrl : `/${assetUrl}`}`;
+}
+
 function breadcrumb(items) {
   return {
     '@context': 'https://schema.org',
@@ -203,11 +217,16 @@ export function listRoutes() {
     priority:
       path === '/'
         ? '1.0'
-        : path === COST_PAGE_PATH || path === '/doctors'
+        : path === COST_PAGE_PATH ||
+            path === '/doctors' ||
+            path === '/services' ||
+            path === '/fellowship'
           ? '0.9'
-          : path === '/privacy-policy'
-            ? '0.3'
-            : '0.7',
+          : path === '/blog' || path === '/videos' || path === '/gallery'
+            ? '0.8'
+            : path === '/privacy-policy'
+              ? '0.3'
+              : '0.7',
   }));
   servicesData.forEach((s) =>
     routes.push({ path: `/service/${s.id}`, inSitemap: true, priority: '0.8' })
@@ -219,7 +238,10 @@ export function listRoutes() {
     routes.push({ path: `/patient-details/${id}`, inSitemap: true, priority: '0.6' })
   );
   blogPosts.forEach((post) =>
-    routes.push({ path: `/blog/${post.slug}`, inSitemap: true, priority: '0.7' })
+    routes.push({ path: `/blog/${post.slug}`, inSitemap: true, priority: '0.8' })
+  );
+  clinicVideos.forEach((video) =>
+    routes.push({ path: `/videos/${video.slug}`, inSitemap: true, priority: '0.8' })
   );
   return routes;
 }
@@ -228,6 +250,8 @@ export const NOT_FOUND_SEO = {
   title: 'Page Not Found | Hair Transplant Institute Islamabad',
   description: 'This page could not be found. Visit the Hair Transplant Institute homepage.',
   canonical: null,
+  ogImage: DEFAULT_OG_IMAGE,
+  ogImageAlt: SITE_NAME,
   robots: 'noindex, follow',
   jsonLd: null,
 };
@@ -260,6 +284,29 @@ export function getSeo(pathname) {
           description: page.description,
           url: SITE_URL + path,
           isPartOf: { '@type': 'WebSite', name: SITE_NAME, url: SITE_URL + '/' },
+          mainEntity: {
+            '@type': 'ItemList',
+            itemListElement: clinicVideos.map((vid, idx) => ({
+              '@type': 'ListItem',
+              position: idx + 1,
+              url: `${SITE_URL}/videos/${vid.slug}`,
+              item: {
+                '@type': 'VideoObject',
+                name: vid.title,
+                description: trim(vid.metaDescription || vid.desc, 160),
+                thumbnailUrl: [getYoutubeThumbnail(vid.youtubeId)],
+                uploadDate: vid.uploadDate,
+                embedUrl: getYoutubeEmbedUrl(vid.youtubeId, false),
+                contentUrl: getYoutubeWatchUrl(vid.youtubeId),
+                ...(vid.isoDuration ? { duration: vid.isoDuration } : {}),
+                publisher: {
+                  '@type': 'MedicalClinic',
+                  name: SITE_NAME,
+                  url: SITE_URL + '/',
+                },
+              },
+            })),
+          },
         },
         '/contact': {
           '@context': 'https://schema.org',
@@ -453,12 +500,17 @@ export function getSeo(pathname) {
   if (!page && (m = path.match(/^\/blog\/([^/]+)$/))) {
     const post = blogPosts.find((b) => b.slug.toLowerCase() === m[1]);
     if (post) {
+      const coverUrl = toAbsoluteUrl(
+        post.coverImage || resolveBlogCoverImage(post.coverPreset, post.coverUrl)
+      );
       page = {
         title: post.seoTitle || withSuffix(post.h1, ' | HTI Blog'),
         description: trim(post.metaDescription || post.excerpt, 158),
         ogType: 'article',
+        ogImage: coverUrl,
+        ogImageAlt: post.coverAlt || post.h1,
       };
-      jsonLd = [
+      const blogSchemas = [
         breadcrumb([
           { name: 'Home', path: '/' },
           { name: 'Blog', path: '/blog' },
@@ -477,7 +529,7 @@ export function getSeo(pathname) {
             '@type': 'WebPage',
             '@id': SITE_URL + path,
           },
-          image: `${SITE_URL}/hti-preview.jpg`,
+          image: coverUrl,
           author: {
             '@type': 'Physician',
             name: post.authorName,
@@ -487,6 +539,71 @@ export function getSeo(pathname) {
             '@type': 'MedicalClinic',
             name: SITE_NAME,
             url: SITE_URL + '/',
+          },
+        },
+      ];
+      if (Array.isArray(post.faq) && post.faq.length > 0) {
+        blogSchemas.push({
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: post.faq.map((item) => ({
+            '@type': 'Question',
+            name: item.q,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: item.a,
+            },
+          })),
+        });
+      }
+      jsonLd = blogSchemas;
+    }
+  }
+
+  if (!page && (m = path.match(/^\/videos\/([^/]+)$/))) {
+    const video = clinicVideos.find((v) => v.slug.toLowerCase() === m[1]);
+    if (video) {
+      const catLabel =
+        VIDEO_CATEGORIES.find((c) => c.id === video.category)?.label || 'Clinic Videos';
+      const thumbUrl = getYoutubeThumbnail(video.youtubeId);
+      page = {
+        title: video.seoTitle || withSuffix(video.title, ' | HTI Video'),
+        description: trim(video.metaDescription || video.desc, 158),
+        ogType: 'video.other',
+        ogImage: thumbUrl,
+        ogImageAlt: video.title,
+      };
+      jsonLd = [
+        breadcrumb([
+          { name: 'Home', path: '/' },
+          { name: 'Videos', path: '/videos' },
+          { name: catLabel, path },
+        ]),
+        {
+          '@context': 'https://schema.org',
+          '@type': 'VideoObject',
+          name: video.title,
+          description: page.description,
+          thumbnailUrl: [thumbUrl],
+          uploadDate: video.uploadDate,
+          embedUrl: getYoutubeEmbedUrl(video.youtubeId, false),
+          contentUrl: getYoutubeWatchUrl(video.youtubeId),
+          ...(video.isoDuration ? { duration: video.isoDuration } : {}),
+          ...(Array.isArray(video.topics) && video.topics.length > 0
+            ? { keywords: video.topics.join(', ') }
+            : {}),
+          publisher: {
+            '@type': 'MedicalClinic',
+            name: SITE_NAME,
+            url: SITE_URL + '/',
+            logo: {
+              '@type': 'ImageObject',
+              url: DEFAULT_OG_IMAGE,
+            },
+          },
+          potentialAction: {
+            '@type': 'WatchAction',
+            target: SITE_URL + path,
           },
         },
       ];
@@ -500,6 +617,8 @@ export function getSeo(pathname) {
     description: page.description,
     canonical: page.canonical === null ? null : SITE_URL + (path === '/' ? '/' : path),
     ogType: page.ogType || 'website',
+    ogImage: page.ogImage || DEFAULT_OG_IMAGE,
+    ogImageAlt: page.ogImageAlt || page.title,
     robots:
       page.robots ||
       'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',

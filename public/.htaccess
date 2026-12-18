@@ -56,6 +56,7 @@ DirectorySlash Off
   RewriteRule ^patient-details/shahid/?$ /patient-details/newpat-4 [NC,R=301,L]
   RewriteRule ^patient-details/(newpat-2|newpat-5)/?$ /gallery [NC,R=301,L]
   RewriteRule ^(cost|pricing|price|hair-transplant-cost|hair-transplant-price|hair-transplant-cost-islamabad)/?$ /hair-transplant-cost-pakistan [NC,R=301,L]
+  RewriteRule ^video/(.+)/?$ /videos/$1 [NC,R=301,L]
   RewriteRule ^video/?$ /videos [NC,R=301,L]
   RewriteRule ^(locations|islamabad|peshawar)/?$ /location [NC,R=301,L]
   RewriteRule ^(ishrs-fellowship|fellowship-training)/?$ /fellowship [NC,R=301,L]

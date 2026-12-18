@@ -11,7 +11,16 @@ const dist = path.join(root, 'dist');
 const serverDir = path.join(root, 'dist-server');
 const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
 
-const { render, getSeo, listRoutes, NOT_FOUND_SEO, SITE_URL } = await import(
+const {
+  render,
+  getSeo,
+  listRoutes,
+  NOT_FOUND_SEO,
+  SITE_URL,
+  clinicVideos,
+  getYoutubeThumbnail,
+  getYoutubeEmbedUrl,
+} = await import(
   pathToFileURL(path.join(serverDir, 'entry-server.js')).href
 );
 
@@ -46,8 +55,11 @@ async function buildPage(url, seo) {
   html = swap(html, /<meta property="og:title"[^>]*>/, `<meta property="og:title" content="${esc(seo.title)}" />`, 'og:title');
   html = swap(html, /<meta property="og:description"[^>]*>/, `<meta property="og:description" content="${esc(seo.description)}" />`, 'og:description');
   html = swap(html, /<meta property="og:url"[^>]*>/, `<meta property="og:url" content="${esc(seo.canonical || SITE_URL + '/')}" />`, 'og:url');
+  html = swap(html, /<meta property="og:image"[^>]*>/, `<meta property="og:image" content="${esc(seo.ogImage || SITE_URL + '/hti-preview.jpg')}" />`, 'og:image');
+  html = swap(html, /<meta property="og:image:alt"[^>]*>/, `<meta property="og:image:alt" content="${esc(seo.ogImageAlt || seo.title)}" />`, 'og:image:alt');
   html = swap(html, /<meta name="twitter:title"[^>]*>/, `<meta name="twitter:title" content="${esc(seo.title)}" />`, 'twitter:title');
   html = swap(html, /<meta name="twitter:description"[^>]*>/, `<meta name="twitter:description" content="${esc(seo.description)}" />`, 'twitter:description');
+  html = swap(html, /<meta name="twitter:image"[^>]*>/, `<meta name="twitter:image" content="${esc(seo.ogImage || SITE_URL + '/hti-preview.jpg')}" />`, 'twitter:image');
   if (!seo.canonical) {
     html = html
       .replace(/<!-- Google Analytics \(GA4\) -->[\s\S]*?gtag\('config',[\s\S]*?<\/script>\s*/g, '')
@@ -88,5 +100,34 @@ write(
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`
 );
 console.log('wrote sitemap.xml with', routes.filter((r) => r.inSitemap).length, 'urls');
+
+// video-sitemap.xml for Google Video Search indexing
+const videoEntries = clinicVideos
+  .map((vid) => {
+    const pageUrl = `${SITE_URL}/videos/${vid.slug}`;
+    const thumb = getYoutubeThumbnail(vid.youtubeId);
+    const embed = getYoutubeEmbedUrl(vid.youtubeId, false);
+    const pubDate = vid.uploadDate || `${today}T00:00:00+05:00`;
+    return [
+      '  <url>',
+      `    <loc>${esc(pageUrl)}</loc>`,
+      '    <video:video>',
+      `      <video:thumbnail_loc>${esc(thumb)}</video:thumbnail_loc>`,
+      `      <video:title>${esc(vid.title)}</video:title>`,
+      `      <video:description>${esc(vid.metaDescription || vid.desc)}</video:description>`,
+      `      <video:player_loc allow_embed="yes">${esc(embed)}</video:player_loc>`,
+      `      <video:publication_date>${esc(pubDate)}</video:publication_date>`,
+      '      <video:family_friendly>yes</video:family_friendly>',
+      '    </video:video>',
+      '  </url>',
+    ].join('\n');
+  })
+  .join('\n');
+
+write(
+  path.join(dist, 'video-sitemap.xml'),
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">\n${videoEntries}\n</urlset>\n`
+);
+console.log('wrote video-sitemap.xml with', clinicVideos.length, 'videos');
 
 fs.rmSync(serverDir, { recursive: true, force: true });

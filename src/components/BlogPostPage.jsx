@@ -7,12 +7,17 @@ import {
   CheckCircle2,
   ChevronRight,
   PenLine,
+  Play,
   Stethoscope,
 } from 'lucide-react';
 import {
   MEDICAL_DISCLAIMER,
   blogPosts,
 } from '../blogData';
+import {
+  getRelatedVideosForPost,
+  getYoutubeThumbnail,
+} from '../videosData';
 import {
   fetchAllAdminBlogPosts,
   fetchPublishedBlogPosts,
@@ -77,24 +82,62 @@ const BlogPostPage = () => {
     return [...sameCat, ...diffCat].slice(0, 3);
   }, [allPosts, normalizedSlug, post]);
 
+  const relatedVideos = useMemo(
+    () => (post ? getRelatedVideosForPost(post, 3) : []),
+    [post]
+  );
+
   useEffect(() => {
     if (!post) return;
     const isBuiltInStatic = blogPosts.some((b) => b.slug.toLowerCase() === normalizedSlug);
     if (isBuiltInStatic) return;
-    document.title = post.seoTitle || `${post.h1} | HTI Blog`;
-    const descEl = document.head.querySelector('meta[name="description"]');
-    if (descEl && (post.metaDescription || post.excerpt)) {
-      descEl.setAttribute('content', post.metaDescription || post.excerpt);
+
+    const setMetaTag = (attr, key, val) => {
+      if (!val) return;
+      let el = document.head.querySelector(`meta[${attr}="${key}"]`);
+      if (!el) {
+        el = document.createElement('meta');
+        el.setAttribute(attr, key);
+        document.head.appendChild(el);
+      }
+      el.setAttribute('content', val);
+    };
+
+    const pageTitle = post.seoTitle || `${post.h1} | HTI Blog`;
+    const pageDesc = post.metaDescription || post.excerpt || '';
+    const pageUrl = `https://hti.com.pk/blog/${post.slug}`;
+    const rawImg = post.coverImage || '';
+    const pageImg = rawImg.startsWith('http')
+      ? rawImg
+      : rawImg.startsWith('/')
+        ? `https://hti.com.pk${rawImg}`
+        : 'https://hti.com.pk/hti-preview.jpg';
+
+    document.title = pageTitle;
+    setMetaTag('name', 'description', pageDesc);
+    setMetaTag(
+      'name',
+      'robots',
+      post.status === 'draft'
+        ? 'noindex, nofollow'
+        : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+    );
+    setMetaTag('property', 'og:type', 'article');
+    setMetaTag('property', 'og:title', pageTitle);
+    setMetaTag('property', 'og:description', pageDesc);
+    setMetaTag('property', 'og:url', pageUrl);
+    setMetaTag('property', 'og:image', pageImg);
+    setMetaTag('property', 'og:image:alt', post.coverAlt || post.h1);
+    setMetaTag('name', 'twitter:title', pageTitle);
+    setMetaTag('name', 'twitter:description', pageDesc);
+    setMetaTag('name', 'twitter:image', pageImg);
+    let canonicalEl = document.head.querySelector('link[rel="canonical"]');
+    if (!canonicalEl) {
+      canonicalEl = document.createElement('link');
+      canonicalEl.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonicalEl);
     }
-    const robotsEl = document.head.querySelector('meta[name="robots"]');
-    if (robotsEl) {
-      robotsEl.setAttribute(
-        'content',
-        post.status === 'draft'
-          ? 'noindex, nofollow'
-          : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
-      );
-    }
+    canonicalEl.setAttribute('href', pageUrl);
   }, [normalizedSlug, post]);
 
   if (!post && loadingCloud) {
@@ -325,6 +368,60 @@ const BlogPostPage = () => {
           </div>
         </aside>
       </div>
+
+      {relatedVideos.length > 0 && (
+        <section className="bp-videos-band" aria-label="Suggested clinical videos">
+          <div className="bp-shell">
+            <div className="bp-videos-head">
+              <div>
+                <h2 className="bp-related-heading">Suggested Clinical Videos</h2>
+                <p className="bp-videos-sub">
+                  Watch surgeon talks, patient stories, and procedure breakdowns related to this article.
+                </p>
+              </div>
+              <Link to="/videos" className="bp-related-link">
+                <span>Browse All Videos</span>
+                <ArrowRight size={14} aria-hidden="true" />
+              </Link>
+            </div>
+
+            <div className="bp-related-grid">
+              {relatedVideos.map((vid) => (
+                <Link
+                  key={vid.id}
+                  to={`/videos/${vid.slug}`}
+                  className="bp-video-card"
+                  aria-label={`Watch video: ${vid.title}`}
+                >
+                  <div className="bp-video-thumb">
+                    <img
+                      src={getYoutubeThumbnail(vid.youtubeId)}
+                      alt={vid.title}
+                      width={480}
+                      height={360}
+                      loading="lazy"
+                      decoding="async"
+                      referrerPolicy="no-referrer"
+                    />
+                    <div className="bp-video-scrim" aria-hidden="true" />
+                    <div className="bp-video-play" aria-hidden="true">
+                      <Play size={18} fill="currentColor" />
+                    </div>
+                    {vid.duration && (
+                      <span className="bp-video-duration">{vid.duration}</span>
+                    )}
+                  </div>
+                  <h3>{vid.title}</h3>
+                  <span className="bp-video-cta">
+                    <span>Watch Video Page</span>
+                    <ArrowRight size={14} aria-hidden="true" />
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {relatedPosts.length > 0 && (
         <section className="bp-related-band" aria-label="More HTI articles">

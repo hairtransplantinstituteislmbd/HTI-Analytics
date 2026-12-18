@@ -23,6 +23,7 @@ const Fellowship = lazy(() => import('./components/Fellowship'));
 const ServiceDetail = lazy(() => import('./components/ServiceDetail'));
 const ServicesPage = lazy(() => import('./components/ServicesPage'));
 const VideoPage = lazy(() => import('./components/VideoPage'));
+const VideoDetailPage = lazy(() => import('./components/VideoDetailPage'));
 const AboutUs = lazy(() => import('./components/AboutUs'));
 const PrivacyPolicy = lazy(() => import('./components/PrivacyPolicy'));
 const PatientDetails = lazy(() => import('./components/PatientDetails'));
@@ -53,6 +54,7 @@ function App() {
         <Route path="/service/:id" element={<ServiceDetail />} />
         <Route path="/fellowship" element={<Fellowship />} />
         <Route path="/videos" element={<VideoPage />} />
+        <Route path="/videos/:slug" element={<VideoDetailPage />} />
         <Route path="/contact" element={<ContactForm />} />
         <Route path="/location" element={<LocationSection />} />
         <Route path="/about-us" element={<AboutUs />} />

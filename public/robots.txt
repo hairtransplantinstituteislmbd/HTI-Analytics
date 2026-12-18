@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://hti.com.pk/sitemap.xml
+Sitemap: https://hti.com.pk/video-sitemap.xml

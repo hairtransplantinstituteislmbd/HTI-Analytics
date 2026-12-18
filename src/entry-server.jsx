@@ -35,3 +35,4 @@ export function render(url) {
 }
 
 export { getSeo, listRoutes, NOT_FOUND_SEO, SITE_URL } from './seo.js';
+export { clinicVideos, getYoutubeThumbnail, getYoutubeEmbedUrl } from './videosData.js';
