@@ -11,21 +11,39 @@ function formatSheetDate(date = new Date()) {
   return `${date.getMonth() + 1}/${date.getDate()}/${date.getFullYear()}`;
 }
 
+function trackGaEvent(eventName, params = {}) {
+  if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
+    window.gtag('event', eventName, params);
+  }
+}
+
 const ContactForm = () => {
   const [status, setStatus] = useState({ type: '', text: '' });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const formRef = useRef(null);
+  const hasTrackedContactViewRef = useRef(false);
   const { pathname } = useLocation();
 
   const GOOGLE_SCRIPT_URL =
     import.meta.env.VITE_GOOGLE_SCRIPT_URL || DEFAULT_GOOGLE_SCRIPT_URL;
-  const isContactPage = pathname.replace(/\/$/, '') === '/contact';
+  const normalizedPath = pathname.replace(/\/$/, '') || '/';
+  const isContactPage = normalizedPath === '/contact';
 
   useEffect(() => {
     if (isContactPage) {
       window.scrollTo(0, 0);
+      if (!hasTrackedContactViewRef.current) {
+        hasTrackedContactViewRef.current = true;
+        trackGaEvent('contact_form_view', {
+          form_name: 'consultation_contact_form',
+          form_location: 'contact_page',
+          page_path: normalizedPath,
+        });
+      }
+    } else {
+      hasTrackedContactViewRef.current = false;
     }
-  }, [isContactPage]);
+  }, [isContactPage, normalizedPath]);
 
   const buildPayload = (formEl) => {
     const raw = new FormData(formEl);
@@ -41,6 +59,22 @@ const ContactForm = () => {
     params.append('sms_consent', formEl.sms_consent?.checked ? 'Yes' : 'No');
     params.append('email_consent', formEl.email_consent?.checked ? 'Yes' : 'No');
     return params;
+  };
+
+  const trackSendMessageSuccess = (params, deliveryMode) => {
+    const eventParams = {
+      form_name: 'consultation_contact_form',
+      form_location: isContactPage ? 'contact_page' : 'embedded_footer',
+      page_path: normalizedPath,
+      method: 'contact_form',
+      delivery_mode: deliveryMode,
+      sms_consent: params.get('sms_consent') === 'Yes' ? 'yes' : 'no',
+      email_consent: params.get('email_consent') === 'Yes' ? 'yes' : 'no',
+    };
+    // Custom event matching the "Send Message" action for easy viewing in GA4 Events
+    trackGaEvent('contact_form_send_message', eventParams);
+    // Standard GA4 recommended conversion/key event for lead reporting & funnels
+    trackGaEvent('generate_lead', eventParams);
   };
 
   const handleSubmit = async (e) => {
@@ -73,10 +107,17 @@ const ContactForm = () => {
           type: 'success',
           text: 'Success! Your consultation request has been sent.',
         });
+        trackSendMessageSuccess(params, 'cors');
         formEl.reset();
         return;
       }
 
+      trackGaEvent('contact_form_send_error', {
+        form_name: 'consultation_contact_form',
+        form_location: isContactPage ? 'contact_page' : 'embedded_footer',
+        page_path: normalizedPath,
+        reason: 'unconfirmed_response',
+      });
       setStatus({
         type: 'error',
         text: 'Could not confirm submission. Please try again or message us on WhatsApp.',
@@ -92,8 +133,15 @@ const ContactForm = () => {
           type: 'success',
           text: 'Success! Your consultation request has been sent.',
         });
+        trackSendMessageSuccess(params, 'no_cors_fallback');
         formEl.reset();
       } catch {
+        trackGaEvent('contact_form_send_error', {
+          form_name: 'consultation_contact_form',
+          form_location: isContactPage ? 'contact_page' : 'embedded_footer',
+          page_path: normalizedPath,
+          reason: 'network_error',
+        });
         setStatus({
           type: 'error',
           text: 'Network error while sending. Please try again or reach us on WhatsApp.',

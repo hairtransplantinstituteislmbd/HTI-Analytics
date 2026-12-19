@@ -252,7 +252,16 @@ const Navbar = () => {
 
           <Link
             to="/contact"
-            onClick={handleLinkClick}
+            onClick={() => {
+              if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
+                window.gtag('event', 'get_consultation_click', {
+                  link_location: 'navbar',
+                  destination_path: '/contact',
+                  source_page: normalizedPath,
+                });
+              }
+              handleLinkClick();
+            }}
             className="lets-talk-btn"
             aria-label="Open consultation request form"
           >
