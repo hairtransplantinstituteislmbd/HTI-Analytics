@@ -42,8 +42,13 @@ import ShahidBefore from './Images/newpat4aft.webp';
 import ShahidAfter from './Images/newpat4bef.webp';
 import RanaBefore from './Images/RanaNaveedBefore.webp';
 import RanaAfter from './Images/RanaNaveedAfter.webp';
+import NewPat3Before from './Images/newpat3bef.webp';
+import NewPat3After from './Images/newpat3aft.webp';
+import NewPat6Before from './Images/newpat6bef.webp';
+import NewPat6After from './Images/newpat6aft.webp';
 
 export const CLINICAL_RESULTS_CASES = [
+  // ================= FUE (Exact Gallery Tag: FUE) =================
   {
     id: 'zaeem-ahmed',
     patientName: 'Zaeem Ahmed',
@@ -54,7 +59,7 @@ export const CLINICAL_RESULTS_CASES = [
     before: ZaeemBefore,
     after: ZaeemAfter,
     detailLink: '/patient-details/zaeem-ahmed',
-    serviceIds: ['follicular-unit-extraction', 'long-hair-fue'],
+    serviceIds: ['follicular-unit-extraction'],
   },
   {
     id: 'masab-anwar',
@@ -66,7 +71,7 @@ export const CLINICAL_RESULTS_CASES = [
     before: MasabBefore,
     after: MasabAfter,
     detailLink: '/patient-details/masab-anwar',
-    serviceIds: ['follicular-unit-extraction', 'body-hair-fue'],
+    serviceIds: ['follicular-unit-extraction'],
   },
   {
     id: 'rashid-janjua',
@@ -78,7 +83,7 @@ export const CLINICAL_RESULTS_CASES = [
     before: RashidBefore,
     after: RashidAfter,
     detailLink: '/patient-details/rashid-janjua',
-    serviceIds: ['follicular-unit-extraction', 'corrective-hair-transplant'],
+    serviceIds: ['follicular-unit-extraction'],
   },
   {
     id: 'zain-ul-abdin',
@@ -90,7 +95,7 @@ export const CLINICAL_RESULTS_CASES = [
     before: ZainBefore,
     after: ZainAfter,
     detailLink: '/patient-details/zain-ul-abdin',
-    serviceIds: ['follicular-unit-extraction', 'long-hair-fue'],
+    serviceIds: ['follicular-unit-extraction'],
   },
   {
     id: 'zubair',
@@ -105,6 +110,18 @@ export const CLINICAL_RESULTS_CASES = [
     serviceIds: ['follicular-unit-extraction'],
   },
   {
+    id: 'newpat-3',
+    patientName: 'Tariq Mehmood',
+    title: 'Frontal & Midscalp FUE Density Case',
+    procedureTag: 'FUE',
+    graftCount: 'Single-Session FUE',
+    summary: 'Single-session FUE hair restoration demonstrating natural frontal hairline reconstruction and midscalp coverage.',
+    before: NewPat3Before,
+    after: NewPat3After,
+    detailLink: '/patient-details/newpat-3',
+    serviceIds: ['follicular-unit-extraction'],
+  },
+  {
     id: 'shahid',
     patientName: 'Shahid',
     title: 'Comprehensive Hairline & Top Coverage (FUE)',
@@ -114,31 +131,33 @@ export const CLINICAL_RESULTS_CASES = [
     before: ShahidBefore,
     after: ShahidAfter,
     detailLink: '/patient-details/newpat-4',
-    serviceIds: ['follicular-unit-extraction', 'prp-prf'],
+    serviceIds: ['follicular-unit-extraction'],
   },
   {
-    id: 'zeeshan-irfan-fut',
-    patientName: 'Zeeshan Irfan',
-    title: 'Linear Strip Excision (FUT) Transformation',
-    procedureTag: 'FUT',
-    graftCount: 'High-Yield FUT',
-    summary: 'High-density Linear Strip (FUT) hair restoration yielding maximal follicular survival across thin zones.',
-    before: ZeeshanBefore,
-    after: ZeeshanAfter,
-    detailLink: '/patient-details/zeeshan-irfan-fut',
-    serviceIds: ['linear-strip-excision-fut'],
+    id: 'newpat-6',
+    patientName: 'Kamran Siddiqui',
+    title: 'Hairline & Vertex FUE Transformation',
+    procedureTag: 'FUE',
+    graftCount: 'Targeted FUE Session',
+    summary: 'Minimally invasive FUE graft implantation focused on natural feathering along the frontal hairline.',
+    before: NewPat6Before,
+    after: NewPat6After,
+    detailLink: '/patient-details/newpat-6',
+    serviceIds: ['follicular-unit-extraction'],
   },
+
+  // ================= FUT (Exact Gallery Tag: FUT) =================
   {
     id: 'wajahat-ch',
     patientName: 'Ch. Wajahat',
-    title: 'Tempro-Frontal Dense-Pack Restoration',
+    title: 'Tempro-Frontal Restoration',
     procedureTag: 'FUT',
     graftCount: '3,571 Grafts',
     summary: '3,571-graft surgical restoration refining the frontotemporal angle and lowering a high hairline.',
     before: WajahatBefore,
     after: WajahatAfter,
     detailLink: '/patient-details/wajahat-ch',
-    serviceIds: ['linear-strip-excision-fut', 'corrective-hair-transplant'],
+    serviceIds: ['linear-strip-excision-fut'],
   },
   {
     id: 'abdullah',
@@ -153,6 +172,20 @@ export const CLINICAL_RESULTS_CASES = [
     serviceIds: ['linear-strip-excision-fut'],
   },
   {
+    id: 'zeeshan-irfan-fut',
+    patientName: 'Zeeshan Irfan',
+    title: 'Linear Strip Excision (FUT) Transformation',
+    procedureTag: 'FUT',
+    graftCount: 'High-Yield FUT',
+    summary: 'High-density Linear Strip (FUT) hair restoration yielding maximal follicular survival across thin zones.',
+    before: ZeeshanBefore,
+    after: ZeeshanAfter,
+    detailLink: '/patient-details/zeeshan-irfan-fut',
+    serviceIds: ['linear-strip-excision-fut'],
+  },
+
+  // ================= HYBRID / COMBO (Exact Gallery Tag: Combo(FUE+FUT)) =================
+  {
     id: 'muhammad-saad',
     patientName: 'Dr. M. Saad',
     title: 'Hybrid FUT + FUE Giga-Session',
@@ -162,31 +195,19 @@ export const CLINICAL_RESULTS_CASES = [
     before: SaadBefore,
     after: SaadAfter,
     detailLink: '/patient-details/muhammad-saad',
-    serviceIds: ['hybrid-combo-fut-fue', 'linear-strip-excision-fut', 'follicular-unit-extraction'],
-  },
-  {
-    id: 'ayaz-laghari',
-    patientName: 'Ayaz Laghari',
-    title: 'Combo FUT + FUE Donor Optimization',
-    procedureTag: 'Hybrid (FUT + FUE)',
-    graftCount: 'FUT + FUE Combo',
-    summary: 'Combined FUT and FUE surgical plan delivering dense frontal framing and crown coverage.',
-    before: AyazBefore,
-    after: AyazAfter,
-    detailLink: '/patient-details/ayaz-laghari',
-    serviceIds: ['hybrid-combo-fut-fue', 'body-hair-fue'],
+    serviceIds: ['hybrid-combo-fut-fue'],
   },
   {
     id: 'naveed-malik',
     patientName: 'Naveed Malik',
-    title: 'Frontal Temporal Combo Restoration',
+    title: 'FUT + FUE (Hybrid) Hair Transplant',
     procedureTag: 'Hybrid (FUT + FUE)',
     graftCount: '2,000+ Grafts',
     summary: 'Strategic follicular transplantation creating strong temporal balance and dense frontal framing.',
     before: NaveedBefore,
     after: NaveedAfter,
     detailLink: '/patient-details/patient-4',
-    serviceIds: ['hybrid-combo-fut-fue', 'eyebrow-beard-moustache-transplants'],
+    serviceIds: ['hybrid-combo-fut-fue'],
   },
   {
     id: 'sufian-naeem',
@@ -198,8 +219,22 @@ export const CLINICAL_RESULTS_CASES = [
     before: SufianBefore,
     after: SufianAfter,
     detailLink: '/patient-details/sufian-naeem',
-    serviceIds: ['hybrid-combo-fut-fue', 'linear-strip-excision-fut'],
+    serviceIds: ['hybrid-combo-fut-fue'],
   },
+  {
+    id: 'ayaz-laghari',
+    patientName: 'Ayaz Laghari',
+    title: 'Hybrid FUT + FUE Donor Optimization',
+    procedureTag: 'Hybrid (FUT + FUE)',
+    graftCount: 'FUT + FUE Combo',
+    summary: 'Combined FUT and FUE surgical plan delivering dense frontal framing and crown coverage.',
+    before: AyazBefore,
+    after: AyazAfter,
+    detailLink: '/patient-details/ayaz-laghari',
+    serviceIds: ['hybrid-combo-fut-fue'],
+  },
+
+  // ================= UNVERIFIED IN GALLERY (Kept unlinked for Services) =================
   {
     id: 'rana-naveed',
     patientName: 'Ex Cricketer Rana Naveed',
@@ -210,7 +245,7 @@ export const CLINICAL_RESULTS_CASES = [
     before: RanaBefore,
     after: RanaAfter,
     detailLink: '/patient-details/rana-naveed',
-    serviceIds: ['prp-prf', 'exosomes', 'hair-derived-stem-cells', 'regenera-activa'],
+    serviceIds: [],
   },
 ];
 

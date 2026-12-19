@@ -309,8 +309,8 @@ const Gallery = () => {
     if (activeFilter === 'all') return true;
     const typeLower = (item.type || '').toLowerCase();
     if (activeFilter === 'combo') return typeLower.includes('combo');
-    if (activeFilter === 'fut') return typeLower === 'fut' || typeLower.includes('combo');
-    if (activeFilter === 'fue') return typeLower === 'fue' || typeLower.includes('combo');
+    if (activeFilter === 'fut') return typeLower === 'fut';
+    if (activeFilter === 'fue') return typeLower === 'fue';
     return true;
   });
 

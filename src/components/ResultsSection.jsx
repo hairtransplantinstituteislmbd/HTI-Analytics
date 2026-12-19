@@ -42,8 +42,8 @@ const resultsData = [
   },
   {
     id: 4,
-    title: "Frontal Temporal Restoration",
-    desc: "A patient underwent a single-session FUE hair restoration totaling 2,000 grafts to create a natural hairline and boost density.",
+    title: "FUT + FUE (Hybrid) Hair Transplant",
+    desc: "A patient underwent a 2,000+ graft FUT + FUE (Hybrid) hair restoration to create a natural hairline and boost frontal and temporal density.",
     before: newpat6bef,
     after: newpat6aft,
     detailLink: "/patient-details/patient-4",

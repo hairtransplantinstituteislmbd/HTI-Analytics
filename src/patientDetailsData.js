@@ -374,9 +374,9 @@ export const patientDetailsData = {
   procedureLink: "/service/hybrid-combo-fut-fue",
   graftCount: "2,000+ Grafts",
   targetZone: "Frontal Hairline & Temporal Peaks",
-  title: "Frontal Temporal Restoration",
+  title: "FUT + FUE (Hybrid) Hair Transplant",
   description:
-    "2,000-graft FUE hair restoration.",
+    "2,000+ graft FUT + FUE (Hybrid) hair transplant restoration.",
   clinicalNotes:
     "Strategic follicular unit transplantation planned at HTI Islamabad to restore receding frontotemporal angles, refine temple peak continuity, and add natural frontal hairline fullness across five multi-angle clinical comparison views.",
 
