@@ -69,6 +69,47 @@ const Hero = () => {
                 </svg>
                 <span>CALL HERE</span>
               </Link>
+
+              <a
+                href="https://ishrs.org/physicians/fellowship-training-programs/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hero-ishrs-sticker"
+                aria-label="Verify Dr. Humayun on the official ISHRS Fellowship Training Programs website"
+              >
+                <span className="hero-ishrs-emblem" aria-hidden="true">
+                  <img
+                    src="/assets/ishrs-emblem-sm.webp"
+                    alt=""
+                    width={44}
+                    height={44}
+                    loading="eager"
+                    decoding="async"
+                  />
+                </span>
+                <span className="hero-ishrs-text">
+                  As one of only <strong>11 surgeons worldwide</strong> selected by the International Society of Hair Restoration Surgery (<strong>ISHRS</strong>) as a fellowship supervisor and mentor
+                </span>
+                <span className="hero-ishrs-verify-btn">
+                  <span>Verify</span>
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="11"
+                    height="11"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.6"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                    <polyline points="15 3 21 3 21 9" />
+                    <line x1="10" y1="14" x2="21" y2="3" />
+                  </svg>
+                </span>
+              </a>
             </div>
           </div>
         </div>
