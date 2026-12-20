@@ -37,6 +37,12 @@ export default function RouteSeo() {
   useEffect(() => {
     document.title = seo.title;
     setMeta('name', 'description', seo.description);
+    if (seo.keywords) {
+      setMeta('name', 'keywords', seo.keywords);
+    } else {
+      const existingKeywords = document.head.querySelector('meta[name="keywords"]');
+      if (existingKeywords) existingKeywords.remove();
+    }
     setMeta('name', 'robots', seo.robots);
     setMeta('property', 'og:type', seo.ogType || 'website');
     setMeta('property', 'og:title', seo.title);
@@ -73,6 +79,7 @@ export default function RouteSeo() {
     search,
     seo.title,
     seo.description,
+    seo.keywords,
     seo.robots,
     seo.canonical,
     seo.ogType,

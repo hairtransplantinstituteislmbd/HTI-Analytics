@@ -33,7 +33,7 @@ const Awards = () => {
               alt={logo.alt}
               width={logo.width}
               height={logo.height}
-              loading="lazy"
+              loading="eager"
               decoding="async"
               className="award-logo"
             />
@@ -49,7 +49,7 @@ const Awards = () => {
               alt=""
               width={logo.width}
               height={logo.height}
-              loading="lazy"
+              loading="eager"
               decoding="async"
               className="award-logo"
             />

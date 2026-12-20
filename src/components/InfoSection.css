@@ -2,7 +2,7 @@
 
 .info-section-wrapper {
   width: 100%;
-  font-family: 'Lato', sans-serif;
+  font-family: 'Lato', 'Lato Fallback', sans-serif;
   color: #333;
 }
 
@@ -12,6 +12,7 @@
   width: 100%;
   flex-wrap: wrap;
   align-items: stretch;
+  contain: layout style;
 }
 
 .info-half {
@@ -28,7 +29,7 @@
 .right-half { background-color: #f4f4f4; }
 
 .serif-heading {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Playfair Display', 'Playfair Display Fallback', Georgia, serif;
   font-size: clamp(26px, 3vw, 40px);
   font-weight: 400;
   margin: 0 0 24px;
@@ -60,6 +61,7 @@
   touch-action: pan-y;
   background-color: #eee;
   box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  contain: layout paint;
 }
 
 .comparison-container img {
@@ -161,6 +163,7 @@
   border-radius: 12px;
   overflow: hidden;
   box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  contain: layout paint;
 }
 
 .consult-img-wrapper img {

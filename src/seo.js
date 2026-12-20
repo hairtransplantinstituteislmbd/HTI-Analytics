@@ -24,17 +24,71 @@ const DEFAULT_OG_IMAGE = `${SITE_URL}/hti-preview.jpg`;
 export const COST_PAGE_PATH = '/hair-transplant-cost-pakistan';
 
 const HOME = {
-  title: 'Hair Transplant in Islamabad | FUE, DHI, FUT | Dr. Humayun',
+  title: 'Hair Transplant in Islamabad | Best Clinic & FUE, FUT, DHI',
   description:
-    'Hair Transplant Institute Islamabad – FUE, DHI and FUT hair transplants by Dr. Humayun. Natural results, ISHRS fellowship. Book a consultation today.',
+    'Looking for the best hair transplant clinic in Islamabad? HTI offers surgeon-led FUE, DHI, FUT & Sapphire FUE hair transplants in Islamabad. Book today.',
+  keywords:
+    'hair transplant in Islamabad, hair transplant cost in Islamabad, best hair transplant clinic in Islamabad, best hair transplant doctor in Islamabad, FUE hair transplant Islamabad, DHI hair transplant Islamabad, FUT hair transplant Islamabad, Sapphire FUE hair transplant Pakistan, beard transplant Islamabad, hair transplant near me Islamabad',
+};
+
+export const FELLOWSHIP_FAQS = [
+  {
+    q: 'What is the ISHRS Fellowship Training Program?',
+    a: 'The ISHRS Fellowship Training Program is a formal, structured hair restoration surgery fellowship overseen by the International Society of Hair Restoration Surgery. Programs generally run 9 to 12 months with a minimum of 70 supervised surgical cases per fellow.',
+  },
+  {
+    q: 'How do you become a hair transplant surgeon?',
+    a: 'Physicians typically complete their medical degree and surgical or clinical training, then pursue dedicated hair transplant training for doctors through an accredited program such as an ISHRS fellowship. Mentored hands-on cases, ethics, and surgical evaluation prepare doctors for independent practice.',
+  },
+  {
+    q: 'Are there ISHRS-approved fellowship training directors in Pakistan?',
+    a: 'Yes. Dr. Mohammad Humayun Mohmand (FRCS, FISHRS, ABHRS) is an ISHRS-approved Fellowship Training Director in Islamabad, Pakistan, supervising hands-on hair transplant fellowship education at Hair Transplant Institute (HTI).',
+  },
+  {
+    q: 'What does FISHRS (Fellow of ISHRS) mean?',
+    a: 'FISHRS stands for Fellow of the International Society of Hair Restoration Surgery, an elite credential awarded to experienced physicians who meet strict educational, surgical, and ethical standards in hair restoration surgery.',
+  },
+];
+
+const SERVICE_SEO_OVERRIDES = {
+  'follicular-unit-extraction': {
+    title: 'FUE Hair Transplant Islamabad | Sapphire FUE & DHI | HTI',
+    description:
+      'Surgeon-led FUE hair transplant in Islamabad, including Sapphire FUE & DHI options. Natural hairlines with no linear scar at HTI Islamabad, Pakistan.',
+    keywords:
+      'FUE hair transplant Islamabad, Sapphire FUE hair transplant Pakistan, DHI hair transplant Islamabad, hair transplant in Islamabad, best hair transplant clinic in Islamabad',
+  },
+  'linear-strip-excision-fut': {
+    title: 'FUT Hair Transplant Islamabad | Linear Strip Surgery | HTI',
+    description:
+      'High-yield FUT hair transplant in Islamabad with trichophytic closure for fine donor healing. Performed by ISHRS-trained surgeons at HTI Pakistan.',
+    keywords:
+      'FUT hair transplant Islamabad, hair transplant in Islamabad, linear strip excision Islamabad, best hair transplant clinic in Islamabad',
+  },
+  'hybrid-combo-fut-fue': {
+    title: 'Hybrid FUT + FUE Hair Transplant Islamabad | HTI Clinic',
+    description:
+      'Maximize graft yield with Hybrid FUT + FUE hair transplant in Islamabad. Surgeon-led giga-sessions tailored for advanced hair loss at HTI Pakistan.',
+    keywords:
+      'FUE hair transplant Islamabad, FUT hair transplant Islamabad, Hybrid hair transplant Islamabad, hair transplant in Islamabad',
+  },
+  'eyebrow-beard-moustache-transplants': {
+    title: 'Beard & Eyebrow Transplant Islamabad | Facial Hair | HTI',
+    description:
+      'Natural beard transplant and eyebrow transplant in Islamabad by board-certified surgeons. Precision angle placement for lasting facial hair density.',
+    keywords:
+      'beard transplant Islamabad, eyebrow transplant Islamabad, moustache transplant Islamabad, facial hair transplant Pakistan, hair transplant in Islamabad',
+  },
 };
 
 const DOCTOR_SEO = {
   'm-humayun-mohmand': {
     fullName: 'Dr. Mohammad Humayun Mohmand',
-    title: 'Dr. Mohammad Humayun Mohmand (FRCS, FISHRS, ABHRS) | HTI Islamabad',
+    title: 'Dr. Humayun Mohmand | Best Hair Transplant Doctor Islamabad',
     description:
-      'Dr. Mohammad Humayun Mohmand, FRCS (Ed), ABHRS, FISHRS, ISHRS Fellowship Chair, AAHRS Past President & US Patent holder with 23+ years in hair restoration.',
+      'Dr. Mohammad Humayun Mohmand (FRCS, FISHRS Fellow of ISHRS, ABHRS) is an ISHRS-approved fellowship training director & top surgeon in Islamabad.',
+    keywords:
+      'best hair transplant doctor in Islamabad, FISHRS fellow of ISHRS, ISHRS approved fellowship training directors, ISHRS fellowship Pakistan, hair transplant fellowship Islamabad',
     memberOf: [
       'International Society of Hair Restoration Surgery (FISHRS — Chair Fellowship Training Committee)',
       'American Board of Hair Restoration Surgery (ABHRS — Examiner & Former Director)',
@@ -45,12 +99,13 @@ const DOCTOR_SEO = {
       'International Society of Aesthetic Plastic Surgery (ISAPS)',
     ],
     knowsAbout: [
-      'FUE Hair Transplant',
-      'FUT Hair Transplant',
-      'Natural Hairline Design',
-      'Temporal Peaks & Trichophytic Closure',
-      'Facial, Beard & Eyebrow Hair Restoration',
-      'Plastic & Aesthetic Surgery',
+      'FUE Hair Transplant Islamabad',
+      'FUT Hair Transplant Islamabad',
+      'DHI Hair Transplant Islamabad',
+      'Sapphire FUE Hair Transplant Pakistan',
+      'Beard & Eyebrow Transplant Islamabad',
+      'ISHRS Fellowship Training Program',
+      'Natural Hairline Design & Trichophytic Closure',
     ],
     awards: [
       'Best Technique Award for Natural Hairline & Temporal Peaks (San Diego, USA, 2006)',
@@ -68,9 +123,11 @@ const DOCTOR_SEO = {
   },
   'dr-shahrukh': {
     fullName: 'Dr. Shahrukh Mohmand',
-    title: 'Dr. Shahrukh Mohmand (FCPS) | Hair Transplant Surgeon HTI',
+    title: 'Dr. Shahrukh Mohmand (FCPS) | Hair Transplant Doctor HTI',
     description:
-      'Dr. Shahrukh Mohmand, FCPS Plastic & Hair Restoration Surgeon at HTI Islamabad (ISHRS, PAPS, ICOPLAST). Precision FUE and natural hairline design.',
+      'Dr. Shahrukh Mohmand (FCPS) is a plastic & hair restoration surgeon at HTI Islamabad, specializing in FUE hair transplant Islamabad and natural hairlines.',
+    keywords:
+      'best hair transplant doctor in Islamabad, FUE hair transplant Islamabad, hair restoration surgeon Islamabad, best hair transplant clinic in Islamabad',
     memberOf: [
       'College of Physicians and Surgeons of Pakistan (FCPS)',
       'International Society of Hair Restoration Surgery (ISHRS)',
@@ -79,7 +136,7 @@ const DOCTOR_SEO = {
       'Hair Restoration Society of Pakistan (HRSP)',
     ],
     knowsAbout: [
-      'FUE Hair Transplant',
+      'FUE Hair Transplant Islamabad',
       'Natural Hairline Design',
       'Crown & Midscalp Restoration',
       'Aesthetic & Reconstructive Plastic Surgery',
@@ -90,69 +147,90 @@ const DOCTOR_SEO = {
 const STATIC_PAGES = {
   '/': HOME,
   '/services': {
-    title: 'FUT, FUE & Hair Transplant Services in Islamabad | HTI',
+    title: 'Hair Transplant in Islamabad | FUE, FUT, DHI & Beard | HTI',
     description:
-      'Explore FUT (Linear Strip), FUE (Follicular Unit Extraction), Hybrid FUT + FUE, PRP, and regenerative hair treatments with real patient results at HTI Islamabad.',
+      'Explore hair transplant services in Islamabad: FUE, FUT, DHI, Sapphire FUE, Hybrid, beard & eyebrow transplants, and regenerative PRP care at HTI.',
+    keywords:
+      'hair transplant in Islamabad, FUE hair transplant Islamabad, DHI hair transplant Islamabad, FUT hair transplant Islamabad, Sapphire FUE hair transplant Pakistan, beard transplant Islamabad, eyebrow transplant Islamabad, best hair transplant clinic in Islamabad',
     crumb: 'Services (FUT & FUE)',
   },
   '/fellowship': {
-    title: 'ISHRS Hair Restoration Fellowship Training | HTI Islamabad',
+    title: 'ISHRS Fellowship Training Program | Hair Transplant | HTI',
     description:
-      'Train in hair restoration surgery with Dr. Humayun, FISHRS and ISHRS-approved Fellowship Training Director in Islamabad, Pakistan.',
+      'Apply to an ISHRS-approved hair restoration surgery fellowship in Islamabad, Pakistan. Hair transplant training for doctors led by a FISHRS director.',
+    keywords:
+      'ISHRS fellowship, ISHRS fellowship training program, hair transplant fellowship, hair restoration surgery fellowship, hair transplant training for doctors, ISHRS approved fellowship training directors, ISHRS fellowship Pakistan, hair transplant fellowship Islamabad, how to become a hair transplant surgeon, FISHRS fellow of ISHRS',
     crumb: 'ISHRS Fellowship',
   },
   '/gallery': {
-    title: 'Hair Transplant Before and After Results | HTI Islamabad',
+    title: 'Hair Transplant Before & After Results Islamabad | HTI',
     description:
-      'See real before and after hair transplant results from Hair Transplant Institute, Islamabad. FUE and FUT cases performed by our surgeons.',
+      'View verified FUE, FUT & Hybrid hair transplant before and after results from the best hair transplant clinic in Islamabad, performed by surgeons.',
+    keywords:
+      'hair transplant in Islamabad, best hair transplant clinic in Islamabad, FUE hair transplant Islamabad, FUT hair transplant Islamabad',
     crumb: 'Gallery',
   },
   '/videos': {
-    title: 'Hair Transplant Videos | Hair Transplant Institute Islamabad',
+    title: 'Hair Transplant Videos Islamabad | HTI Surgeon Insights',
     description:
-      'Watch videos from Hair Transplant Institute, Islamabad: procedures, patient experiences and information from our surgeons.',
+      'Watch hair transplant videos from HTI Islamabad: FUE, FUT, DHI & Sapphire FUE insights, patient reviews, recovery advice and surgeon Q&A.',
+    keywords:
+      'hair transplant in Islamabad, FUE hair transplant Islamabad, FUT hair transplant Islamabad, hair transplant training for doctors, best hair transplant doctor in Islamabad',
     crumb: 'Videos',
   },
   '/contact': {
-    title: 'Contact Hair Transplant Institute Islamabad | Book a Consultation',
+    title: 'Book Hair Transplant Consultation in Islamabad | Contact HTI',
     description:
-      'Book a hair transplant consultation in Islamabad. Call 051-8441444 or message us on WhatsApp. Open Monday to Friday, 7:30 AM to 5:00 PM.',
+      'Book your hair transplant consultation near you in Islamabad. Call 051-8441444 or WhatsApp HTI for FUE, DHI, FUT, cost quotes & fellowship inquiries.',
+    keywords:
+      'hair transplant near me Islamabad, hair transplant cost in Islamabad, hair transplant in Islamabad, ISHRS fellowship Pakistan',
     crumb: 'Contact',
   },
   '/location': {
-    title: 'Hair Transplant Clinic in Islamabad and Peshawar | Location',
+    title: 'Hair Transplant Near Me Islamabad & Peshawar | HTI Clinic',
     description:
-      'Find Hair Transplant Institute in Islamabad and our Peshawar branch. Phone, WhatsApp, email and opening hours.',
+      'Visit Hair Transplant Institute in Sector F-6/2, Islamabad or our Peshawar branch. Directions, hours, phone & WhatsApp for hair transplant near you.',
+    keywords:
+      'hair transplant near me Islamabad, best hair transplant clinic in Islamabad, hair transplant in Islamabad, hair transplant clinic Peshawar',
     crumb: 'Location',
   },
   '/doctors': {
-    title: 'Hair Transplant Surgeons in Islamabad | Doctors | HTI',
+    title: 'Best Hair Transplant Doctors in Islamabad | Surgeons | HTI',
     description:
-      'Meet HTI Islamabad hair transplant doctors Dr. Mohammad Humayun Mohmand (FRCS, FISHRS) and Dr. Shahrukh Mohmand (FCPS). Surgeon-led FUE & FUT care.',
+      'Meet the best hair transplant doctors in Islamabad: Dr. Mohammad Humayun Mohmand (FRCS, FISHRS Fellow of ISHRS) and Dr. Shahrukh Mohmand (FCPS).',
+    keywords:
+      'best hair transplant doctor in Islamabad, FISHRS fellow of ISHRS, ISHRS approved fellowship training directors, best hair transplant clinic in Islamabad',
     crumb: 'Doctors',
   },
   '/about-us': {
-    title: 'About Hair Transplant Institute Islamabad | Surgeon-Led Clinic',
+    title: 'Best Hair Transplant Clinic in Islamabad | About HTI',
     description:
-      'Learn about Hair Transplant Institute in Islamabad, a surgeon-led hair restoration clinic founded by Dr. Humayun.',
+      'Discover why patients choose HTI as the best hair transplant clinic in Islamabad. 25+ years of surgeon-led restoration led by Dr. Humayun, FISHRS.',
+    keywords:
+      'best hair transplant clinic in Islamabad, best hair transplant doctor in Islamabad, hair transplant in Islamabad, FISHRS fellow of ISHRS',
     crumb: 'About Us',
   },
   '/privacy-policy': {
     title: 'Privacy Policy | Hair Transplant Institute Islamabad',
     description: 'Privacy policy and patient confidentiality standards of Hair Transplant Institute, Islamabad.',
+    keywords: 'Hair Transplant Institute Islamabad privacy policy',
     crumb: 'Privacy Policy',
     sitemap: true,
   },
   [COST_PAGE_PATH]: {
-    title: 'Hair Transplant Cost in Pakistan 2026 | HTI Islamabad',
+    title: 'Hair Transplant Cost in Islamabad & Pakistan 2026 | HTI',
     description:
-      'How much does a hair transplant cost in Pakistan? See what decides the price, FUE vs DHI vs FUT, and how to get your quote from Dr. Humayun in Islamabad.',
+      'Check hair transplant cost in Islamabad & Pakistan for 2026. Compare FUE, DHI, FUT & Sapphire FUE graft pricing factors and request a surgeon quote.',
+    keywords:
+      'hair transplant cost in Islamabad, hair transplant cost in Pakistan, FUE hair transplant Islamabad, DHI hair transplant Islamabad, FUT hair transplant Islamabad, Sapphire FUE hair transplant Pakistan',
     crumb: 'Hair Transplant Cost',
   },
   '/blog': {
-    title: 'Hair Transplant Blog & Patient Guides | HTI Islamabad',
+    title: 'Hair Transplant Blog & Guides Islamabad | HTI Pakistan',
     description:
-      'Surgeon-reviewed hair transplant guides from HTI Islamabad & Peshawar covering FUE, FUT, recovery timelines, beard restoration, PRP, and cost factors.',
+      'Surgeon-reviewed guides from HTI Islamabad covering FUE, DHI, FUT, Sapphire FUE, hair transplant cost, recovery timelines, beard & eyebrow care.',
+    keywords:
+      'hair transplant in Islamabad, FUE hair transplant Islamabad, DHI hair transplant Islamabad, Sapphire FUE hair transplant Pakistan, hair transplant cost in Islamabad, beard transplant Islamabad, eyebrow transplant Islamabad',
     crumb: 'Blog',
   },
   '/admin/blog': {
@@ -249,6 +327,7 @@ export function listRoutes() {
 export const NOT_FOUND_SEO = {
   title: 'Page Not Found | Hair Transplant Institute Islamabad',
   description: 'This page could not be found. Visit the Hair Transplant Institute homepage.',
+  keywords: '',
   canonical: null,
   ogImage: DEFAULT_OG_IMAGE,
   ogImageAlt: SITE_NAME,
@@ -349,10 +428,30 @@ export function getSeo(pathname) {
         '/fellowship': {
           '@context': 'https://schema.org',
           '@type': 'EducationalOccupationalProgram',
-          name: 'ISHRS Hair Restoration Fellowship Training',
+          name: 'ISHRS Hair Restoration Surgery Fellowship Training Program',
+          alternateName: 'Hair Transplant Fellowship Islamabad, Pakistan',
           description: page.description,
           url: SITE_URL + path,
-          provider: { '@type': 'MedicalClinic', name: SITE_NAME, url: SITE_URL + '/' },
+          timeToComplete: 'P12M',
+          educationalProgramMode: 'OnSite',
+          occupationalCategory: 'Hair Restoration Surgeon / Physician',
+          areaServed: [
+            { '@type': 'Place', name: 'Worldwide' },
+            { '@type': 'Country', name: 'Pakistan' },
+            { '@type': 'City', name: 'Islamabad' },
+          ],
+          provider: {
+            '@type': 'MedicalClinic',
+            name: SITE_NAME,
+            url: SITE_URL + '/',
+          },
+          recognizedBy: {
+            '@type': 'MedicalOrganization',
+            name: 'International Society of Hair Restoration Surgery (ISHRS)',
+            url: 'https://ishrs.org/physicians/fellowship-training-programs/',
+          },
+          educationalCredentialAwarded: 'ISHRS Fellowship Training Completion',
+          keywords: STATIC_PAGES['/fellowship'].keywords,
         },
         '/blog': {
           '@context': 'https://schema.org',
@@ -370,7 +469,24 @@ export function getSeo(pathname) {
           })),
         },
       };
-      jsonLd = extraSchemas[path] ? [crumbs, extraSchemas[path]] : crumbs;
+      const fellowshipFaq =
+        path === '/fellowship'
+          ? {
+              '@context': 'https://schema.org',
+              '@type': 'FAQPage',
+              mainEntity: FELLOWSHIP_FAQS.map((item) => ({
+                '@type': 'Question',
+                name: item.q,
+                acceptedAnswer: {
+                  '@type': 'Answer',
+                  text: item.a,
+                },
+              })),
+            }
+          : null;
+      jsonLd = extraSchemas[path]
+        ? [crumbs, extraSchemas[path], ...(fellowshipFaq ? [fellowshipFaq] : [])]
+        : crumbs;
     }
   }
 
@@ -378,10 +494,16 @@ export function getSeo(pathname) {
   if (!page && (m = path.match(/^\/service\/([^/]+)$/))) {
     const s = servicesData.find((x) => x.id.toLowerCase() === m[1]);
     if (s) {
+      const override = SERVICE_SEO_OVERRIDES[s.id];
       const baseTitle = s.title.length < 22 ? `${s.title} Hair Treatment in Islamabad` : `${s.title} in Islamabad`;
       page = {
-        title: withSuffix(baseTitle, ' | HTI'),
-        description: trim(`${s.description} Surgeon-led care at Hair Transplant Institute, Islamabad.`, 158),
+        title: override?.title || withSuffix(baseTitle, ' | HTI'),
+        description:
+          override?.description ||
+          trim(`${s.description} Surgeon-led care at Hair Transplant Institute, Islamabad.`, 158),
+        keywords:
+          override?.keywords ||
+          `${s.title} Islamabad, hair transplant in Islamabad, best hair transplant clinic in Islamabad`,
       };
       jsonLd = [
         breadcrumb([
@@ -394,6 +516,7 @@ export function getSeo(pathname) {
           name: s.title,
           description: trim(s.fullDetails || s.description, 260),
           url: SITE_URL + path,
+          keywords: page.keywords,
           performer: { '@type': 'MedicalClinic', name: SITE_NAME, url: SITE_URL + '/' },
         },
       ];
@@ -405,14 +528,16 @@ export function getSeo(pathname) {
     if (d) {
       const info = DOCTOR_SEO[d.id] || {
         fullName: clean(d.fullName || d.name),
-        title: `${clean(d.fullName || d.name)} | Hair Transplant Surgeon in Islamabad`,
+        title: `${clean(d.fullName || d.name)} | Best Hair Transplant Doctor Islamabad`,
         description: clean(d.heroSummary || d.title),
+        keywords: 'best hair transplant doctor in Islamabad, hair transplant in Islamabad',
         memberOf: [],
-        knowsAbout: ['Hair Restoration Surgery', 'FUE Hair Transplant'],
+        knowsAbout: ['Hair Restoration Surgery', 'FUE Hair Transplant Islamabad'],
       };
       page = {
         title: info.title || `${info.fullName} | Hair Transplant Surgeon in Islamabad`,
         description: info.description,
+        keywords: info.keywords,
         ogType: 'profile',
       };
       jsonLd = [
@@ -615,6 +740,7 @@ export function getSeo(pathname) {
   return {
     title: page.title,
     description: page.description,
+    keywords: page.keywords || '',
     canonical: page.canonical === null ? null : SITE_URL + (path === '/' ? '/' : path),
     ogType: page.ogType || 'website',
     ogImage: page.ogImage || DEFAULT_OG_IMAGE,

@@ -49,6 +49,12 @@ async function buildPage(url, seo) {
   }
   html = swap(html, /<title>[\s\S]*?<\/title>/, `<title>${esc(seo.title)}</title>`, '<title>');
   html = swap(html, /<meta name="description"[^>]*>/, `<meta name="description" content="${esc(seo.description)}" />`, 'description');
+  html = swap(
+    html,
+    /<meta name="keywords"[^>]*>/,
+    seo.keywords ? `<meta name="keywords" content="${esc(seo.keywords)}" />` : '',
+    'keywords'
+  );
   html = swap(html, /<link rel="canonical"[^>]*>/, seo.canonical ? `<link rel="canonical" href="${esc(seo.canonical)}" />` : '', 'canonical');
   html = swap(html, /<meta name="robots"[^>]*>/, `<meta name="robots" content="${esc(seo.robots)}" />`, 'robots');
   html = swap(html, /<meta property="og:type"[^>]*>/, `<meta property="og:type" content="${esc(seo.ogType || 'website')}" />`, 'og:type');

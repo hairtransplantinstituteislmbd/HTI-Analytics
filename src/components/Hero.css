@@ -12,6 +12,8 @@
   align-items: stretch;
   width: 100%;
   overflow: hidden;
+  box-sizing: border-box;
+  contain: layout style;
 }
 
 .hero-containers {
@@ -56,11 +58,11 @@
   font-weight: 500;
   margin: 0;
   text-transform: uppercase;
-  font-family: 'Lato', sans-serif;
+  font-family: 'Lato', 'Lato Fallback', sans-serif;
 }
 
 .hero-text h1 {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Playfair Display', 'Playfair Display Fallback', Georgia, serif;
   font-size: clamp(32px, 4.4vw, 58px);
   line-height: 1.1;
   margin: 0 0 26px;
@@ -106,6 +108,7 @@
 .hero-ishrs-sticker {
   flex: 1 1 320px;
   max-width: 530px;
+  min-height: 60px;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -146,6 +149,7 @@
   flex-shrink: 0;
   width: 44px;
   height: 44px;
+  aspect-ratio: 1 / 1;
   border-radius: 9px;
   background: #ffffff;
   border: 1px solid rgba(12, 78, 162, 0.14);
@@ -166,7 +170,7 @@
 .hero-ishrs-text {
   flex: 1 1 auto;
   min-width: 0;
-  font-family: 'Lato', sans-serif;
+  font-family: 'Lato', 'Lato Fallback', sans-serif;
   font-size: 10.8px;
   line-height: 1.28;
   color: #1e293b;
@@ -259,6 +263,7 @@
   z-index: 1;
   overflow: hidden;
   pointer-events: none;
+  contain: layout style paint;
 }
 
 .hero-image {
@@ -325,6 +330,7 @@
   }
 
   .hero-ishrs-sticker {
+    min-height: 54px;
     padding: 6px 10px;
     gap: 8px;
   }
@@ -405,6 +411,7 @@
     flex: none;
     width: 100%;
     max-width: 340px;
+    min-height: 50px;
     padding: 6px 9px;
     gap: 8px;
     text-align: left;

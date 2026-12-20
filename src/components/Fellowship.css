@@ -579,3 +579,46 @@
     padding: 36px 16px;
   }
 }
+
+/* =========================================
+   FELLOWSHIP FAQ
+========================================= */
+
+.fellowship-faq-section {
+  background: #ffffff;
+}
+
+.fellowship-faq-list {
+  display: grid;
+  gap: 16px;
+  margin-top: 28px;
+  text-align: left;
+}
+
+.fellowship-faq-item {
+  padding: 22px 24px;
+  background: #f8fbff;
+  border: 1px solid rgba(12, 78, 162, 0.12);
+  border-radius: 12px;
+}
+
+.fellowship-faq-item h3 {
+  margin: 0 0 8px;
+  color: #0C4EA2;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.fellowship-faq-item p {
+  margin: 0 !important;
+  color: #4b5563;
+  font-size: 0.96rem;
+  line-height: 1.7;
+}
+
+@media screen and (max-width: 600px) {
+  .fellowship-faq-item {
+    padding: 18px 16px;
+  }
+}

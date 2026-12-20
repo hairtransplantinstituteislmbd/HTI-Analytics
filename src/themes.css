@@ -1718,3 +1718,39 @@ body,
 [data-theme="champagne"] .admin-preset-tile.selected {
   border-color: #9a6324;
 }
+
+/* Fellowship FAQ section across Dark & Champagne themes */
+[data-theme="dark"] .fellowship-faq-section {
+  background: #0b1120;
+}
+
+[data-theme="dark"] .fellowship-faq-item {
+  background: #131f33;
+  border-color: rgba(148, 163, 184, 0.2);
+}
+
+[data-theme="dark"] .fellowship-faq-item h3 {
+  color: #93c5fd;
+}
+
+[data-theme="dark"] .fellowship-faq-item p {
+  color: #cbd5e1;
+}
+
+[data-theme="champagne"] .fellowship-faq-section {
+  background: #fbf8f1;
+}
+
+[data-theme="champagne"] .fellowship-faq-item {
+  background: #fffdf8;
+  border-color: rgba(154, 99, 36, 0.2);
+}
+
+[data-theme="champagne"] .fellowship-faq-item h3 {
+  color: #8a5315;
+}
+
+[data-theme="champagne"] .fellowship-faq-item p {
+  color: #463c34;
+}
+

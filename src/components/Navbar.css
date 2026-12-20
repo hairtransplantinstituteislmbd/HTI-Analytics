@@ -19,6 +19,7 @@
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid rgba(15, 23, 42, 0.06);
   z-index: 2000;
+  contain: layout style;
   transition: height 0.28s ease, box-shadow 0.28s ease, background-color 0.28s ease;
 }
 
@@ -43,6 +44,7 @@
 .nav-logo-img {
   width: auto;
   height: 62px;
+  aspect-ratio: 447 / 124;
   display: block;
   object-fit: contain;
   transition: height 0.28s ease;

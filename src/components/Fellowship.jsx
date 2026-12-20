@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 
 import './Fellowship.css';
+import { FELLOWSHIP_FAQS } from '../seo';
 
 import fellowshipBanner from '../Images/FellowshipISHRS.webp';
 
@@ -541,6 +542,25 @@ const Fellowship = () => {
             his clinical work in hair restoration.
           </p>
 
+        </div>
+      </section>
+
+
+      {/* =========================================
+          FELLOWSHIP FAQ (Matches JSON-LD FAQPage)
+      ========================================= */}
+      <section className="fellowship-section fellowship-faq-section">
+        <div className="fellowship-container narrow-container">
+          <span className="section-label">FREQUENTLY ASKED QUESTIONS</span>
+          <h2>ISHRS Fellowship &amp; Career Questions</h2>
+          <div className="fellowship-faq-list">
+            {FELLOWSHIP_FAQS.map((item) => (
+              <div key={item.q} className="fellowship-faq-item">
+                <h3>{item.q}</h3>
+                <p>{item.a}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 

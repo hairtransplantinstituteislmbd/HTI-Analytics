@@ -1,6 +1,25 @@
 /* src/index.css */
+/* Metric-matched fallbacks prevent layout shifts when Google Fonts swap in */
+@font-face {
+  font-family: 'Lato Fallback';
+  src: local('Arial'), local('Helvetica Neue'), local('Helvetica');
+  size-adjust: 97.6%;
+  ascent-override: 101.2%;
+  descent-override: 21.8%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Playfair Display Fallback';
+  src: local('Georgia'), local('Times New Roman');
+  size-adjust: 106.5%;
+  ascent-override: 101.5%;
+  descent-override: 21.5%;
+  line-gap-override: 0%;
+}
+
 :root {
-  font-family: 'Lato', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: 'Lato', 'Lato Fallback', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   line-height: 1.5;
   font-weight: 400;
   width: 100%;
