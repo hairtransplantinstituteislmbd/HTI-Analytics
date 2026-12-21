@@ -85,6 +85,7 @@ const Hero = () => {
                     height={44}
                     loading="eager"
                     decoding="async"
+                    fetchPriority="low"
                   />
                 </span>
                 <span className="hero-ishrs-text">
