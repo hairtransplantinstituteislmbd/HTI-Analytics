@@ -1754,3 +1754,45 @@ body,
   color: #463c34;
 }
 
+/* Service Detail Clinical Overview across Dark & Champagne themes */
+[data-theme="dark"] .service-clinical-overview {
+  border-top-color: rgba(148, 163, 184, 0.2);
+}
+
+[data-theme="dark"] .service-clinical-card {
+  background: #131f33;
+  border-color: rgba(148, 163, 184, 0.2);
+}
+
+[data-theme="dark"] .service-clinical-card h2 {
+  color: #f8fafc;
+}
+
+[data-theme="dark"] .service-clinical-card p {
+  color: #cbd5e1;
+}
+
+[data-theme="dark"] .service-inline-link {
+  color: #60a5fa;
+}
+
+[data-theme="champagne"] .service-clinical-overview {
+  border-top-color: rgba(154, 99, 36, 0.2);
+}
+
+[data-theme="champagne"] .service-clinical-card {
+  background: #fffdf8;
+  border-color: rgba(154, 99, 36, 0.2);
+}
+
+[data-theme="champagne"] .service-clinical-card h2 {
+  color: #2f261e;
+}
+
+[data-theme="champagne"] .service-clinical-card p {
+  color: #463c34;
+}
+
+[data-theme="champagne"] .service-inline-link {
+  color: #8a5315;
+}

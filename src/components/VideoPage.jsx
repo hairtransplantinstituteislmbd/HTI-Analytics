@@ -100,6 +100,8 @@ const VideoPage = () => {
               key={embedUrl}
               src={embedUrl}
               title={selectedVideo.title}
+              width={1280}
+              height={720}
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
               allowFullScreen
               className="iframe-player"

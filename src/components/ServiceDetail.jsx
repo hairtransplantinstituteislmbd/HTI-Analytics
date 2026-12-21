@@ -70,6 +70,46 @@ const ServiceDetail = () => {
         </div>
       </div>
 
+      {(service.idealCandidate || service.procedureOverview || service.recoveryNotes) && (
+        <section className="service-clinical-overview" aria-label={`Clinical guide for ${service.title}`}>
+          <div className="service-clinical-grid">
+            {service.idealCandidate && (
+              <article className="service-clinical-card">
+                <h2>Who Is a Candidate?</h2>
+                <p>{service.idealCandidate}</p>
+              </article>
+            )}
+            {service.procedureOverview && (
+              <article className="service-clinical-card">
+                <h2>How the Procedure Works</h2>
+                <p>{service.procedureOverview}</p>
+              </article>
+            )}
+            {service.recoveryNotes && (
+              <article className="service-clinical-card">
+                <h2>Recovery &amp; Follow-Up</h2>
+                <p>{service.recoveryNotes}</p>
+              </article>
+            )}
+          </div>
+
+          <div className="service-clinical-links">
+            <Link to="/hair-transplant-cost-pakistan" className="service-inline-link">
+              <span>Hair Transplant Cost in Islamabad</span>
+              <ArrowRight size={14} aria-hidden="true" />
+            </Link>
+            <Link to="/doctors" className="service-inline-link">
+              <span>Meet Our Surgeons</span>
+              <ArrowRight size={14} aria-hidden="true" />
+            </Link>
+            <Link to="/contact" className="service-inline-link">
+              <span>Book an Evaluation</span>
+              <ArrowRight size={14} aria-hidden="true" />
+            </Link>
+          </div>
+        </section>
+      )}
+
       {relatedResults.length > 0 && (
         <section className="service-detail-results" aria-label="Related patient results">
           <div className="service-detail-results-header">

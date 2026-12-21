@@ -14,7 +14,6 @@ import {
   clinicVideos,
   getYoutubeEmbedUrl,
   getYoutubeThumbnail,
-  getYoutubeWatchUrl,
 } from './videosData';
 
 export const SITE_URL = 'https://hti.com.pk';
@@ -368,22 +367,8 @@ export function getSeo(pathname) {
             itemListElement: clinicVideos.map((vid, idx) => ({
               '@type': 'ListItem',
               position: idx + 1,
+              name: vid.title,
               url: `${SITE_URL}/videos/${vid.slug}`,
-              item: {
-                '@type': 'VideoObject',
-                name: vid.title,
-                description: trim(vid.metaDescription || vid.desc, 160),
-                thumbnailUrl: [getYoutubeThumbnail(vid.youtubeId)],
-                uploadDate: vid.uploadDate,
-                embedUrl: getYoutubeEmbedUrl(vid.youtubeId, false),
-                contentUrl: getYoutubeWatchUrl(vid.youtubeId),
-                ...(vid.isoDuration ? { duration: vid.isoDuration } : {}),
-                publisher: {
-                  '@type': 'MedicalClinic',
-                  name: SITE_NAME,
-                  url: SITE_URL + '/',
-                },
-              },
             })),
           },
         },
@@ -712,7 +697,6 @@ export function getSeo(pathname) {
           thumbnailUrl: [thumbUrl],
           uploadDate: video.uploadDate,
           embedUrl: getYoutubeEmbedUrl(video.youtubeId, false),
-          contentUrl: getYoutubeWatchUrl(video.youtubeId),
           ...(video.isoDuration ? { duration: video.isoDuration } : {}),
           ...(Array.isArray(video.topics) && video.topics.length > 0
             ? { keywords: video.topics.join(', ') }

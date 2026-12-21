@@ -268,6 +268,12 @@ export const servicesData = [
       { label: 'Graft Yield', value: 'Maximum single-session graft volume' },
       { label: 'Ideal For', value: 'Advanced baldness & high-density coverage' },
     ],
+    idealCandidate:
+      'Patients with extensive hair loss who need a large number of grafts in a single session and prefer keeping their donor hair slightly longer at the back of the scalp to conceal a fine linear closure.',
+    procedureOverview:
+      'After local anesthesia and hairline design by the surgeon, a narrow strip of tissue is removed from the safe occipital donor zone and closed using trichophytic techniques to encourage hair growth through the fine scar line. Trained dissectors separate natural follicular units under stereomicroscopes before recipient-site placement.',
+    recoveryNotes:
+      'Initial donor tenderness typically settles over several days, with suture removal or dissolving review as instructed by the surgical team. Most transplanted hairs shed temporarily in the early weeks before progressive regrowth matures over 9 to 12 months.',
   },
 
   {
@@ -287,6 +293,12 @@ export const servicesData = [
       { label: 'Donor Healing', value: 'No linear scar, short recovery window' },
       { label: 'Ideal For', value: 'Short hairstyles & natural hairline framing' },
     ],
+    idealCandidate:
+      'Patients seeking natural hairline framing, crown density, or targeted restoration who prefer wearing short hairstyles without a linear donor scar and have adequate donor density in the safe zone.',
+    procedureOverview:
+      'Following donor assessment and artistic hairline mapping, the surgeon oversees selective micro-punch harvesting spaced evenly across the safe donor area to avoid over-harvesting. Grafts are sorted by hair count—placing single-hair units along the feathered frontal edge—and implanted at natural exit angles.',
+    recoveryNotes:
+      'Tiny dot-shaped donor sites typically heal quickly over 7 to 10 days with minimal discomfort and no sutures required. Follow-up wash instructions protect early graft anchoring, with visible cosmetic thickening usually developing from month 4 through month 12.',
   },
 
   {
@@ -306,6 +318,12 @@ export const servicesData = [
       { label: 'Graft Yield', value: '4,000+ grafts for extensive coverage' },
       { label: 'Ideal For', value: 'Norwood V–VII full scalp restoration' },
     ],
+    idealCandidate:
+      'Patients with advanced hair loss patterns requiring comprehensive frontal, midscalp, and crown coverage who want to maximize graft count in one surgical plan without exhausting either donor method alone.',
+    procedureOverview:
+      'The surgeon plans donor scalp laxity, safe-zone boundaries, and density goals before combining a conservative FUT strip with targeted FUE extraction. This dual harvest protects long-term donor appearance while supplying strong single- and multi-hair follicular units across large thinning areas.',
+    recoveryNotes:
+      'Post-operative care combines gentle protection of both the linear closure and micro-punch sites, guided by your surgeon’s written aftercare schedule. Patients are monitored through early healing, temporary shedding, and gradual maturation over the following year.',
   },
 
   // ================= SPECIALIZED TRANSPLANTS =================
@@ -326,6 +344,12 @@ export const servicesData = [
       { label: 'Use Case', value: 'Depleted scalp donor augmentation' },
       { label: 'Ideal For', value: 'Crown filling & repair density boost' },
     ],
+    idealCandidate:
+      'Patients whose scalp donor reserve is limited due to extensive hair loss or prior procedures, and who have strong, healthy beard or chest hair suitable for strategic blending behind the hairline or inside the crown.',
+    procedureOverview:
+      'During evaluation at our Islamabad clinic, the surgeon examines hair shaft caliber, curl pattern, exit angle, and growth cycle differences between body hair and scalp hair. Individual extra-scalp follicles are extracted carefully via micro-punch FUE and strategically intermixed with scalp grafts to improve overall visual fullness rather than standing alone at the front edge.',
+    recoveryNotes:
+      'Extra-scalp donor zones such as under the chin typically heal discreetly within days using simple cleansing and soothing care. Because body hair follows different growth cycles than scalp hair, gradual blending and final density assessment continue over 12 months or longer.',
   },
 
   {
@@ -345,6 +369,12 @@ export const servicesData = [
       { label: 'Visual Preview', value: 'Immediate hairline direction assessment' },
       { label: 'Ideal For', value: 'Professionals & public-facing patients' },
     ],
+    idealCandidate:
+      'Executives, public-facing professionals, and female or male patients seeking subtle refinement or hairline restoration without shaving their head before returning to social or workplace commitments.',
+    procedureOverview:
+      'Using specialized open-window punches and meticulous magnification, the surgeon extracts follicles with their hair shafts intact and places them between existing hairs. Retaining shaft length lets the surgeon verify curl direction and soft hairline framing immediately during surgery.',
+    recoveryNotes:
+      'Because surrounding hair remains long, post-procedure redness and tiny scabs are much easier to conceal discreetly. Transplanted long shafts typically shed after a few weeks as follicles enter their normal cycle, followed by permanent regrowth maturing through month 12.',
   },
 
   {
@@ -364,6 +394,12 @@ export const servicesData = [
       { label: 'Technique', value: 'Custom FUE, FUT, or graft excision' },
       { label: 'Ideal For', value: 'Fixing unnatural or low-density prior surgeries' },
     ],
+    idealCandidate:
+      'Patients dissatisfied with an older or poorly planned procedure showing harsh straight hairlines, coarse multi-hair grafts in front, steep unnatural angles, visible donor scarring, or low survival density.',
+    procedureOverview:
+      'Every repair case begins with a thorough surgical review of remaining scalp donor reserves, skin quality, and existing scar placement. Depending on the concern, the surgeon may combine delicate graft removal or recycling, soft single-hair hairline feathering, scar camouflage using FUE, and conservative beard-donor support when scalp supply is limited.',
+    recoveryNotes:
+      'Healing and expectations are individualized because scarred or previously operated tissue requires gentle handling and realistic staging. Our surgeons discuss clear timelines and staged density milestones before surgery so patients feel fully informed.',
   },
 
   {
@@ -383,6 +419,12 @@ export const servicesData = [
       { label: 'Design Precision', value: 'Acute facial exit angle control' },
       { label: 'Ideal For', value: 'Patchy beard, moustache, or sparse brows' },
     ],
+    idealCandidate:
+      'Patients experiencing genetic patchiness, over-plucking, scarring from injury, or thinning eyebrows, beards, sideburns, or moustaches who want natural symmetry and lasting facial hair density.',
+    procedureOverview:
+      'Facial hair sits much flatter against the skin than scalp hair and changes direction across the cheeks, jawline, lip, and brow arch. Our surgeons map each contour carefully, selecting fine single-hair scalp grafts matched in thickness and inserting them at very shallow angles to blend seamlessly with existing hairs.',
+    recoveryNotes:
+      'Mild swelling or pinpoint crusting around the brows or jawline typically settles within several days with gentle cleansing. Because transplanted scalp follicles continue to grow on their natural cycle, patients receive simple trimming guidance as full density develops over 9 to 12 months.',
   },
 
   // ================= REGENERATIVE TREATMENTS =================
@@ -403,6 +445,12 @@ export const servicesData = [
       { label: 'Downtime', value: 'Walk-in, walk-out 45-minute session' },
       { label: 'Ideal For', value: 'Early thinning & post-FUT/FUE support' },
     ],
+    idealCandidate:
+      'Men and women noticing early-stage hair shedding, diffuse thinning, or reduced hair shaft caliber—as well as surgical patients seeking non-surgical support before or after an FUE or FUT transplant.',
+    procedureOverview:
+      'A small blood sample is drawn comfortably in-clinic and processed in a sterile medical centrifuge to isolate platelet-rich plasma (PRP) or fibrin matrix (PRF). After scalp preparation, the autologous concentrate is applied precisely across thinning regions to deliver concentrated signaling factors directly around hair roots.',
+    recoveryNotes:
+      'Sessions are quick walk-in, walk-out visits with minimal downtime; most patients resume normal routines the same or next day with mild temporary scalp sensitivity. Your physician recommends an appropriate session schedule based on hair-loss pattern and response.',
   },
 
   {
@@ -422,6 +470,12 @@ export const servicesData = [
       { label: 'Procedure Type', value: 'Minimally invasive scalp infusion' },
       { label: 'Ideal For', value: 'Diffuse thinning & density reinforcement' },
     ],
+    idealCandidate:
+      'Patients experiencing early to moderate thinning or persistent scalp inflammation who wish to explore non-surgical regenerative support alongside medical guidance from a qualified hair restoration physician.',
+    procedureOverview:
+      'Following scalp examination and diagnosis to rule out treatable medical causes of shedding, exosome therapy is delivered directly to thinning zones in a controlled clinical setting. The goal is to support the scalp microenvironment and encourage healthier follicular cycling without surgical incisions.',
+    recoveryNotes:
+      'Downtime is brief, with mild redness or tenderness resolving quickly after treatment. Because clinical response varies across individuals, our doctors discuss realistic goals, follow-up intervals, and whether combination medical care is appropriate.',
   },
 
   {
@@ -441,6 +495,12 @@ export const servicesData = [
       { label: 'Action', value: 'Supports scalp matrix & follicle vitality' },
       { label: 'Ideal For', value: 'Miniaturization reversal & adjunct care' },
     ],
+    idealCandidate:
+      'Patients with early-to-moderate miniaturization who still retain active hair follicles and want to investigate autologous regenerative options as standalone maintenance or an adjunct to surgical planning.',
+    procedureOverview:
+      'Under local numbing, tiny tissue samples are collected from the strong occipital donor area and processed into an autologous cellular suspension containing progenitor cells and supportive matrix factors. The suspension is placed gently into thinning regions of the scalp to help nourish surrounding follicles.',
+    recoveryNotes:
+      'The tiny collection sites heal quietly with simple post-care guidance, allowing patients to return to daily activities rapidly. Follow-up reviews track hair quality, shedding trends, and whether long-term maintenance is recommended.',
   },
 
   {
@@ -460,6 +520,12 @@ export const servicesData = [
       { label: 'Safety Profile', value: 'Uses patient’s own donor tissue only' },
       { label: 'Ideal For', value: 'Male & female pattern thinning' },
     ],
+    idealCandidate:
+      'Men and women experiencing mild-to-moderate pattern hair thinning who prefer a minimally invasive, single-session autologous treatment that uses their own donor tissue without synthetic additives.',
+    procedureOverview:
+      'The physician numbs a small discreet spot behind the ear or in the nape area and gathers tiny micro-punch tissue samples. Using closed sterile processing, those samples are transformed into a filtered autologous micrograft suspension and carefully injected across thinning areas of the scalp.',
+    recoveryNotes:
+      'Patients typically return to routine activities quickly after the visit, keeping the treated area clean per physician guidance. Noticeable changes in shedding control and shaft thickness are evaluated progressively over the following months.',
   },
 ];
 

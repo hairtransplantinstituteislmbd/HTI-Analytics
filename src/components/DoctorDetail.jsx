@@ -638,6 +638,9 @@ const DoctorDetailView = ({ id }) => {
                         key={embedSrc}
                         src={embedSrc}
                         title={currentVideo.title}
+                        width={1280}
+                        height={720}
+                        loading="lazy"
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                         allowFullScreen
                         className="drp-video-iframe"
