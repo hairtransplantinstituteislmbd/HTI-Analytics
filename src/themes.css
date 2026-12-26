@@ -1796,3 +1796,49 @@ body,
 [data-theme="champagne"] .service-inline-link {
   color: #8a5315;
 }
+
+/* Laptop Consultation Card & Trapezoid Base across Dark & Champagne themes */
+[data-theme="dark"] .consult-laptop-card {
+  background-color: #131f33;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.42);
+}
+
+[data-theme="dark"] .consult-laptop-bezel {
+  border-color: #475569;
+}
+
+[data-theme="dark"] .consult-laptop-screen {
+  border-color: rgba(148, 163, 184, 0.25);
+}
+
+[data-theme="dark"] .consult-trapezoid-bg polygon {
+  fill: #1d4ed8;
+  stroke: #93c5fd;
+}
+
+[data-theme="dark"] .consult-trapezoid:hover .consult-trapezoid-bg polygon {
+  fill: #2563eb;
+}
+
+[data-theme="champagne"] .consult-laptop-card {
+  background-color: #fffdf8;
+  box-shadow: 0 12px 30px rgba(74, 45, 12, 0.12);
+}
+
+[data-theme="champagne"] .consult-laptop-bezel {
+  background: linear-gradient(180deg, #2f261e 0%, #1c1611 100%);
+  border-color: #6b4c28;
+}
+
+[data-theme="champagne"] .consult-laptop-screen {
+  border-color: rgba(154, 99, 36, 0.28);
+}
+
+[data-theme="champagne"] .consult-trapezoid-bg polygon {
+  fill: #9a6324;
+  stroke: #4a2d0c;
+}
+
+[data-theme="champagne"] .consult-trapezoid:hover .consult-trapezoid-bg polygon {
+  fill: #7a4c17;
+}

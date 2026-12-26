@@ -4,9 +4,7 @@ import { Link } from 'react-router-dom';
 import { CalendarCheck, PhoneCall, Stethoscope, Award, CheckCircle2 } from 'lucide-react';
 import AyazLaghariAfter from '../Images/opt/AyazAfter.webp';
 import AyazLaghariBefore from '../Images/opt/AyazBefore.webp';
-import DrHumayonSurical from '../Images/opt/Consultation.webp';
-
-const laptopMan = DrHumayonSurical;
+import ConsultationPhoto from '../Images/opt/Consultation.webp';
 
 const InfoSection = () => {
   const [sliderPosition, setSliderPosition] = useState(50);
@@ -65,7 +63,7 @@ const InfoSection = () => {
             </p>
 
             <p className="info-text">
-              Dr. Humayun personally perform the most advanced procedures to give you the hairline and confidence you deserve.
+              Dr. Humayun personally performs the most advanced procedures to give you the hairline and confidence you deserve.
             </p>
           </div>
         </div>
@@ -80,16 +78,53 @@ const InfoSection = () => {
             </Link>
           </div>
 
-          <div className="consult-img-wrapper">
-            <img loading="lazy" decoding="async" width={640} height={640} src={laptopMan} alt="Virtual Consultation" />
+          <div className="consult-laptop-card">
+            <Link
+              to="/contact"
+              className="consult-laptop-bezel"
+              aria-label="Request a Virtual or Physical Consultation at HTI Islamabad"
+            >
+              <span className="consult-laptop-cam" aria-hidden="true" />
+              <div className="consult-laptop-screen">
+                <img
+                  loading="lazy"
+                  decoding="async"
+                  width={640}
+                  height={640}
+                  src={ConsultationPhoto}
+                  alt="Hair Transplant Institute Islamabad doctor and patient consultation inside laptop display"
+                  referrerPolicy="no-referrer"
+                />
+              </div>
+              <span className="consult-laptop-chin" aria-hidden="true">
+                <span className="consult-laptop-notch" />
+              </span>
+            </Link>
+
+            <div className="consult-trapezoid-wrap">
+              <Link to="/contact" className="consult-trapezoid">
+                <svg
+                  className="consult-trapezoid-bg"
+                  viewBox="0 0 1000 180"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <polygon points="100,4 900,4 996,176 4,176" />
+                </svg>
+                <span className="consult-trapezoid-text">
+                  Virtual / Physical <br /> Consultation
+                </span>
+              </Link>
+            </div>
           </div>
 
           <div className="info-text-wrapper">
             <p className="info-text">
-              Hair Tranplant Institute Islamabad makes it incredibly easy to explore your options from home with a virtual consultation. No travel. No stress.
+              Hair Transplant Institute Islamabad makes it incredibly easy to explore your options from home with a virtual consultation. No travel. No stress.
             </p>
             <p className="info-text">
-              Our process starts with simple photos and a quick form about your hair loss history, goals, and concerns. Dr. Humayun personally review your information to create a custom plan.
+              Our process starts with simple photos and a quick form about your hair loss history, goals, and concerns. Dr. Humayun personally reviews your information to create a custom plan.
             </p>
           </div>
         </div>
