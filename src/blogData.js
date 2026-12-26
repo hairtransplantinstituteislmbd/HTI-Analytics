@@ -286,7 +286,7 @@ export const blogPosts = [
         id: 'when-surgery-vs-non-surgical',
         heading: 'When Non-Surgical Care Helps vs. When Transplant Is Needed',
         paragraphs: [
-          'A clear diagnosis prevents wasted sessions. If hair follicles are completely lost across a receding hairline or shiny crown, regenerative injections alone will not restore lost density—FUE or FUT transplantation is required.',
+          'A clear diagnosis prevents wasted sessions. If hair follicles are completely lost across a receding hairline or shiny crown, regenerative injections alone will not restore lost density—FUE or FUT transplant is required.',
           'Conversely, younger patients with diffuse early thinning often stabilize existing volume through targeted medical therapy paired with spaced PRP/PRF or Regenera Activa.',
         ],
       },

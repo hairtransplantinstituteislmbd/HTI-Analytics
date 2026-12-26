@@ -127,7 +127,7 @@ export const CLINICAL_RESULTS_CASES = [
     title: 'Comprehensive Hairline & Top Coverage (FUE)',
     procedureTag: 'FUE',
     graftCount: 'FUE Case',
-    summary: 'Precision FUE transplantation restoring scalp coverage with natural directional angles.',
+    summary: 'Precision FUE transplant restoring scalp coverage with natural directional angles.',
     before: ShahidBefore,
     after: ShahidAfter,
     detailLink: '/patient-details/newpat-4',
@@ -203,7 +203,7 @@ export const CLINICAL_RESULTS_CASES = [
     title: 'FUT + FUE (Hybrid) Hair Transplant',
     procedureTag: 'Hybrid (FUT + FUE)',
     graftCount: '2,000+ Grafts',
-    summary: 'Strategic follicular transplantation creating strong temporal balance and dense frontal framing.',
+    summary: 'Strategic follicular transplant creating strong temporal balance and dense frontal framing.',
     before: NaveedBefore,
     after: NaveedAfter,
     detailLink: '/patient-details/patient-4',
@@ -215,7 +215,7 @@ export const CLINICAL_RESULTS_CASES = [
     title: 'FUT + FUE Combined Density Case',
     procedureTag: 'Hybrid (FUT + FUE)',
     graftCount: 'Combo Session',
-    summary: 'Microscopic FUT + FUE transplantation restoring frontal hairline and crown fullness.',
+    summary: 'Microscopic FUT + FUE transplant restoring frontal hairline and crown fullness.',
     before: SufianBefore,
     after: SufianAfter,
     detailLink: '/patient-details/sufian-naeem',
@@ -256,11 +256,11 @@ export const servicesData = [
     shortLabel: 'FUT',
     category: 'FUT & FUE Core',
     title: 'Linear Strip Excision (FUT)',
-    searchTags: ['fut', 'futa', 'linear strip', 'strip', 'follicular unit transplantation', 'high grafts'],
+    searchTags: ['fut', 'futa', 'linear strip', 'strip', 'follicular unit transplant', 'high grafts'],
     description:
       'A surgical hair transplant technique that uses a donor strip to provide a high number of follicular grafts.',
     fullDetails:
-      'Linear Strip Excision, commonly known as FUT (Follicular Unit Transplantation), is a surgical hair restoration technique in which a thin strip of scalp is carefully removed from the donor area, usually from the back or sides of the head. The strip is then microscopically divided into individual follicular units, which are carefully transplanted into areas affected by hair loss while preserving surrounding donor density.',
+      'Linear Strip Excision, commonly known as FUT (Follicular Unit Transplant), is a surgical hair restoration technique in which a thin strip of scalp is carefully removed from the donor area, usually from the back or sides of the head. The strip is then microscopically divided into individual follicular units, which are carefully transplanted into areas affected by hair loss while preserving surrounding donor density.',
     image: LinearStripExcision,
     galleryImages: [LinearStripExcision, LongHairFUTFUE],
     highlights: [
@@ -310,7 +310,7 @@ export const servicesData = [
     description:
       'Combines FUT and FUE techniques to maximize graft availability and improve hair coverage.',
     fullDetails:
-      'The Hybrid or Combo technique combines Follicular Unit Transplantation (FUT) with Follicular Unit Extraction (FUE) in a coordinated surgical plan. By using both harvesting methods in tandem, the safe donor zone is utilized efficiently to achieve 4,000+ grafts in a single stage without over-thinning the donor scalp.',
+      'The Hybrid or Combo technique combines Follicular Unit Transplant (FUT) with Follicular Unit Extraction (FUE) in a coordinated surgical plan. By using both harvesting methods in tandem, the safe donor zone is utilized efficiently to achieve 4,000+ grafts in a single stage without over-thinning the donor scalp.',
     image: Hybird,
     galleryImages: [Hybird, LongHairFUTFUE],
     highlights: [
@@ -409,7 +409,7 @@ export const servicesData = [
     title: 'Eyebrow, Beard, Moustache Transplants',
     searchTags: ['eyebrow', 'beard', 'moustache', 'facial hair', 'fue'],
     description:
-      'Specialized follicular transplantation to restore or enhance eyebrows, beards, and moustaches.',
+      'Specialized follicular transplant to restore or enhance eyebrows, beards, and moustaches.',
     fullDetails:
       'Eyebrow, Beard, and Moustache Transplants implant carefully selected single-hair and fine-caliber follicular units at ultra-acute exit angles to restore patchy or absent facial hair with natural symmetry and permanent growth.',
     image: EyebrowBeardMoustache,

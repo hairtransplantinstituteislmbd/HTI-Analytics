@@ -48,7 +48,7 @@ export const doctors = [
     missionVision: {
       heading: 'Mission, Medical Education & National Policy Impact',
       paragraphs: [
-        'Since starting private practice in 2001, Dr. Humayun has remained committed to Continuing Medical Education (CME), organizing affordable hands-on workshops across Pakistan in hair transplantation, applied facial anatomy, fillers, threads, and fat grafting.',
+        'Since starting private practice in 2001, Dr. Humayun has remained committed to Continuing Medical Education (CME), organizing affordable hands-on workshops across Pakistan in hair transplant, applied facial anatomy, fillers, threads, and fat grafting.',
         'He founded the Academy of Aesthetic Medicine & Surgery Pakistan (2015) and hosted international conferences in Islamabad—bringing leading global faculty directly to young Pakistani physicians at their doorstep.',
         'As a Member of the Pakistan Senate and Chairman of the Senate Standing Committee on National Health Services Regulations & Services (2021), as well as a Governor of Bacha Khan Medical College and Mardan Medical Complex (2016–2019) and KP Health Policy Board Member (2019–2021), he championed ethical medical regulation and formal recognition of hair restoration as a medical specialty in Pakistan.',
       ],
@@ -208,14 +208,14 @@ export const doctors = [
         {
           year: '2018',
           chapterTitle: 'Chapter 13: When and How to Restore Temple Recession',
-          bookTitle: 'Practical Aspects of Hair Transplantation in Asians (Pathomvanich D, Imagawa K, Editors)',
+          bookTitle: 'Practical Aspects of Hair Transplant in Asians (Pathomvanich D, Imagawa K, Editors)',
           publisher: 'Springer · ISBN: 978-4-431-56547-5-55 · pp. 521–534',
           authors: 'Dr. Mohmand MH, Dr. Ahmad M',
         },
         {
           year: '2018',
           chapterTitle: 'Closure Techniques',
-          bookTitle: 'Hair Transplantation, 6th Edition (Unger & Shapiro, Editors)',
+          bookTitle: 'Hair Transplant, 6th Edition (Unger & Shapiro, Editors)',
           publisher: 'CRC Press, UK · ISBN: 978-149875483-X / 978-1498754811',
           authors: 'Dr. Mohmand MH, Dr. Ahmad M',
         },
@@ -271,7 +271,7 @@ export const doctors = [
         },
         {
           year: '2020',
-          title: 'Pain Perception of a New Ahmad-Humayun Solution for Local Anaesthesia in Hair Transplantation: One Step Ahead',
+          title: 'Pain Perception of a New Ahmad-Humayun Solution for Local Anaesthesia in Hair Transplant: One Step Ahead',
           authors: 'Mohmand MH, Ahmad M, Jabeen M',
           journal: 'Journal of Cosmetic Dermatology, 2020; 00: 1–6 (DOI: 10.1111/jocd.13442)',
         },
@@ -445,7 +445,7 @@ export const doctors = [
         },
         {
           year: '2013',
-          title: 'Follicular Unit Transplantation: Comparison of Three Cutting Techniques',
+          title: 'Follicular Unit Transplant: Comparison of Three Cutting Techniques',
           authors: 'Dr. Mohammad Ahmad, Dr. Mohmand MH',
           journal: 'Hair Transplant Forum International, May/June 2013: 94–95',
         },
@@ -626,7 +626,7 @@ export const doctors = [
     },
     specialties: [
       {
-        title: 'FUE Hair Transplantation',
+        title: 'FUE Hair Transplant',
         detail: 'Individual follicular unit extraction with minimal donor transection and natural high-density hairlines.',
         to: '/service/follicular-unit-extraction',
       },

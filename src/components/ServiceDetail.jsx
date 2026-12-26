@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Images, LayoutGrid } from 'lucide-react';
 import { servicesData, getRelatedResultsForService } from '../servicesData';
+import GalleryCompareSlider from './GalleryCompareSlider';
 import './ServiceDetail.css';
 
 const ServiceDetail = () => {
@@ -122,36 +123,25 @@ const ServiceDetail = () => {
 
           <div className="service-detail-results-grid">
             {relatedResults.map((item) => (
-              <Link key={item.id} to={item.detailLink} className="service-result-tile">
-                <div className="service-result-pair">
-                  <img
-                    src={item.before}
-                    alt={`${item.patientName} before`}
-                    width={560}
-                    height={560}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  <img
-                    src={item.after}
-                    alt={`${item.patientName} after`}
-                    width={560}
-                    height={560}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
+              <div key={item.id} className="service-result-tile">
+                <GalleryCompareSlider
+                  before={item.before}
+                  after={item.after}
+                  tag={item.procedureTag}
+                  altBefore={`${item.patientName} before hair transplant`}
+                  altAfter={`${item.patientName} after hair transplant`}
+                />
                 <div className="service-result-copy">
                   <span className="service-result-meta">
                     {item.procedureTag} · {item.graftCount}
                   </span>
                   <h3>{item.patientName} — {item.title}</h3>
-                  <span className="service-result-cta">
+                  <Link to={item.detailLink} className="service-result-cta">
                     <span>See Full Case</span>
                     <ArrowRight size={14} aria-hidden="true" />
-                  </span>
+                  </Link>
                 </div>
-              </Link>
+              </div>
             ))}
           </div>
         </section>

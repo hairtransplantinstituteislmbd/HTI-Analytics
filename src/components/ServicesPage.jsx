@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo, useRef } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import {
   Search,
@@ -10,6 +10,7 @@ import {
   ChevronRight,
 } from 'lucide-react';
 import { servicesData, getRelatedResultsForService } from '../servicesData';
+import GalleryCompareSlider from './GalleryCompareSlider';
 import './ServicesPage.css';
 
 const CATEGORY_FILTERS = [
@@ -39,63 +40,6 @@ const FEATURED_SHORTCUTS = [
     subtitle: '4,000+ grafts · Combined full-scalp density',
   },
 ];
-
-const MiniCompareSlider = ({ before, after, patientName }) => {
-  const [pos, setPos] = useState(50);
-  const boxRef = useRef(null);
-  const rafRef = useRef(null);
-
-  const handleMove = (e) => {
-    if (!boxRef.current) return;
-    const rect = boxRef.current.getBoundingClientRect();
-    const clientX = e.clientX ?? (e.touches && e.touches[0]?.clientX);
-    if (clientX === undefined) return;
-    const pct = Math.max(0, Math.min(100, ((clientX - rect.left) / rect.width) * 100));
-    if (rafRef.current) cancelAnimationFrame(rafRef.current);
-    rafRef.current = requestAnimationFrame(() => {
-      setPos(pct);
-    });
-  };
-
-  return (
-    <div
-      className="sp-compare-box"
-      ref={boxRef}
-      onMouseMove={handleMove}
-      onTouchMove={handleMove}
-      onClick={handleMove}
-      role="img"
-      aria-label={`${patientName} before and after comparison`}
-    >
-      <img
-        loading="lazy"
-        decoding="async"
-        src={after}
-        alt={`${patientName} after hair restoration`}
-        width={560}
-        height={560}
-        className="sp-compare-base"
-      />
-      <span className="sp-ba-tag after">After</span>
-
-      <div className="sp-compare-overlay" style={{ width: `${pos}%` }}>
-        <img
-          loading="lazy"
-          decoding="async"
-          src={before}
-          alt={`${patientName} before hair restoration`}
-          width={560}
-          height={560}
-        />
-        <span className="sp-ba-tag before">Before</span>
-      </div>
-
-      <div className="sp-compare-line" style={{ left: `${pos}%` }} aria-hidden="true">
-        <span className="sp-compare-knob">↔</span>
-      </div>
-    </div>
-  );
-};
 
 const ServicesPage = () => {
   const { hash, search } = useLocation();
@@ -457,10 +401,12 @@ const ServicesPage = () => {
                       <div className="linked-cases-grid">
                         {linkedResults.map((caseItem) => (
                           <div key={caseItem.id} className="linked-case-card">
-                            <MiniCompareSlider
+                            <GalleryCompareSlider
                               before={caseItem.before}
                               after={caseItem.after}
-                              patientName={caseItem.patientName}
+                              tag={caseItem.procedureTag}
+                              altBefore={`${caseItem.patientName} before hair transplant`}
+                              altAfter={`${caseItem.patientName} after hair transplant`}
                             />
 
                             <div className="linked-case-body">

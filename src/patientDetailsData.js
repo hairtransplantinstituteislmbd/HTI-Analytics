@@ -378,7 +378,7 @@ export const patientDetailsData = {
   description:
     "2,000+ graft FUT + FUE (Hybrid) hair transplant restoration.",
   clinicalNotes:
-    "Strategic follicular unit transplantation planned at HTI Islamabad to restore receding frontotemporal angles, refine temple peak continuity, and add natural frontal hairline fullness across five multi-angle clinical comparison views.",
+    "Strategic follicular unit transplant planned at HTI Islamabad to restore receding frontotemporal angles, refine temple peak continuity, and add natural frontal hairline fullness across five multi-angle clinical comparison views.",
 
   images: [
     {
@@ -661,7 +661,7 @@ export const patientDetailsData = {
   graftCount: "Comprehensive Top & Hairline FUE",
   targetZone: "Frontal Hairline, Midscalp & Crown",
   title: "Shahid — Full Top & Hairline FUE Case",
-  description: "Comprehensive FUE hair transplantation for Shahid at HTI Islamabad, restoring natural directional flow across the hairline, midscalp, and crown.",
+  description: "Comprehensive FUE hair transplant for Shahid at HTI Islamabad, restoring natural directional flow across the hairline, midscalp, and crown.",
   clinicalNotes: "Surgeon-led graft distribution across the anterior hairline, midscalp, and crown whorl created natural styling volume and clean donor preservation visible across five clinical angles.",
   images: [
     { src: Shahid_Before_1, label: "BEFORE", title: "Crown View" },

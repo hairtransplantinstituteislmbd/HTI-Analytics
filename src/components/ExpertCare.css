@@ -107,6 +107,19 @@
   text-decoration: underline;
 }
 
+.expert-service-link {
+  font-weight: 600;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  transition: color 0.18s ease, opacity 0.18s ease;
+}
+
+.expert-service-link:hover,
+.expert-service-link:focus-visible {
+  color: #0C4EA2;
+  opacity: 0.92;
+}
+
 /* --- RIGHT COLUMN --- */
 .expert-right {
   flex: 1;

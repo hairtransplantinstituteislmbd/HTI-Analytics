@@ -73,7 +73,7 @@ const ExpertCare = () => {
           <h2 className="expert-heading">Expert Care with Convenient Payment Options</h2>
 
           <p className="expert-desc">
-            Dr. Humayun and Dr. Shahrukh provide advanced hair restoration care to patients from around the world. Their expertise includes <span className="green-text underline">Follicular Unit Transplantation (FUT)</span> And <span className="green-text underline">Follicular unit extraction (FUE)</span> , a precise technique that transplants small groups of follicles.
+            Dr. Humayun and Dr. Shahrukh provide advanced hair restoration care to patients from around the world. Their expertise includes <Link to="/service/linear-strip-excision-fut" className="green-text underline expert-service-link">Follicular Unit Transplant (FUT)</Link> and <Link to="/service/follicular-unit-extraction" className="green-text underline expert-service-link">Follicular Unit Extraction (FUE)</Link>, a precise technique that transplants small groups of follicles.
           </p>
 
           <p className="expert-desc">
