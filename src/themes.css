@@ -2460,5 +2460,235 @@ body,
   box-shadow: 0 12px 24px rgba(138, 83, 21, 0.26);
 }
 
+/* ==========================================================================
+   REDESIGNED CONTACT US SECTION — Dark & Champagne
+   ========================================================================== */
+[data-theme="dark"] .contact-body {
+  background: linear-gradient(180deg, #0b1120 0%, #0f172a 55%, #0c182f 100%);
+  color: #cbd5e1;
+}
 
+[data-theme="dark"] .contact-wave-pale {
+  fill: rgba(59, 130, 246, 0.14);
+}
 
+[data-theme="dark"] .contact-wave-soft {
+  fill: rgba(59, 130, 246, 0.2);
+}
+
+[data-theme="dark"] .contact-wave-sky {
+  fill: rgba(37, 99, 235, 0.34);
+}
+
+[data-theme="dark"] .contact-wave-mid {
+  fill: rgba(37, 99, 235, 0.45);
+}
+
+[data-theme="dark"] .contact-wave-deep {
+  fill: #1d4ed8;
+}
+
+[data-theme="dark"] .contact-heading-line-left {
+  background: linear-gradient(90deg, rgba(96, 165, 250, 0) 0%, #60a5fa 100%);
+}
+
+[data-theme="dark"] .contact-heading-line-right {
+  background: linear-gradient(90deg, #60a5fa 0%, rgba(96, 165, 250, 0) 100%);
+}
+
+[data-theme="dark"] .contact-section-heading {
+  color: #f8fafc;
+}
+
+[data-theme="dark"] .contact-section-subtitle {
+  color: #cbd5e1;
+}
+
+[data-theme="dark"] .contact-container {
+  background: transparent;
+  box-shadow: none;
+}
+
+[data-theme="dark"] .contact-body .contact-info-card {
+  background: linear-gradient(155deg, #102a5c 0%, #0b1d42 60%, #091632 100%);
+  border-color: rgba(96, 165, 250, 0.24);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.5);
+}
+
+[data-theme="dark"] .contact-body .contact-form-wrapper {
+  background: rgba(19, 27, 46, 0.94);
+  border-color: rgba(148, 163, 184, 0.22);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.46);
+}
+
+[data-theme="dark"] .contact-form-corner-wave {
+  color: #1d4ed8;
+  opacity: 0.45;
+}
+
+[data-theme="dark"] .contact-body .form-header h3 {
+  color: #f8fafc;
+}
+
+[data-theme="dark"] .contact-body .form-header p {
+  color: #cbd5e1;
+}
+
+[data-theme="dark"] .contact-body .form-group label {
+  color: #e2e8f0;
+}
+
+[data-theme="dark"] .contact-body .form-input {
+  background: rgba(15, 23, 42, 0.88);
+  border-color: rgba(148, 163, 184, 0.28);
+  color: #f8fafc;
+}
+
+[data-theme="dark"] .contact-body .form-input::placeholder {
+  color: #94a3b8;
+}
+
+[data-theme="dark"] .contact-body .form-input:focus {
+  background: #0f172a;
+  border-color: #60a5fa;
+  box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.22);
+}
+
+[data-theme="dark"] .contact-body .consent-box label {
+  color: #cbd5e1;
+}
+
+[data-theme="dark"] .contact-body .consent-box input[type='checkbox'] {
+  accent-color: #3b82f6;
+}
+
+[data-theme="dark"] .contact-body .submit-btn {
+  background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%);
+  box-shadow: 0 12px 26px rgba(29, 78, 216, 0.36);
+}
+
+[data-theme="champagne"] .contact-body {
+  background: linear-gradient(180deg, #fbf8f1 0%, #f4ece0 56%, #efe3cf 100%);
+  color: #463c34;
+}
+
+[data-theme="champagne"] .contact-wave-pale {
+  fill: rgba(180, 128, 66, 0.12);
+}
+
+[data-theme="champagne"] .contact-wave-soft {
+  fill: rgba(180, 128, 66, 0.17);
+}
+
+[data-theme="champagne"] .contact-wave-sky {
+  fill: rgba(154, 99, 36, 0.28);
+}
+
+[data-theme="champagne"] .contact-wave-mid {
+  fill: rgba(154, 99, 36, 0.42);
+}
+
+[data-theme="champagne"] .contact-wave-deep {
+  fill: #8a5315;
+}
+
+[data-theme="champagne"] .contact-heading-line-left {
+  background: linear-gradient(90deg, rgba(154, 99, 36, 0) 0%, #8a5315 100%);
+}
+
+[data-theme="champagne"] .contact-heading-line-right {
+  background: linear-gradient(90deg, #8a5315 0%, rgba(154, 99, 36, 0) 100%);
+}
+
+[data-theme="champagne"] .contact-section-heading {
+  color: #2f261e;
+}
+
+[data-theme="champagne"] .contact-section-subtitle {
+  color: #54463a;
+}
+
+[data-theme="champagne"] .contact-container {
+  background: transparent;
+  box-shadow: none;
+}
+
+[data-theme="champagne"] .contact-body .contact-info-card {
+  background: linear-gradient(155deg, #6e4211 0%, #4f2f0c 58%, #3c2308 100%);
+  border-color: rgba(212, 165, 100, 0.28);
+  box-shadow: 0 20px 44px rgba(74, 45, 12, 0.22);
+}
+
+[data-theme="champagne"] .contact-info-sheen {
+  color: rgba(235, 198, 140, 0.14);
+}
+
+[data-theme="champagne"] .info-heading-bar {
+  background: linear-gradient(90deg, #d7a662 0%, #b67e36 100%);
+}
+
+[data-theme="champagne"] .info-row-badge {
+  background: linear-gradient(135deg, #c9924c 0%, #9a6324 100%);
+  box-shadow: 0 6px 14px rgba(154, 99, 36, 0.34);
+}
+
+[data-theme="champagne"] .info-row-link:hover,
+[data-theme="champagne"] .info-row-link:focus-visible {
+  color: #f3d6a7;
+}
+
+[data-theme="champagne"] .contact-landmark-art {
+  color: #e6c690;
+  opacity: 0.62;
+}
+
+[data-theme="champagne"] .contact-body .contact-form-wrapper {
+  background: #fffdf8;
+  border-color: rgba(154, 99, 36, 0.24);
+  box-shadow: 0 18px 40px rgba(74, 45, 12, 0.12);
+}
+
+[data-theme="champagne"] .contact-form-corner-wave {
+  color: #c28e48;
+}
+
+[data-theme="champagne"] .contact-body .form-header h3 {
+  color: #2f261e;
+}
+
+[data-theme="champagne"] .contact-body .form-header p {
+  color: #5e4f41;
+}
+
+[data-theme="champagne"] .contact-body .form-group label {
+  color: #3a2f26;
+}
+
+[data-theme="champagne"] .contact-body .form-input {
+  background: #fffdf9;
+  border-color: rgba(154, 99, 36, 0.26);
+  color: #2f261e;
+}
+
+[data-theme="champagne"] .contact-body .form-input::placeholder {
+  color: #8c7a69;
+}
+
+[data-theme="champagne"] .contact-body .form-input:focus {
+  background: #ffffff;
+  border-color: #8a5315;
+  box-shadow: 0 0 0 3px rgba(138, 83, 21, 0.16);
+}
+
+[data-theme="champagne"] .contact-body .consent-box label {
+  color: #4f4134;
+}
+
+[data-theme="champagne"] .contact-body .consent-box input[type='checkbox'] {
+  accent-color: #8a5315;
+}
+
+[data-theme="champagne"] .contact-body .submit-btn {
+  background: linear-gradient(135deg, #8a5315 0%, #a86c25 100%);
+  box-shadow: 0 12px 24px rgba(138, 83, 21, 0.26);
+}
