@@ -2692,3 +2692,187 @@ body,
   background: linear-gradient(135deg, #8a5315 0%, #a86c25 100%);
   box-shadow: 0 12px 24px rgba(138, 83, 21, 0.26);
 }
+
+/* ==========================================================================
+   REDESIGNED OUR LOCATIONS SECTION — Dark & Champagne
+   ========================================================================== */
+[data-theme="dark"] .location-section {
+  background: linear-gradient(180deg, #0b1120 0%, #0f172a 55%, #0c182f 100%);
+  color: #cbd5e1;
+}
+
+[data-theme="dark"] .loc-info-col {
+  background: transparent;
+}
+
+[data-theme="dark"] .loc-wave-pale {
+  fill: rgba(59, 130, 246, 0.14);
+}
+
+[data-theme="dark"] .loc-wave-soft {
+  fill: rgba(59, 130, 246, 0.2);
+}
+
+[data-theme="dark"] .loc-wave-sky {
+  fill: rgba(37, 99, 235, 0.34);
+}
+
+[data-theme="dark"] .loc-wave-mid {
+  fill: rgba(37, 99, 235, 0.45);
+}
+
+[data-theme="dark"] .loc-wave-deep {
+  fill: #1d4ed8;
+}
+
+[data-theme="dark"] .loc-heading-line-left {
+  background: linear-gradient(90deg, rgba(96, 165, 250, 0) 0%, #60a5fa 100%);
+}
+
+[data-theme="dark"] .loc-heading-line-right {
+  background: linear-gradient(90deg, #60a5fa 0%, rgba(96, 165, 250, 0) 100%);
+}
+
+[data-theme="dark"] .loc-section-heading {
+  color: #f8fafc;
+}
+
+[data-theme="dark"] .loc-section-subtitle,
+[data-theme="dark"] .loc-subnote {
+  color: #cbd5e1;
+}
+
+[data-theme="dark"] .loc-card,
+[data-theme="dark"] .loc-hours {
+  background: rgba(19, 27, 46, 0.94);
+  border-color: rgba(148, 163, 184, 0.22);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.46);
+}
+
+[data-theme="dark"] .loc-card-badge,
+[data-theme="dark"] .loc-detail-icon,
+[data-theme="dark"] .loc-btn {
+  background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%);
+  box-shadow: 0 10px 24px rgba(29, 78, 216, 0.36);
+}
+
+[data-theme="dark"] .loc-card-photo-wrap {
+  border-color: rgba(148, 163, 184, 0.28);
+  background: #0f172a;
+}
+
+[data-theme="dark"] .loc-card-divider {
+  background: rgba(96, 165, 250, 0.26);
+}
+
+[data-theme="dark"] .loc-detail-text,
+[data-theme="dark"] .loc-detail-link,
+[data-theme="dark"] .loc-hours {
+  color: #e2e8f0;
+}
+
+[data-theme="dark"] .loc-detail-link:hover,
+[data-theme="dark"] .loc-detail-link:focus-visible {
+  color: #60a5fa;
+}
+
+[data-theme="dark"] .loc-hours svg {
+  color: #60a5fa;
+}
+
+[data-theme="dark"] .loc-map-frame {
+  border-color: rgba(148, 163, 184, 0.28);
+  background: #0f172a;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.5);
+}
+
+[data-theme="champagne"] .location-section {
+  background: linear-gradient(180deg, #fbf8f1 0%, #f4ece0 56%, #efe3cf 100%);
+  color: #463c34;
+}
+
+[data-theme="champagne"] .loc-info-col {
+  background: transparent;
+}
+
+[data-theme="champagne"] .loc-wave-pale {
+  fill: rgba(180, 128, 66, 0.12);
+}
+
+[data-theme="champagne"] .loc-wave-soft {
+  fill: rgba(180, 128, 66, 0.17);
+}
+
+[data-theme="champagne"] .loc-wave-sky {
+  fill: rgba(154, 99, 36, 0.28);
+}
+
+[data-theme="champagne"] .loc-wave-mid {
+  fill: rgba(154, 99, 36, 0.42);
+}
+
+[data-theme="champagne"] .loc-wave-deep {
+  fill: #8a5315;
+}
+
+[data-theme="champagne"] .loc-heading-line-left {
+  background: linear-gradient(90deg, rgba(154, 99, 36, 0) 0%, #8a5315 100%);
+}
+
+[data-theme="champagne"] .loc-heading-line-right {
+  background: linear-gradient(90deg, #8a5315 0%, rgba(154, 99, 36, 0) 100%);
+}
+
+[data-theme="champagne"] .loc-section-heading {
+  color: #2f261e;
+}
+
+[data-theme="champagne"] .loc-section-subtitle,
+[data-theme="champagne"] .loc-subnote {
+  color: #54463a;
+}
+
+[data-theme="champagne"] .loc-card,
+[data-theme="champagne"] .loc-hours {
+  background: #fffdf8;
+  border-color: rgba(154, 99, 36, 0.24);
+  box-shadow: 0 14px 32px rgba(74, 45, 12, 0.11);
+}
+
+[data-theme="champagne"] .loc-card-badge,
+[data-theme="champagne"] .loc-detail-icon,
+[data-theme="champagne"] .loc-btn {
+  background: linear-gradient(135deg, #8a5315 0%, #a86c25 100%);
+  box-shadow: 0 10px 22px rgba(138, 83, 21, 0.25);
+}
+
+[data-theme="champagne"] .loc-card-photo-wrap {
+  border-color: #fffdf8;
+  background: #efe3cf;
+}
+
+[data-theme="champagne"] .loc-card-divider {
+  background: rgba(154, 99, 36, 0.28);
+}
+
+[data-theme="champagne"] .loc-detail-text,
+[data-theme="champagne"] .loc-detail-link,
+[data-theme="champagne"] .loc-hours {
+  color: #3a2f26;
+}
+
+[data-theme="champagne"] .loc-detail-link:hover,
+[data-theme="champagne"] .loc-detail-link:focus-visible {
+  color: #8a5315;
+}
+
+[data-theme="champagne"] .loc-hours svg {
+  color: #8a5315;
+}
+
+[data-theme="champagne"] .loc-map-frame {
+  border-color: #fffdf8;
+  background: #efe3cf;
+  box-shadow: 0 16px 38px rgba(74, 45, 12, 0.16);
+}
+
