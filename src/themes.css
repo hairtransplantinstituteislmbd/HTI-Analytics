@@ -2155,3 +2155,310 @@ body,
   fill: #8a5315;
 }
 
+/* Redesigned ExpertCare Section across Dark & Champagne themes */
+[data-theme="dark"] .expert-section {
+  background: linear-gradient(135deg, #0b1120 0%, #0f1b33 55%, #0a1426 100%);
+  color: #cbd5e1;
+}
+
+[data-theme="dark"] .expert-wave-soft {
+  fill: rgba(59, 130, 246, 0.2);
+}
+
+[data-theme="dark"] .expert-wave-mid {
+  fill: rgba(37, 99, 235, 0.45);
+}
+
+[data-theme="dark"] .expert-wave-deep {
+  fill: #1d4ed8;
+}
+
+[data-theme="dark"] .expert-slider-container {
+  border-color: rgba(148, 163, 184, 0.28);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.48);
+}
+
+[data-theme="dark"] .expert-testimonial-card {
+  background: rgba(19, 27, 46, 0.94);
+  border-color: rgba(148, 163, 184, 0.2);
+  border-left-color: #3b82f6;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.42);
+}
+
+[data-theme="dark"] .expert-quote-mark {
+  color: rgba(96, 165, 250, 0.46);
+}
+
+[data-theme="dark"] .expert-section .quote-text {
+  color: #e2e8f0;
+}
+
+[data-theme="dark"] .quote-author-name,
+[data-theme="dark"] .expert-heading {
+  color: #f8fafc;
+}
+
+[data-theme="dark"] .expert-heading-bar {
+  background: #3b82f6;
+}
+
+[data-theme="dark"] .expert-desc {
+  color: #cbd5e1;
+}
+
+[data-theme="dark"] .expert-service-link {
+  color: #60a5fa;
+  text-decoration-color: rgba(96, 165, 250, 0.45);
+}
+
+[data-theme="dark"] .expert-service-link:hover {
+  color: #93c5fd;
+  text-decoration-color: #93c5fd;
+}
+
+[data-theme="dark"] .expert-call-btn {
+  background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%);
+  box-shadow: 0 12px 26px rgba(29, 78, 216, 0.36);
+}
+
+[data-theme="champagne"] .expert-section {
+  background: linear-gradient(135deg, #fbf8f1 0%, #f4ece0 56%, #efe3cf 100%);
+  color: #463c34;
+}
+
+[data-theme="champagne"] .expert-wave-soft {
+  fill: rgba(180, 128, 66, 0.16);
+}
+
+[data-theme="champagne"] .expert-wave-mid {
+  fill: rgba(154, 99, 36, 0.42);
+}
+
+[data-theme="champagne"] .expert-wave-deep {
+  fill: #8a5315;
+}
+
+[data-theme="champagne"] .expert-slider-container {
+  border-color: #fffdf8;
+  box-shadow: 0 14px 32px rgba(74, 45, 12, 0.16);
+}
+
+[data-theme="champagne"] .expert-slider-label {
+  background: #8a5315;
+}
+
+[data-theme="champagne"] .expert-handle-circle {
+  color: #8a5315;
+}
+
+[data-theme="champagne"] .expert-testimonial-card {
+  background: #fffdf8;
+  border-color: rgba(154, 99, 36, 0.22);
+  border-left-color: #9a6324;
+  box-shadow: 0 14px 30px rgba(74, 45, 12, 0.1);
+}
+
+[data-theme="champagne"] .expert-quote-mark {
+  color: rgba(154, 99, 36, 0.42);
+}
+
+[data-theme="champagne"] .expert-section .quote-text {
+  color: #3a2f26;
+}
+
+[data-theme="champagne"] .quote-author-name,
+[data-theme="champagne"] .expert-heading {
+  color: #2f261e;
+}
+
+[data-theme="champagne"] .expert-heading-bar {
+  background: #9a6324;
+}
+
+[data-theme="champagne"] .expert-desc {
+  color: #463c34;
+}
+
+[data-theme="champagne"] .expert-service-link {
+  color: #8a5315;
+  text-decoration-color: rgba(138, 83, 21, 0.4);
+}
+
+[data-theme="champagne"] .expert-service-link:hover {
+  color: #6b3f0d;
+  text-decoration-color: #6b3f0d;
+}
+
+[data-theme="champagne"] .expert-call-btn {
+  background: linear-gradient(135deg, #8a5315 0%, #a86c25 100%);
+  box-shadow: 0 12px 24px rgba(138, 83, 21, 0.26);
+}
+
+/* Redesigned FeaturedProcedures Section across Dark & Champagne themes */
+[data-theme="dark"] .procedures-section {
+  background: linear-gradient(180deg, #0b1120 0%, #0f1b33 56%, #0a1426 100%);
+  color: #cbd5e1;
+}
+
+[data-theme="dark"] .proc-wave-soft {
+  fill: rgba(59, 130, 246, 0.2);
+}
+
+[data-theme="dark"] .proc-wave-deep-accent,
+[data-theme="dark"] .proc-wave-deep {
+  fill: #1d4ed8;
+}
+
+[data-theme="dark"] .proc-wave-mid {
+  fill: rgba(37, 99, 235, 0.45);
+}
+
+[data-theme="dark"] .proc-follicle-art {
+  color: #60a5fa;
+  opacity: 0.22;
+}
+
+[data-theme="dark"] .proc-heading,
+[data-theme="dark"] .testi-heading,
+[data-theme="dark"] .testi-author-name {
+  color: #f8fafc;
+}
+
+[data-theme="dark"] .proc-subheading,
+[data-theme="dark"] .testi-quote {
+  color: #cbd5e1;
+}
+
+[data-theme="dark"] .proc-heading-line-left {
+  background: linear-gradient(90deg, rgba(96, 165, 250, 0) 0%, #60a5fa 100%);
+}
+
+[data-theme="dark"] .proc-heading-line-right {
+  background: linear-gradient(90deg, #60a5fa 0%, rgba(96, 165, 250, 0) 100%);
+}
+
+[data-theme="dark"] .proc-links-card,
+[data-theme="dark"] .proc-testimonial-banner {
+  background: rgba(19, 27, 46, 0.94);
+  border-color: rgba(148, 163, 184, 0.22);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.44);
+}
+
+[data-theme="dark"] .proc-link {
+  color: #e2e8f0;
+  text-decoration-color: rgba(148, 163, 184, 0.35);
+}
+
+[data-theme="dark"] .proc-link:hover {
+  color: #60a5fa;
+  text-decoration-color: #60a5fa;
+}
+
+[data-theme="dark"] .proc-photo-frame {
+  border-color: rgba(148, 163, 184, 0.28);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.48);
+}
+
+[data-theme="dark"] .proc-quote-mark {
+  color: #60a5fa;
+}
+
+[data-theme="dark"] .proc-testi-divider,
+[data-theme="dark"] .proc-cta-divider {
+  background: rgba(96, 165, 250, 0.35);
+}
+
+[data-theme="dark"] .proc-call-btn {
+  background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%);
+  box-shadow: 0 12px 26px rgba(29, 78, 216, 0.36);
+}
+
+[data-theme="champagne"] .procedures-section {
+  background: linear-gradient(180deg, #fbf8f1 0%, #f4ece0 56%, #efe3cf 100%);
+  color: #463c34;
+}
+
+[data-theme="champagne"] .proc-wave-soft {
+  fill: rgba(180, 128, 66, 0.16);
+}
+
+[data-theme="champagne"] .proc-wave-deep-accent,
+[data-theme="champagne"] .proc-wave-deep {
+  fill: #8a5315;
+}
+
+[data-theme="champagne"] .proc-wave-mid {
+  fill: rgba(154, 99, 36, 0.42);
+}
+
+[data-theme="champagne"] .proc-follicle-art {
+  color: #9a6324;
+  opacity: 0.22;
+}
+
+[data-theme="champagne"] .proc-heading,
+[data-theme="champagne"] .testi-heading,
+[data-theme="champagne"] .testi-author-name {
+  color: #2f261e;
+}
+
+[data-theme="champagne"] .proc-subheading,
+[data-theme="champagne"] .testi-quote {
+  color: #54463a;
+}
+
+[data-theme="champagne"] .proc-heading-line-left {
+  background: linear-gradient(90deg, rgba(154, 99, 36, 0) 0%, #8a5315 100%);
+}
+
+[data-theme="champagne"] .proc-heading-line-right {
+  background: linear-gradient(90deg, #8a5315 0%, rgba(154, 99, 36, 0) 100%);
+}
+
+[data-theme="champagne"] .proc-links-card,
+[data-theme="champagne"] .proc-testimonial-banner {
+  background: #fffdf8;
+  border-color: rgba(154, 99, 36, 0.22);
+  box-shadow: 0 14px 30px rgba(74, 45, 12, 0.1);
+}
+
+[data-theme="champagne"] .proc-bullet-circle {
+  background: linear-gradient(135deg, #c28e48 0%, #8a5315 100%);
+  box-shadow: 0 4px 10px rgba(138, 83, 21, 0.24);
+}
+
+[data-theme="champagne"] .proc-link {
+  color: #3a2f26;
+  text-decoration-color: rgba(138, 83, 21, 0.3);
+}
+
+[data-theme="champagne"] .proc-link:hover {
+  color: #8a5315;
+  text-decoration-color: #8a5315;
+}
+
+[data-theme="champagne"] .proc-photo-frame {
+  border-color: #fffdf8;
+  box-shadow: 0 14px 32px rgba(74, 45, 12, 0.16);
+}
+
+[data-theme="champagne"] .proc-caption-role {
+  background: #8a5315;
+}
+
+[data-theme="champagne"] .proc-quote-mark {
+  color: #9a6324;
+}
+
+[data-theme="champagne"] .proc-testi-divider,
+[data-theme="champagne"] .proc-cta-divider {
+  background: rgba(154, 99, 36, 0.35);
+}
+
+[data-theme="champagne"] .proc-call-btn {
+  background: linear-gradient(135deg, #8a5315 0%, #a86c25 100%);
+  box-shadow: 0 12px 24px rgba(138, 83, 21, 0.26);
+}
+
+
+
