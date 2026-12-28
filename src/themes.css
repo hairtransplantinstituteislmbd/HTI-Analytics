@@ -2876,3 +2876,189 @@ body,
   box-shadow: 0 16px 38px rgba(74, 45, 12, 0.16);
 }
 
+/* ==========================================================================
+   REDESIGNED FOOTER SECTION — Dark & Champagne
+   ========================================================================== */
+[data-theme="dark"] .site-footer .footer-top {
+  background: linear-gradient(180deg, #0b1120 0%, #0f172a 54%, #0c182f 100%);
+  border-top: none;
+}
+
+[data-theme="dark"] .footer-wave-soft {
+  fill: rgba(59, 130, 246, 0.2);
+}
+
+[data-theme="dark"] .footer-wave-sky {
+  fill: rgba(37, 99, 235, 0.34);
+}
+
+[data-theme="dark"] .footer-wave-mid {
+  fill: rgba(37, 99, 235, 0.48);
+}
+
+[data-theme="dark"] .footer-wave-deep {
+  fill: #1d4ed8;
+}
+
+[data-theme="dark"] .footer-heading-line-left {
+  background: linear-gradient(90deg, rgba(96, 165, 250, 0) 0%, #60a5fa 100%);
+}
+
+[data-theme="dark"] .footer-heading-line-right {
+  background: linear-gradient(90deg, #60a5fa 0%, rgba(96, 165, 250, 0) 100%);
+}
+
+[data-theme="dark"] .site-footer .footer-heading {
+  color: #f8fafc;
+}
+
+[data-theme="dark"] .footer-subtitle {
+  color: #cbd5e1;
+}
+
+[data-theme="dark"] .social-pill {
+  background: rgba(19, 27, 46, 0.94);
+  border-color: rgba(148, 163, 184, 0.26);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42);
+}
+
+[data-theme="dark"] .social-pill:hover,
+[data-theme="dark"] .social-pill:focus-visible {
+  border-color: #60a5fa;
+  box-shadow: 0 16px 32px rgba(29, 78, 216, 0.32);
+}
+
+[data-theme="dark"] .social-pill-label {
+  color: #f1f5f9;
+}
+
+[data-theme="dark"] .social-pill-arrow {
+  color: #60a5fa;
+}
+
+[data-theme="dark"] .site-footer .footer-bottom {
+  background: #070b14;
+  color: #94a3b8;
+  border-top: none;
+}
+
+[data-theme="dark"] .footer-disclaimer-line-left {
+  background: linear-gradient(90deg, rgba(148, 163, 184, 0) 0%, rgba(148, 163, 184, 0.4) 100%);
+}
+
+[data-theme="dark"] .footer-disclaimer-line-right {
+  background: linear-gradient(90deg, rgba(148, 163, 184, 0.4) 0%, rgba(148, 163, 184, 0) 100%);
+}
+
+[data-theme="dark"] .site-footer .disclaimer,
+[data-theme="dark"] .site-footer .copyright {
+  color: #94a3b8;
+}
+
+[data-theme="dark"] .footer-nav-sep {
+  color: rgba(148, 163, 184, 0.35);
+}
+
+[data-theme="dark"] .site-footer .footer-link {
+  color: #60a5fa;
+  text-decoration-color: rgba(96, 165, 250, 0.45);
+}
+
+[data-theme="dark"] .site-footer .footer-link:hover,
+[data-theme="dark"] .site-footer .footer-link:focus-visible {
+  color: #93c5fd;
+  text-decoration-color: #93c5fd;
+}
+
+[data-theme="champagne"] .site-footer .footer-top {
+  background: linear-gradient(180deg, #fbf8f1 0%, #f4ece0 56%, #efe3cf 100%);
+  border-top: none;
+}
+
+[data-theme="champagne"] .footer-wave-soft {
+  fill: rgba(180, 128, 66, 0.16);
+}
+
+[data-theme="champagne"] .footer-wave-sky {
+  fill: rgba(154, 99, 36, 0.28);
+}
+
+[data-theme="champagne"] .footer-wave-mid {
+  fill: rgba(154, 99, 36, 0.42);
+}
+
+[data-theme="champagne"] .footer-wave-deep {
+  fill: #8a5315;
+}
+
+[data-theme="champagne"] .footer-heading-line-left {
+  background: linear-gradient(90deg, rgba(154, 99, 36, 0) 0%, #8a5315 100%);
+}
+
+[data-theme="champagne"] .footer-heading-line-right {
+  background: linear-gradient(90deg, #8a5315 0%, rgba(154, 99, 36, 0) 100%);
+}
+
+[data-theme="champagne"] .site-footer .footer-heading {
+  color: #2f261e;
+}
+
+[data-theme="champagne"] .footer-subtitle {
+  color: #54463a;
+}
+
+[data-theme="champagne"] .social-pill {
+  background: #fffdf8;
+  border-color: rgba(154, 99, 36, 0.28);
+  box-shadow: 0 10px 24px rgba(74, 45, 12, 0.09);
+}
+
+[data-theme="champagne"] .social-pill:hover,
+[data-theme="champagne"] .social-pill:focus-visible {
+  border-color: #8a5315;
+  box-shadow: 0 14px 28px rgba(138, 83, 21, 0.18);
+}
+
+[data-theme="champagne"] .social-pill-label {
+  color: #2f261e;
+}
+
+[data-theme="champagne"] .social-pill-arrow {
+  color: #8a5315;
+}
+
+[data-theme="champagne"] .site-footer .footer-bottom {
+  background: #f6efe3;
+  color: #5a4a3c;
+  border-top: none;
+}
+
+[data-theme="champagne"] .footer-disclaimer-line-left {
+  background: linear-gradient(90deg, rgba(154, 99, 36, 0) 0%, rgba(154, 99, 36, 0.45) 100%);
+}
+
+[data-theme="champagne"] .footer-disclaimer-line-right {
+  background: linear-gradient(90deg, rgba(154, 99, 36, 0.45) 0%, rgba(154, 99, 36, 0) 100%);
+}
+
+[data-theme="champagne"] .site-footer .disclaimer,
+[data-theme="champagne"] .site-footer .copyright {
+  color: #5a4a3c;
+}
+
+[data-theme="champagne"] .footer-nav-sep {
+  color: rgba(138, 83, 21, 0.35);
+}
+
+[data-theme="champagne"] .site-footer .footer-link {
+  color: #8a5315;
+  text-decoration-color: rgba(138, 83, 21, 0.45);
+}
+
+[data-theme="champagne"] .site-footer .footer-link:hover,
+[data-theme="champagne"] .site-footer .footer-link:focus-visible {
+  color: #62390b;
+  text-decoration-color: #62390b;
+}
+
+
